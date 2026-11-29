@@ -30,9 +30,9 @@
       "name": "لغتي الخالدة",
       "color": 2,
       "stages": {
-        "1": 6,
-        "2": 6,
-        "3": 5
+        "1": 5,
+        "2": 5,
+        "3": 4
       }
     },
     {
@@ -40,9 +40,9 @@
       "name": "النشاط",
       "color": 3,
       "stages": {
-        "1": 0,
-        "2": 0,
-        "3": 0
+        "1": 1,
+        "2": 1,
+        "3": 1
       }
     },
     {
@@ -50,9 +50,9 @@
       "name": "الدراسات الإسلامية",
       "color": 4,
       "stages": {
-        "1": 6,
-        "2": 6,
-        "3": 7
+        "1": 5,
+        "2": 5,
+        "3": 5
       }
     },
     {
@@ -60,8 +60,8 @@
       "name": "الدراسات الاجتماعية",
       "color": 5,
       "stages": {
-        "1": 4,
-        "2": 4,
+        "1": 3,
+        "2": 3,
         "3": 2
       }
     },
@@ -70,9 +70,9 @@
       "name": "المهارات الحياتية",
       "color": 6,
       "stages": {
-        "1": 0,
+        "1": 1,
         "2": 1,
-        "3": 2
+        "3": 1
       }
     },
     {
@@ -92,7 +92,7 @@
       "stages": {
         "1": 0,
         "2": 0,
-        "3": 0
+        "3": 2
       }
     },
     {
@@ -269,7 +269,7 @@
     {
       "id": "t15",
       "name": "سلطان الحازمي",
-      "max": 12,
+      "max": 13,
       "off": [],
       "subject": "s4",
       "additionalSubjects": [
@@ -735,29 +735,22 @@
   ],
   "assignments": [
     {
-      "id": "a000",
-      "classId": "c1-7",
-      "subjectId": "s0",
-      "teacherId": "t0",
-      "count": 4
-    },
-    {
       "id": "a001",
-      "classId": "c1-3",
-      "subjectId": "s0",
-      "teacherId": "t0",
-      "count": 4
+      "classId": "c1-1",
+      "subjectId": "s7",
+      "teacherId": "t44",
+      "count": 6
     },
     {
       "id": "a002",
-      "classId": "c1-5",
-      "subjectId": "s0",
-      "teacherId": "t0",
-      "count": 4
+      "classId": "c1-2",
+      "subjectId": "s4",
+      "teacherId": "t31",
+      "count": 5
     },
     {
       "id": "a003",
-      "classId": "c1-2",
+      "classId": "c1-3",
       "subjectId": "s0",
       "teacherId": "t0",
       "count": 4
@@ -765,2062 +758,2328 @@
     {
       "id": "a004",
       "classId": "c1-4",
-      "subjectId": "s0",
-      "teacherId": "t0",
-      "count": 4
+      "subjectId": "s6",
+      "teacherId": "t38",
+      "count": 1
     },
     {
       "id": "a005",
-      "classId": "c1-1",
-      "subjectId": "s0",
-      "teacherId": "t0",
-      "count": 4
+      "classId": "c1-5",
+      "subjectId": "s11",
+      "teacherId": "t52",
+      "count": 2
     },
     {
       "id": "a006",
-      "classId": "c3-5",
-      "subjectId": "s1",
-      "teacherId": "t1",
-      "count": 2
+      "classId": "c1-6",
+      "subjectId": "s4",
+      "teacherId": "t33",
+      "count": 5
     },
     {
       "id": "a007",
-      "classId": "c3-1",
-      "subjectId": "s1",
-      "teacherId": "t1",
-      "count": 2
+      "classId": "c1-7",
+      "subjectId": "s9",
+      "teacherId": "t28",
+      "count": 4
     },
     {
       "id": "a008",
-      "classId": "c3-7",
+      "classId": "c1-8",
       "subjectId": "s1",
-      "teacherId": "t1",
+      "teacherId": "t2",
       "count": 2
     },
     {
       "id": "a009",
-      "classId": "c3-6",
-      "subjectId": "s1",
-      "teacherId": "t1",
-      "count": 2
+      "classId": "c2-1",
+      "subjectId": "s4",
+      "teacherId": "t5",
+      "count": 5
     },
     {
       "id": "a010",
-      "classId": "c3-4",
-      "subjectId": "s1",
-      "teacherId": "t1",
-      "count": 2
+      "classId": "c2-2",
+      "subjectId": "s0",
+      "teacherId": "t19",
+      "count": 4
     },
     {
       "id": "a011",
-      "classId": "c3-3",
-      "subjectId": "s1",
-      "teacherId": "t1",
-      "count": 2
+      "classId": "c2-3",
+      "subjectId": "s2",
+      "teacherId": "t35",
+      "count": 5
     },
     {
       "id": "a012",
-      "classId": "c3-2",
-      "subjectId": "s1",
-      "teacherId": "t1",
-      "count": 2
+      "classId": "c2-4",
+      "subjectId": "s9",
+      "teacherId": "t13",
+      "count": 4
     },
     {
       "id": "a013",
-      "classId": "c3-8",
-      "subjectId": "s1",
-      "teacherId": "t1",
+      "classId": "c2-5",
+      "subjectId": "s11",
+      "teacherId": "t42",
       "count": 2
     },
     {
       "id": "a014",
-      "classId": "c1-5",
-      "subjectId": "s1",
-      "teacherId": "t2",
-      "count": 2
+      "classId": "c2-6",
+      "subjectId": "s4",
+      "teacherId": "t4",
+      "count": 5
     },
     {
       "id": "a015",
-      "classId": "c1-6",
-      "subjectId": "s1",
-      "teacherId": "t2",
-      "count": 2
+      "classId": "c2-7",
+      "subjectId": "s0",
+      "teacherId": "t23",
+      "count": 4
     },
     {
       "id": "a016",
-      "classId": "c1-8",
-      "subjectId": "s1",
-      "teacherId": "t2",
-      "count": 2
+      "classId": "c2-8",
+      "subjectId": "s7",
+      "teacherId": "t30",
+      "count": 6
     },
     {
       "id": "a017",
-      "classId": "c1-7",
-      "subjectId": "s1",
-      "teacherId": "t2",
-      "count": 2
+      "classId": "c2-9",
+      "subjectId": "s6",
+      "teacherId": "t18",
+      "count": 1
     },
     {
       "id": "a018",
-      "classId": "c1-2",
-      "subjectId": "s1",
-      "teacherId": "t2",
+      "classId": "c3-1",
+      "subjectId": "s10",
+      "teacherId": "t21",
       "count": 2
     },
     {
       "id": "a019",
-      "classId": "c1-3",
-      "subjectId": "s1",
-      "teacherId": "t2",
+      "classId": "c3-2",
+      "subjectId": "s8",
+      "teacherId": "t26",
       "count": 2
     },
     {
       "id": "a020",
-      "classId": "c1-1",
-      "subjectId": "s1",
-      "teacherId": "t2",
-      "count": 2
+      "classId": "c3-3",
+      "subjectId": "s9",
+      "teacherId": "t14",
+      "count": 4
     },
     {
       "id": "a021",
-      "classId": "c1-4",
-      "subjectId": "s1",
-      "teacherId": "t2",
+      "classId": "c3-4",
+      "subjectId": "s5",
+      "teacherId": "t36",
       "count": 2
     },
     {
       "id": "a022",
-      "classId": "c3-1",
-      "subjectId": "s2",
-      "teacherId": "t3",
-      "count": 5
+      "classId": "c3-5",
+      "subjectId": "s8",
+      "teacherId": "t22",
+      "count": 2
     },
     {
       "id": "a023",
-      "classId": "c3-2",
-      "subjectId": "s2",
-      "teacherId": "t3",
-      "count": 5
+      "classId": "c3-6",
+      "subjectId": "s1",
+      "teacherId": "t1",
+      "count": 2
     },
     {
       "id": "a024",
-      "classId": "c3-3",
-      "subjectId": "s2",
-      "teacherId": "t3",
+      "classId": "c3-7",
+      "subjectId": "s4",
+      "teacherId": "t16",
       "count": 5
     },
     {
       "id": "a025",
-      "classId": "c2-4",
-      "subjectId": "s4",
-      "teacherId": "t4",
-      "count": 5
-    },
-    {
-      "id": "a026",
-      "classId": "c2-5",
-      "subjectId": "s4",
-      "teacherId": "t4",
+      "classId": "c3-8",
+      "subjectId": "s7",
+      "teacherId": "t43",
       "count": 6
     },
     {
-      "id": "a027",
-      "classId": "c2-6",
-      "subjectId": "s4",
-      "teacherId": "t4",
+      "id": "a026",
+      "classId": "c1-1",
+      "subjectId": "s2",
+      "teacherId": "t49",
       "count": 5
+    },
+    {
+      "id": "a027",
+      "classId": "c1-2",
+      "subjectId": "s1",
+      "teacherId": "t2",
+      "count": 2
     },
     {
       "id": "a028",
-      "classId": "c2-2",
-      "subjectId": "s4",
-      "teacherId": "t5",
-      "count": 5
+      "classId": "c1-3",
+      "subjectId": "s7",
+      "teacherId": "t44",
+      "count": 6
     },
     {
       "id": "a029",
-      "classId": "c2-1",
+      "classId": "c1-4",
       "subjectId": "s4",
-      "teacherId": "t5",
+      "teacherId": "t33",
       "count": 5
     },
     {
       "id": "a030",
-      "classId": "c2-3",
-      "subjectId": "s4",
-      "teacherId": "t5",
-      "count": 6
+      "classId": "c1-5",
+      "subjectId": "s0",
+      "teacherId": "t0",
+      "count": 4
     },
     {
       "id": "a031",
       "classId": "c1-6",
-      "subjectId": "s2",
-      "teacherId": "t6",
-      "count": 5
+      "subjectId": "s9",
+      "teacherId": "t28",
+      "count": 4
     },
     {
       "id": "a032",
-      "classId": "c1-5",
+      "classId": "c1-7",
       "subjectId": "s2",
-      "teacherId": "t6",
+      "teacherId": "t40",
       "count": 5
     },
     {
       "id": "a033",
-      "classId": "c1-4",
-      "subjectId": "s2",
-      "teacherId": "t6",
-      "count": 6
+      "classId": "c1-8",
+      "subjectId": "s4",
+      "teacherId": "t15",
+      "count": 5
     },
     {
       "id": "a034",
-      "classId": "c1-6",
-      "subjectId": "s5",
-      "teacherId": "t7",
-      "count": 4
+      "classId": "c2-1",
+      "subjectId": "s7",
+      "teacherId": "t51",
+      "count": 6
     },
     {
       "id": "a035",
-      "classId": "c1-8",
-      "subjectId": "s5",
-      "teacherId": "t7",
-      "count": 4
+      "classId": "c2-2",
+      "subjectId": "s2",
+      "teacherId": "t35",
+      "count": 5
     },
     {
       "id": "a036",
-      "classId": "c1-5",
-      "subjectId": "s5",
-      "teacherId": "t7",
-      "count": 4
+      "classId": "c2-3",
+      "subjectId": "s11",
+      "teacherId": "t42",
+      "count": 2
     },
     {
       "id": "a037",
-      "classId": "c1-7",
-      "subjectId": "s5",
-      "teacherId": "t7",
-      "count": 4
+      "classId": "c2-4",
+      "subjectId": "s4",
+      "teacherId": "t4",
+      "count": 5
     },
     {
       "id": "a038",
-      "classId": "c3-7",
-      "subjectId": "s2",
-      "teacherId": "t8",
+      "classId": "c2-5",
+      "subjectId": "s0",
+      "teacherId": "t19",
       "count": 4
     },
     {
       "id": "a039",
-      "classId": "c3-8",
-      "subjectId": "s2",
-      "teacherId": "t8",
-      "count": 1
+      "classId": "c2-6",
+      "subjectId": "s0",
+      "teacherId": "t23",
+      "count": 4
     },
     {
       "id": "a040",
-      "classId": "c3-2",
+      "classId": "c2-7",
       "subjectId": "s7",
-      "teacherId": "t9",
+      "teacherId": "t30",
       "count": 6
     },
     {
       "id": "a041",
-      "classId": "c3-1",
-      "subjectId": "s7",
-      "teacherId": "t9",
-      "count": 6
+      "classId": "c2-8",
+      "subjectId": "s0",
+      "teacherId": "t20",
+      "count": 4
     },
     {
       "id": "a042",
-      "classId": "c3-3",
-      "subjectId": "s7",
-      "teacherId": "t9",
-      "count": 6
+      "classId": "c2-9",
+      "subjectId": "s4",
+      "teacherId": "t34",
+      "count": 5
     },
     {
       "id": "a043",
-      "classId": "c2-7",
-      "subjectId": "s1",
-      "teacherId": "t10",
-      "count": 2
+      "classId": "c3-1",
+      "subjectId": "s4",
+      "teacherId": "t26",
+      "count": 5
     },
     {
       "id": "a044",
-      "classId": "c2-8",
-      "subjectId": "s1",
-      "teacherId": "t10",
+      "classId": "c3-2",
+      "subjectId": "s5",
+      "teacherId": "t36",
       "count": 2
     },
     {
       "id": "a045",
-      "classId": "c2-6",
-      "subjectId": "s1",
-      "teacherId": "t10",
-      "count": 2
+      "classId": "c3-3",
+      "subjectId": "s3",
+      "teacherId": "t14",
+      "count": 1
     },
     {
       "id": "a046",
-      "classId": "c2-2",
+      "classId": "c3-4",
       "subjectId": "s1",
-      "teacherId": "t10",
+      "teacherId": "t1",
       "count": 2
     },
     {
       "id": "a047",
-      "classId": "c2-5",
-      "subjectId": "s1",
-      "teacherId": "t10",
+      "classId": "c3-5",
+      "subjectId": "s11",
+      "teacherId": "t47",
       "count": 2
     },
     {
       "id": "a048",
-      "classId": "c2-1",
-      "subjectId": "s1",
-      "teacherId": "t10",
-      "count": 2
+      "classId": "c3-6",
+      "subjectId": "s7",
+      "teacherId": "t24",
+      "count": 6
     },
     {
       "id": "a049",
-      "classId": "c2-3",
-      "subjectId": "s1",
-      "teacherId": "t10",
+      "classId": "c3-7",
+      "subjectId": "s8",
+      "teacherId": "t16",
       "count": 2
     },
     {
       "id": "a050",
-      "classId": "c2-4",
-      "subjectId": "s1",
-      "teacherId": "t10",
-      "count": 2
+      "classId": "c1-1",
+      "subjectId": "s4",
+      "teacherId": "t31",
+      "count": 5
     },
     {
       "id": "a051",
-      "classId": "c2-9",
-      "subjectId": "s1",
-      "teacherId": "t10",
+      "classId": "c1-2",
+      "subjectId": "s11",
+      "teacherId": "t52",
       "count": 2
     },
     {
       "id": "a052",
-      "classId": "c2-6",
-      "subjectId": "s5",
-      "teacherId": "t11",
-      "count": 3
+      "classId": "c1-3",
+      "subjectId": "s2",
+      "teacherId": "t49",
+      "count": 5
     },
     {
       "id": "a053",
-      "classId": "c2-7",
-      "subjectId": "s5",
-      "teacherId": "t11",
+      "classId": "c1-4",
+      "subjectId": "s0",
+      "teacherId": "t0",
       "count": 4
     },
     {
       "id": "a054",
-      "classId": "c2-5",
-      "subjectId": "s5",
-      "teacherId": "t11",
-      "count": 3
+      "classId": "c1-5",
+      "subjectId": "s9",
+      "teacherId": "t28",
+      "count": 4
     },
     {
       "id": "a055",
-      "classId": "c2-9",
-      "subjectId": "s5",
-      "teacherId": "t11",
-      "count": 3
+      "classId": "c1-6",
+      "subjectId": "s2",
+      "teacherId": "t6",
+      "count": 5
     },
     {
       "id": "a056",
-      "classId": "c2-8",
-      "subjectId": "s5",
-      "teacherId": "t11",
-      "count": 3
+      "classId": "c1-7",
+      "subjectId": "s1",
+      "teacherId": "t2",
+      "count": 2
     },
     {
       "id": "a057",
-      "classId": "c3-4",
-      "subjectId": "s4",
-      "teacherId": "t12",
-      "count": 7
+      "classId": "c1-8",
+      "subjectId": "s7",
+      "teacherId": "t27",
+      "count": 6
     },
     {
       "id": "a058",
-      "classId": "c3-3",
-      "subjectId": "s4",
-      "teacherId": "t12",
-      "count": 7
+      "classId": "c2-1",
+      "subjectId": "s2",
+      "teacherId": "t35",
+      "count": 5
     },
     {
       "id": "a059",
-      "classId": "c1-3",
+      "classId": "c2-2",
       "subjectId": "s4",
-      "teacherId": "t12",
-      "count": 1
+      "teacherId": "t5",
+      "count": 5
     },
     {
       "id": "a060",
-      "classId": "c2-4",
-      "subjectId": "s9",
-      "teacherId": "t13",
-      "count": 4
+      "classId": "c2-3",
+      "subjectId": "s7",
+      "teacherId": "t51",
+      "count": 6
     },
     {
       "id": "a061",
-      "classId": "c2-2",
-      "subjectId": "s9",
-      "teacherId": "t13",
-      "count": 4
+      "classId": "c2-5",
+      "subjectId": "s4",
+      "teacherId": "t4",
+      "count": 5
     },
     {
       "id": "a062",
-      "classId": "c2-1",
-      "subjectId": "s9",
-      "teacherId": "t13",
-      "count": 4
+      "classId": "c2-6",
+      "subjectId": "s7",
+      "teacherId": "t30",
+      "count": 6
     },
     {
       "id": "a063",
-      "classId": "c2-3",
-      "subjectId": "s9",
-      "teacherId": "t13",
-      "count": 4
+      "classId": "c2-7",
+      "subjectId": "s10",
+      "teacherId": "t17",
+      "count": 2
     },
     {
       "id": "a064",
-      "classId": "c3-3",
-      "subjectId": "s9",
-      "teacherId": "t14",
-      "count": 4
+      "classId": "c2-8",
+      "subjectId": "s1",
+      "teacherId": "t10",
+      "count": 2
     },
     {
       "id": "a065",
-      "classId": "c3-1",
-      "subjectId": "s9",
-      "teacherId": "t14",
+      "classId": "c2-9",
+      "subjectId": "s0",
+      "teacherId": "t20",
       "count": 4
     },
     {
       "id": "a066",
-      "classId": "c3-2",
-      "subjectId": "s9",
-      "teacherId": "t14",
-      "count": 4
+      "classId": "c3-1",
+      "subjectId": "s11",
+      "teacherId": "t47",
+      "count": 2
     },
     {
       "id": "a067",
-      "classId": "c3-4",
-      "subjectId": "s9",
-      "teacherId": "t14",
-      "count": 1
+      "classId": "c3-2",
+      "subjectId": "s4",
+      "teacherId": "t26",
+      "count": 5
     },
     {
       "id": "a068",
-      "classId": "c1-8",
-      "subjectId": "s4",
-      "teacherId": "t15",
-      "count": 6
+      "classId": "c3-3",
+      "subjectId": "s1",
+      "teacherId": "t1",
+      "count": 2
     },
     {
       "id": "a069",
-      "classId": "c1-7",
-      "subjectId": "s4",
-      "teacherId": "t15",
+      "classId": "c3-4",
+      "subjectId": "s7",
+      "teacherId": "t24",
       "count": 6
     },
     {
       "id": "a070",
-      "classId": "c3-7",
-      "subjectId": "s4",
-      "teacherId": "t16",
-      "count": 7
+      "classId": "c3-5",
+      "subjectId": "s5",
+      "teacherId": "t36",
+      "count": 2
     },
     {
       "id": "a071",
-      "classId": "c3-8",
+      "classId": "c3-6",
       "subjectId": "s4",
-      "teacherId": "t16",
-      "count": 7
+      "teacherId": "t22",
+      "count": 5
     },
     {
       "id": "a072",
-      "classId": "c2-6",
-      "subjectId": "s4",
-      "teacherId": "t16",
-      "count": 1
+      "classId": "c3-7",
+      "subjectId": "s2",
+      "teacherId": "t8",
+      "count": 4
     },
     {
       "id": "a073",
-      "classId": "c2-8",
-      "subjectId": "s10",
-      "teacherId": "t17",
-      "count": 2
+      "classId": "c3-8",
+      "subjectId": "s4",
+      "teacherId": "t16",
+      "count": 5
     },
     {
       "id": "a074",
-      "classId": "c2-2",
-      "subjectId": "s10",
-      "teacherId": "t17",
-      "count": 2
+      "classId": "c1-1",
+      "subjectId": "s0",
+      "teacherId": "t0",
+      "count": 4
     },
     {
       "id": "a075",
-      "classId": "c2-3",
+      "classId": "c1-3",
       "subjectId": "s10",
-      "teacherId": "t17",
+      "teacherId": "t48",
       "count": 2
     },
     {
       "id": "a076",
-      "classId": "c2-5",
-      "subjectId": "s10",
-      "teacherId": "t17",
-      "count": 2
+      "classId": "c1-4",
+      "subjectId": "s2",
+      "teacherId": "t6",
+      "count": 5
     },
     {
       "id": "a077",
-      "classId": "c2-1",
-      "subjectId": "s10",
-      "teacherId": "t17",
-      "count": 2
+      "classId": "c1-5",
+      "subjectId": "s7",
+      "teacherId": "t43",
+      "count": 6
     },
     {
       "id": "a078",
-      "classId": "c2-7",
-      "subjectId": "s10",
-      "teacherId": "t17",
-      "count": 2
+      "classId": "c1-6",
+      "subjectId": "s5",
+      "teacherId": "t7",
+      "count": 3
     },
     {
       "id": "a079",
-      "classId": "c2-9",
-      "subjectId": "s10",
-      "teacherId": "t17",
-      "count": 2
+      "classId": "c1-8",
+      "subjectId": "s2",
+      "teacherId": "t40",
+      "count": 5
     },
     {
       "id": "a080",
-      "classId": "c2-4",
-      "subjectId": "s10",
-      "teacherId": "t17",
-      "count": 2
+      "classId": "c2-1",
+      "subjectId": "s0",
+      "teacherId": "t20",
+      "count": 4
     },
     {
       "id": "a081",
-      "classId": "c2-6",
-      "subjectId": "s10",
-      "teacherId": "t17",
-      "count": 2
+      "classId": "c2-2",
+      "subjectId": "s5",
+      "teacherId": "t39",
+      "count": 3
     },
     {
       "id": "a082",
-      "classId": "c3-3",
-      "subjectId": "s6",
-      "teacherId": "t18",
-      "count": 1
+      "classId": "c2-3",
+      "subjectId": "s0",
+      "teacherId": "t19",
+      "count": 4
     },
     {
       "id": "a083",
-      "classId": "c3-1",
-      "subjectId": "s6",
-      "teacherId": "t18",
-      "count": 1
+      "classId": "c2-4",
+      "subjectId": "s11",
+      "teacherId": "t42",
+      "count": 2
     },
     {
       "id": "a084",
-      "classId": "c3-5",
-      "subjectId": "s6",
-      "teacherId": "t18",
-      "count": 1
+      "classId": "c2-5",
+      "subjectId": "s2",
+      "teacherId": "t41",
+      "count": 5
     },
     {
       "id": "a085",
-      "classId": "c2-9",
-      "subjectId": "s6",
-      "teacherId": "t18",
-      "count": 1
+      "classId": "c2-6",
+      "subjectId": "s1",
+      "teacherId": "t10",
+      "count": 2
     },
     {
       "id": "a086",
-      "classId": "c3-6",
-      "subjectId": "s6",
-      "teacherId": "t18",
-      "count": 1
+      "classId": "c2-8",
+      "subjectId": "s2",
+      "teacherId": "t50",
+      "count": 5
     },
     {
       "id": "a087",
-      "classId": "c3-2",
-      "subjectId": "s6",
-      "teacherId": "t18",
+      "classId": "c2-9",
+      "subjectId": "s3",
+      "teacherId": "t22",
       "count": 1
     },
     {
       "id": "a088",
-      "classId": "c3-4",
-      "subjectId": "s6",
-      "teacherId": "t18",
-      "count": 1
+      "classId": "c3-1",
+      "subjectId": "s0",
+      "teacherId": "t25",
+      "count": 4
     },
     {
       "id": "a089",
-      "classId": "c2-8",
-      "subjectId": "s6",
-      "teacherId": "t18",
-      "count": 1
+      "classId": "c3-2",
+      "subjectId": "s2",
+      "teacherId": "t3",
+      "count": 4
     },
     {
       "id": "a090",
-      "classId": "c3-7",
-      "subjectId": "s6",
-      "teacherId": "t18",
-      "count": 2
+      "classId": "c3-4",
+      "subjectId": "s2",
+      "teacherId": "t29",
+      "count": 4
     },
     {
       "id": "a091",
-      "classId": "c3-8",
-      "subjectId": "s6",
-      "teacherId": "t18",
-      "count": 1
+      "classId": "c3-5",
+      "subjectId": "s10",
+      "teacherId": "t21",
+      "count": 2
     },
     {
       "id": "a092",
-      "classId": "c2-2",
+      "classId": "c3-7",
       "subjectId": "s0",
-      "teacherId": "t19",
+      "teacherId": "t23",
       "count": 4
     },
     {
       "id": "a093",
-      "classId": "c2-3",
-      "subjectId": "s0",
-      "teacherId": "t19",
+      "classId": "c3-8",
+      "subjectId": "s9",
+      "teacherId": "t46",
       "count": 4
     },
     {
       "id": "a094",
-      "classId": "c2-5",
-      "subjectId": "s0",
-      "teacherId": "t19",
-      "count": 4
+      "classId": "c1-2",
+      "subjectId": "s6",
+      "teacherId": "t38",
+      "count": 1
     },
     {
       "id": "a095",
-      "classId": "c2-4",
-      "subjectId": "s0",
-      "teacherId": "t19",
+      "classId": "c1-4",
+      "subjectId": "s9",
+      "teacherId": "t37",
       "count": 4
     },
     {
       "id": "a096",
-      "classId": "c1-8",
-      "subjectId": "s0",
-      "teacherId": "t20",
-      "count": 4
+      "classId": "c1-5",
+      "subjectId": "s4",
+      "teacherId": "t33",
+      "count": 5
     },
     {
       "id": "a097",
-      "classId": "c2-8",
-      "subjectId": "s0",
-      "teacherId": "t20",
-      "count": 4
+      "classId": "c1-6",
+      "subjectId": "s7",
+      "teacherId": "t43",
+      "count": 6
     },
     {
       "id": "a098",
-      "classId": "c1-6",
+      "classId": "c1-7",
       "subjectId": "s0",
-      "teacherId": "t20",
+      "teacherId": "t0",
       "count": 4
     },
     {
       "id": "a099",
-      "classId": "c2-1",
-      "subjectId": "s0",
-      "teacherId": "t20",
-      "count": 4
+      "classId": "c1-8",
+      "subjectId": "s5",
+      "teacherId": "t7",
+      "count": 3
     },
     {
       "id": "a100",
-      "classId": "c2-9",
-      "subjectId": "s0",
-      "teacherId": "t20",
-      "count": 4
+      "classId": "c2-1",
+      "subjectId": "s5",
+      "teacherId": "t39",
+      "count": 3
     },
     {
       "id": "a101",
-      "classId": "c3-1",
-      "subjectId": "s10",
-      "teacherId": "t21",
-      "count": 2
+      "classId": "c2-4",
+      "subjectId": "s7",
+      "teacherId": "t51",
+      "count": 6
     },
     {
       "id": "a102",
-      "classId": "c3-5",
-      "subjectId": "s10",
-      "teacherId": "t21",
-      "count": 2
+      "classId": "c2-5",
+      "subjectId": "s5",
+      "teacherId": "t11",
+      "count": 3
     },
     {
       "id": "a103",
-      "classId": "c3-7",
-      "subjectId": "s10",
-      "teacherId": "t21",
-      "count": 2
+      "classId": "c2-7",
+      "subjectId": "s2",
+      "teacherId": "t50",
+      "count": 5
     },
     {
       "id": "a104",
-      "classId": "c3-8",
-      "subjectId": "s10",
-      "teacherId": "t21",
+      "classId": "c2-9",
+      "subjectId": "s11",
+      "teacherId": "t42",
       "count": 2
     },
     {
       "id": "a105",
-      "classId": "c3-6",
-      "subjectId": "s10",
-      "teacherId": "t21",
-      "count": 2
+      "classId": "c3-1",
+      "subjectId": "s2",
+      "teacherId": "t3",
+      "count": 4
     },
     {
       "id": "a106",
-      "classId": "c3-4",
-      "subjectId": "s10",
-      "teacherId": "t21",
-      "count": 2
+      "classId": "c3-2",
+      "subjectId": "s0",
+      "teacherId": "t25",
+      "count": 4
     },
     {
       "id": "a107",
-      "classId": "c3-2",
-      "subjectId": "s10",
-      "teacherId": "t21",
-      "count": 2
+      "classId": "c3-3",
+      "subjectId": "s7",
+      "teacherId": "t9",
+      "count": 6
     },
     {
       "id": "a108",
-      "classId": "c3-3",
-      "subjectId": "s10",
-      "teacherId": "t21",
+      "classId": "c3-4",
+      "subjectId": "s11",
+      "teacherId": "t47",
       "count": 2
     },
     {
       "id": "a109",
-      "classId": "c2-9",
-      "subjectId": "s4",
-      "teacherId": "t22",
-      "count": 1
+      "classId": "c3-5",
+      "subjectId": "s7",
+      "teacherId": "t24",
+      "count": 6
     },
     {
       "id": "a110",
       "classId": "c3-6",
-      "subjectId": "s4",
-      "teacherId": "t22",
-      "count": 7
+      "subjectId": "s3",
+      "teacherId": "t40",
+      "count": 1
     },
     {
       "id": "a111",
-      "classId": "c3-5",
-      "subjectId": "s4",
-      "teacherId": "t22",
-      "count": 7
+      "classId": "c3-7",
+      "subjectId": "s9",
+      "teacherId": "t46",
+      "count": 4
     },
     {
       "id": "a112",
-      "classId": "c2-6",
-      "subjectId": "s0",
-      "teacherId": "t23",
+      "classId": "c3-8",
+      "subjectId": "s2",
+      "teacherId": "t29",
       "count": 4
     },
     {
       "id": "a113",
-      "classId": "c2-7",
-      "subjectId": "s0",
-      "teacherId": "t23",
-      "count": 4
+      "classId": "c1-1",
+      "subjectId": "s10",
+      "teacherId": "t48",
+      "count": 2
     },
     {
       "id": "a114",
-      "classId": "c3-6",
-      "subjectId": "s0",
-      "teacherId": "t23",
-      "count": 4
+      "classId": "c1-2",
+      "subjectId": "s7",
+      "teacherId": "t44",
+      "count": 6
     },
     {
       "id": "a115",
-      "classId": "c3-8",
-      "subjectId": "s0",
-      "teacherId": "t23",
+      "classId": "c1-3",
+      "subjectId": "s9",
+      "teacherId": "t37",
       "count": 4
     },
     {
       "id": "a116",
-      "classId": "c3-7",
+      "classId": "c1-5",
+      "subjectId": "s2",
+      "teacherId": "t6",
+      "count": 5
+    },
+    {
+      "id": "a117",
+      "classId": "c1-7",
+      "subjectId": "s4",
+      "teacherId": "t15",
+      "count": 5
+    },
+    {
+      "id": "a118",
+      "classId": "c1-8",
+      "subjectId": "s11",
+      "teacherId": "t52",
+      "count": 2
+    },
+    {
+      "id": "a119",
+      "classId": "c2-1",
+      "subjectId": "s10",
+      "teacherId": "t17",
+      "count": 2
+    },
+    {
+      "id": "a120",
+      "classId": "c2-2",
+      "subjectId": "s7",
+      "teacherId": "t51",
+      "count": 6
+    },
+    {
+      "id": "a121",
+      "classId": "c2-3",
+      "subjectId": "s6",
+      "teacherId": "t39",
+      "count": 1
+    },
+    {
+      "id": "a122",
+      "classId": "c2-4",
+      "subjectId": "s3",
+      "teacherId": "t41",
+      "count": 1
+    },
+    {
+      "id": "a123",
+      "classId": "c2-5",
+      "subjectId": "s7",
+      "teacherId": "t30",
+      "count": 6
+    },
+    {
+      "id": "a124",
+      "classId": "c2-6",
+      "subjectId": "s11",
+      "teacherId": "t42",
+      "count": 2
+    },
+    {
+      "id": "a125",
+      "classId": "c2-7",
+      "subjectId": "s5",
+      "teacherId": "t11",
+      "count": 3
+    },
+    {
+      "id": "a126",
+      "classId": "c2-8",
+      "subjectId": "s9",
+      "teacherId": "t32",
+      "count": 4
+    },
+    {
+      "id": "a127",
+      "classId": "c2-9",
+      "subjectId": "s7",
+      "teacherId": "t27",
+      "count": 6
+    },
+    {
+      "id": "a128",
+      "classId": "c3-1",
+      "subjectId": "s7",
+      "teacherId": "t9",
+      "count": 6
+    },
+    {
+      "id": "a129",
+      "classId": "c3-3",
+      "subjectId": "s4",
+      "teacherId": "t12",
+      "count": 5
+    },
+    {
+      "id": "a130",
+      "classId": "c3-4",
+      "subjectId": "s9",
+      "teacherId": "t45",
+      "count": 4
+    },
+    {
+      "id": "a131",
+      "classId": "c3-6",
       "subjectId": "s0",
       "teacherId": "t23",
       "count": 4
     },
     {
-      "id": "a117",
-      "classId": "c3-5",
-      "subjectId": "s7",
-      "teacherId": "t24",
-      "count": 6
-    },
-    {
-      "id": "a118",
-      "classId": "c3-6",
-      "subjectId": "s7",
-      "teacherId": "t24",
-      "count": 6
-    },
-    {
-      "id": "a119",
-      "classId": "c3-4",
-      "subjectId": "s7",
-      "teacherId": "t24",
-      "count": 6
-    },
-    {
-      "id": "a120",
+      "id": "a132",
       "classId": "c3-7",
       "subjectId": "s7",
       "teacherId": "t24",
       "count": 6
     },
     {
-      "id": "a121",
-      "classId": "c3-5",
-      "subjectId": "s0",
-      "teacherId": "t25",
-      "count": 4
-    },
-    {
-      "id": "a122",
-      "classId": "c3-1",
-      "subjectId": "s0",
-      "teacherId": "t25",
-      "count": 4
-    },
-    {
-      "id": "a123",
-      "classId": "c3-4",
-      "subjectId": "s0",
-      "teacherId": "t25",
-      "count": 4
-    },
-    {
-      "id": "a124",
-      "classId": "c3-2",
-      "subjectId": "s0",
-      "teacherId": "t25",
-      "count": 4
-    },
-    {
-      "id": "a125",
-      "classId": "c3-3",
-      "subjectId": "s0",
-      "teacherId": "t25",
-      "count": 4
-    },
-    {
-      "id": "a126",
-      "classId": "c3-1",
-      "subjectId": "s4",
-      "teacherId": "t26",
-      "count": 7
-    },
-    {
-      "id": "a127",
-      "classId": "c3-2",
-      "subjectId": "s4",
-      "teacherId": "t26",
-      "count": 7
-    },
-    {
-      "id": "a128",
-      "classId": "c2-2",
-      "subjectId": "s4",
-      "teacherId": "t26",
-      "count": 1
-    },
-    {
-      "id": "a129",
-      "classId": "c1-7",
-      "subjectId": "s7",
-      "teacherId": "t27",
-      "count": 6
-    },
-    {
-      "id": "a130",
-      "classId": "c2-9",
-      "subjectId": "s7",
-      "teacherId": "t27",
-      "count": 6
-    },
-    {
-      "id": "a131",
-      "classId": "c1-8",
-      "subjectId": "s7",
-      "teacherId": "t27",
-      "count": 6
-    },
-    {
-      "id": "a132",
-      "classId": "c1-7",
-      "subjectId": "s9",
-      "teacherId": "t28",
-      "count": 4
-    },
-    {
       "id": "a133",
-      "classId": "c1-6",
-      "subjectId": "s9",
-      "teacherId": "t28",
-      "count": 4
+      "classId": "c3-8",
+      "subjectId": "s11",
+      "teacherId": "t47",
+      "count": 2
     },
     {
       "id": "a134",
-      "classId": "c1-5",
+      "classId": "c1-2",
       "subjectId": "s9",
-      "teacherId": "t28",
+      "teacherId": "t37",
       "count": 4
     },
     {
       "id": "a135",
-      "classId": "c1-8",
-      "subjectId": "s9",
-      "teacherId": "t28",
-      "count": 4
+      "classId": "c1-3",
+      "subjectId": "s5",
+      "teacherId": "t38",
+      "count": 3
     },
     {
       "id": "a136",
-      "classId": "c3-4",
-      "subjectId": "s2",
-      "teacherId": "t29",
-      "count": 4
+      "classId": "c1-4",
+      "subjectId": "s7",
+      "teacherId": "t44",
+      "count": 6
     },
     {
       "id": "a137",
-      "classId": "c3-6",
-      "subjectId": "s2",
-      "teacherId": "t29",
-      "count": 4
+      "classId": "c1-7",
+      "subjectId": "s7",
+      "teacherId": "t27",
+      "count": 6
     },
     {
       "id": "a138",
-      "classId": "c3-8",
-      "subjectId": "s2",
-      "teacherId": "t29",
-      "count": 4
+      "classId": "c1-8",
+      "subjectId": "s3",
+      "teacherId": "t15",
+      "count": 1
     },
     {
       "id": "a139",
-      "classId": "c3-5",
-      "subjectId": "s2",
-      "teacherId": "t29",
-      "count": 4
+      "classId": "c2-3",
+      "subjectId": "s5",
+      "teacherId": "t39",
+      "count": 3
     },
     {
       "id": "a140",
-      "classId": "c2-8",
-      "subjectId": "s7",
-      "teacherId": "t30",
-      "count": 6
+      "classId": "c2-4",
+      "subjectId": "s2",
+      "teacherId": "t41",
+      "count": 5
     },
     {
       "id": "a141",
       "classId": "c2-5",
-      "subjectId": "s7",
-      "teacherId": "t30",
-      "count": 6
+      "subjectId": "s9",
+      "teacherId": "t32",
+      "count": 4
     },
     {
       "id": "a142",
       "classId": "c2-6",
-      "subjectId": "s7",
-      "teacherId": "t30",
-      "count": 6
+      "subjectId": "s5",
+      "teacherId": "t11",
+      "count": 3
     },
     {
       "id": "a143",
       "classId": "c2-7",
-      "subjectId": "s7",
-      "teacherId": "t30",
-      "count": 6
+      "subjectId": "s1",
+      "teacherId": "t10",
+      "count": 2
     },
     {
       "id": "a144",
-      "classId": "c1-1",
+      "classId": "c2-8",
       "subjectId": "s4",
-      "teacherId": "t31",
+      "teacherId": "t34",
       "count": 5
     },
     {
       "id": "a145",
-      "classId": "c1-2",
-      "subjectId": "s4",
-      "teacherId": "t31",
-      "count": 6
-    },
-    {
-      "id": "a146",
-      "classId": "c1-3",
-      "subjectId": "s4",
-      "teacherId": "t31",
+      "classId": "c2-9",
+      "subjectId": "s2",
+      "teacherId": "t50",
       "count": 5
     },
     {
+      "id": "a146",
+      "classId": "c3-2",
+      "subjectId": "s7",
+      "teacherId": "t9",
+      "count": 6
+    },
+    {
       "id": "a147",
-      "classId": "c2-5",
-      "subjectId": "s9",
-      "teacherId": "t32",
-      "count": 4
+      "classId": "c3-3",
+      "subjectId": "s6",
+      "teacherId": "t18",
+      "count": 1
     },
     {
       "id": "a148",
-      "classId": "c2-8",
-      "subjectId": "s9",
-      "teacherId": "t32",
-      "count": 4
+      "classId": "c3-4",
+      "subjectId": "s4",
+      "teacherId": "t12",
+      "count": 5
     },
     {
       "id": "a149",
-      "classId": "c2-6",
-      "subjectId": "s9",
-      "teacherId": "t32",
+      "classId": "c3-5",
+      "subjectId": "s0",
+      "teacherId": "t25",
       "count": 4
     },
     {
       "id": "a150",
-      "classId": "c2-7",
+      "classId": "c3-6",
+      "subjectId": "s9",
+      "teacherId": "t45",
+      "count": 4
+    },
+    {
+      "id": "a151",
+      "classId": "c3-8",
+      "subjectId": "s0",
+      "teacherId": "t23",
+      "count": 4
+    },
+    {
+      "id": "a152",
+      "classId": "c1-2",
+      "subjectId": "s0",
+      "teacherId": "t0",
+      "count": 4
+    },
+    {
+      "id": "a153",
+      "classId": "c1-3",
+      "subjectId": "s4",
+      "teacherId": "t31",
+      "count": 5
+    },
+    {
+      "id": "a154",
+      "classId": "c2-2",
+      "subjectId": "s11",
+      "teacherId": "t42",
+      "count": 2
+    },
+    {
+      "id": "a155",
+      "classId": "c2-4",
+      "subjectId": "s6",
+      "teacherId": "t39",
+      "count": 1
+    },
+    {
+      "id": "a156",
+      "classId": "c2-5",
+      "subjectId": "s10",
+      "teacherId": "t17",
+      "count": 2
+    },
+    {
+      "id": "a157",
+      "classId": "c2-6",
       "subjectId": "s9",
       "teacherId": "t32",
       "count": 4
     },
     {
-      "id": "a151",
-      "classId": "c1-4",
-      "subjectId": "s4",
-      "teacherId": "t33",
-      "count": 5
-    },
-    {
-      "id": "a152",
-      "classId": "c1-5",
-      "subjectId": "s4",
-      "teacherId": "t33",
-      "count": 6
-    },
-    {
-      "id": "a153",
-      "classId": "c1-6",
-      "subjectId": "s4",
-      "teacherId": "t33",
-      "count": 5
-    },
-    {
-      "id": "a154",
-      "classId": "c2-8",
-      "subjectId": "s4",
-      "teacherId": "t34",
-      "count": 6
-    },
-    {
-      "id": "a155",
-      "classId": "c2-9",
-      "subjectId": "s4",
-      "teacherId": "t34",
-      "count": 5
-    },
-    {
-      "id": "a156",
+      "id": "a158",
       "classId": "c2-7",
       "subjectId": "s4",
       "teacherId": "t34",
       "count": 5
     },
     {
-      "id": "a157",
-      "classId": "c2-3",
-      "subjectId": "s2",
-      "teacherId": "t35",
-      "count": 5
-    },
-    {
-      "id": "a158",
-      "classId": "c2-1",
-      "subjectId": "s2",
-      "teacherId": "t35",
-      "count": 6
-    },
-    {
       "id": "a159",
-      "classId": "c2-2",
-      "subjectId": "s2",
-      "teacherId": "t35",
-      "count": 5
+      "classId": "c2-9",
+      "subjectId": "s1",
+      "teacherId": "t10",
+      "count": 2
     },
     {
       "id": "a160",
-      "classId": "c3-6",
-      "subjectId": "s5",
-      "teacherId": "t36",
-      "count": 2
+      "classId": "c3-4",
+      "subjectId": "s0",
+      "teacherId": "t25",
+      "count": 4
     },
     {
       "id": "a161",
       "classId": "c3-5",
-      "subjectId": "s5",
-      "teacherId": "t36",
-      "count": 2
+      "subjectId": "s4",
+      "teacherId": "t22",
+      "count": 5
     },
     {
       "id": "a162",
-      "classId": "c3-4",
-      "subjectId": "s5",
-      "teacherId": "t36",
+      "classId": "c3-8",
+      "subjectId": "s10",
+      "teacherId": "t21",
       "count": 2
     },
     {
       "id": "a163",
-      "classId": "c3-2",
-      "subjectId": "s5",
-      "teacherId": "t36",
+      "classId": "c1-1",
+      "subjectId": "s11",
+      "teacherId": "t52",
       "count": 2
     },
     {
       "id": "a164",
-      "classId": "c3-1",
+      "classId": "c1-4",
       "subjectId": "s5",
-      "teacherId": "t36",
-      "count": 2
+      "teacherId": "t38",
+      "count": 3
     },
     {
       "id": "a165",
-      "classId": "c3-3",
+      "classId": "c1-7",
       "subjectId": "s5",
-      "teacherId": "t36",
-      "count": 2
+      "teacherId": "t7",
+      "count": 3
     },
     {
       "id": "a166",
-      "classId": "c3-7",
-      "subjectId": "s5",
-      "teacherId": "t36",
+      "classId": "c2-3",
+      "subjectId": "s1",
+      "teacherId": "t10",
       "count": 2
     },
     {
       "id": "a167",
-      "classId": "c3-8",
-      "subjectId": "s5",
-      "teacherId": "t36",
-      "count": 2
+      "classId": "c3-3",
+      "subjectId": "s2",
+      "teacherId": "t3",
+      "count": 4
     },
     {
       "id": "a168",
-      "classId": "c1-1",
-      "subjectId": "s9",
-      "teacherId": "t37",
+      "classId": "c3-6",
+      "subjectId": "s2",
+      "teacherId": "t29",
       "count": 4
     },
     {
       "id": "a169",
-      "classId": "c1-3",
-      "subjectId": "s9",
-      "teacherId": "t37",
-      "count": 4
+      "classId": "c3-7",
+      "subjectId": "s10",
+      "teacherId": "t21",
+      "count": 2
     },
     {
       "id": "a170",
-      "classId": "c1-2",
-      "subjectId": "s9",
-      "teacherId": "t37",
-      "count": 4
+      "classId": "c1-1",
+      "subjectId": "s3",
+      "teacherId": "t49",
+      "count": 1
     },
     {
       "id": "a171",
-      "classId": "c1-4",
-      "subjectId": "s9",
-      "teacherId": "t37",
-      "count": 4
-    },
-    {
-      "id": "a172",
-      "classId": "c1-3",
-      "subjectId": "s5",
-      "teacherId": "t38",
-      "count": 4
-    },
-    {
-      "id": "a173",
       "classId": "c1-2",
       "subjectId": "s5",
       "teacherId": "t38",
-      "count": 4
+      "count": 3
+    },
+    {
+      "id": "a172",
+      "classId": "c1-5",
+      "subjectId": "s1",
+      "teacherId": "t2",
+      "count": 2
+    },
+    {
+      "id": "a173",
+      "classId": "c1-6",
+      "subjectId": "s11",
+      "teacherId": "t52",
+      "count": 2
     },
     {
       "id": "a174",
-      "classId": "c1-4",
-      "subjectId": "s5",
-      "teacherId": "t38",
+      "classId": "c1-8",
+      "subjectId": "s0",
+      "teacherId": "t20",
       "count": 4
     },
     {
       "id": "a175",
-      "classId": "c1-1",
-      "subjectId": "s5",
-      "teacherId": "t38",
-      "count": 4
+      "classId": "c2-1",
+      "subjectId": "s1",
+      "teacherId": "t10",
+      "count": 2
     },
     {
       "id": "a176",
       "classId": "c2-2",
-      "subjectId": "s5",
+      "subjectId": "s6",
       "teacherId": "t39",
-      "count": 4
+      "count": 1
     },
     {
       "id": "a177",
-      "classId": "c2-4",
-      "subjectId": "s5",
-      "teacherId": "t39",
+      "classId": "c2-3",
+      "subjectId": "s9",
+      "teacherId": "t13",
       "count": 4
     },
     {
       "id": "a178",
-      "classId": "c2-3",
-      "subjectId": "s5",
-      "teacherId": "t39",
+      "classId": "c2-4",
+      "subjectId": "s0",
+      "teacherId": "t19",
       "count": 4
     },
     {
       "id": "a179",
-      "classId": "c2-1",
-      "subjectId": "s5",
-      "teacherId": "t39",
-      "count": 4
-    },
-    {
-      "id": "a180",
-      "classId": "c2-6",
-      "subjectId": "s5",
-      "teacherId": "t39",
-      "count": 1
-    },
-    {
-      "id": "a181",
-      "classId": "c2-5",
-      "subjectId": "s5",
-      "teacherId": "t39",
-      "count": 1
-    },
-    {
-      "id": "a182",
-      "classId": "c1-8",
-      "subjectId": "s2",
-      "teacherId": "t40",
-      "count": 5
-    },
-    {
-      "id": "a183",
-      "classId": "c3-6",
-      "subjectId": "s2",
-      "teacherId": "t40",
-      "count": 1
-    },
-    {
-      "id": "a184",
-      "classId": "c1-7",
-      "subjectId": "s2",
-      "teacherId": "t40",
-      "count": 5
-    },
-    {
-      "id": "a185",
-      "classId": "c3-5",
-      "subjectId": "s2",
-      "teacherId": "t40",
-      "count": 1
-    },
-    {
-      "id": "a186",
-      "classId": "c2-4",
-      "subjectId": "s2",
-      "teacherId": "t41",
-      "count": 6
-    },
-    {
-      "id": "a187",
-      "classId": "c2-5",
-      "subjectId": "s2",
-      "teacherId": "t41",
-      "count": 5
-    },
-    {
-      "id": "a188",
-      "classId": "c2-6",
-      "subjectId": "s2",
-      "teacherId": "t41",
-      "count": 5
-    },
-    {
-      "id": "a189",
       "classId": "c2-7",
       "subjectId": "s11",
       "teacherId": "t42",
       "count": 2
     },
     {
-      "id": "a190",
-      "classId": "c2-2",
-      "subjectId": "s11",
-      "teacherId": "t42",
+      "id": "a180",
+      "classId": "c3-3",
+      "subjectId": "s0",
+      "teacherId": "t25",
+      "count": 4
+    },
+    {
+      "id": "a181",
+      "classId": "c3-5",
+      "subjectId": "s2",
+      "teacherId": "t29",
+      "count": 4
+    },
+    {
+      "id": "a182",
+      "classId": "c3-6",
+      "subjectId": "s8",
+      "teacherId": "t22",
       "count": 2
+    },
+    {
+      "id": "a183",
+      "classId": "c3-7",
+      "subjectId": "s11",
+      "teacherId": "t47",
+      "count": 2
+    },
+    {
+      "id": "a184",
+      "classId": "c1-4",
+      "subjectId": "s10",
+      "teacherId": "t48",
+      "count": 2
+    },
+    {
+      "id": "a185",
+      "classId": "c1-6",
+      "subjectId": "s0",
+      "teacherId": "t20",
+      "count": 4
+    },
+    {
+      "id": "a186",
+      "classId": "c2-3",
+      "subjectId": "s4",
+      "teacherId": "t5",
+      "count": 5
+    },
+    {
+      "id": "a187",
+      "classId": "c2-8",
+      "subjectId": "s5",
+      "teacherId": "t11",
+      "count": 3
+    },
+    {
+      "id": "a188",
+      "classId": "c3-1",
+      "subjectId": "s9",
+      "teacherId": "t14",
+      "count": 4
+    },
+    {
+      "id": "a189",
+      "classId": "c3-3",
+      "subjectId": "s11",
+      "teacherId": "t47",
+      "count": 2
+    },
+    {
+      "id": "a190",
+      "classId": "c1-3",
+      "subjectId": "s6",
+      "teacherId": "t38",
+      "count": 1
     },
     {
       "id": "a191",
-      "classId": "c2-6",
-      "subjectId": "s11",
-      "teacherId": "t42",
-      "count": 2
+      "classId": "c1-5",
+      "subjectId": "s5",
+      "teacherId": "t7",
+      "count": 3
     },
     {
       "id": "a192",
-      "classId": "c2-9",
-      "subjectId": "s11",
-      "teacherId": "t42",
+      "classId": "c1-6",
+      "subjectId": "s1",
+      "teacherId": "t2",
       "count": 2
     },
     {
       "id": "a193",
-      "classId": "c2-4",
-      "subjectId": "s11",
-      "teacherId": "t42",
-      "count": 2
+      "classId": "c2-2",
+      "subjectId": "s9",
+      "teacherId": "t13",
+      "count": 4
     },
     {
       "id": "a194",
-      "classId": "c2-3",
-      "subjectId": "s11",
-      "teacherId": "t42",
-      "count": 2
+      "classId": "c2-9",
+      "subjectId": "s9",
+      "teacherId": "t46",
+      "count": 4
     },
     {
       "id": "a195",
-      "classId": "c2-5",
-      "subjectId": "s11",
-      "teacherId": "t42",
-      "count": 2
+      "classId": "c3-2",
+      "subjectId": "s9",
+      "teacherId": "t14",
+      "count": 4
     },
     {
       "id": "a196",
-      "classId": "c2-8",
-      "subjectId": "s11",
-      "teacherId": "t42",
+      "classId": "c3-3",
+      "subjectId": "s8",
+      "teacherId": "t12",
       "count": 2
     },
     {
       "id": "a197",
+      "classId": "c3-5",
+      "subjectId": "s6",
+      "teacherId": "t18",
+      "count": 1
+    },
+    {
+      "id": "a198",
+      "classId": "c3-8",
+      "subjectId": "s8",
+      "teacherId": "t16",
+      "count": 2
+    },
+    {
+      "id": "a199",
+      "classId": "c1-2",
+      "subjectId": "s10",
+      "teacherId": "t48",
+      "count": 2
+    },
+    {
+      "id": "a200",
+      "classId": "c2-3",
+      "subjectId": "s10",
+      "teacherId": "t17",
+      "count": 2
+    },
+    {
+      "id": "a201",
+      "classId": "c2-6",
+      "subjectId": "s2",
+      "teacherId": "t41",
+      "count": 5
+    },
+    {
+      "id": "a202",
+      "classId": "c2-9",
+      "subjectId": "s5",
+      "teacherId": "t11",
+      "count": 3
+    },
+    {
+      "id": "a203",
+      "classId": "c3-1",
+      "subjectId": "s6",
+      "teacherId": "t18",
+      "count": 1
+    },
+    {
+      "id": "a204",
+      "classId": "c3-7",
+      "subjectId": "s1",
+      "teacherId": "t1",
+      "count": 2
+    },
+    {
+      "id": "a205",
+      "classId": "c1-1",
+      "subjectId": "s9",
+      "teacherId": "t37",
+      "count": 4
+    },
+    {
+      "id": "a206",
+      "classId": "c2-1",
+      "subjectId": "s9",
+      "teacherId": "t13",
+      "count": 4
+    },
+    {
+      "id": "a207",
+      "classId": "c3-1",
+      "subjectId": "s8",
+      "teacherId": "t26",
+      "count": 2
+    },
+    {
+      "id": "a208",
+      "classId": "c3-5",
+      "subjectId": "s9",
+      "teacherId": "t45",
+      "count": 4
+    },
+    {
+      "id": "a209",
+      "classId": "c3-6",
+      "subjectId": "s5",
+      "teacherId": "t36",
+      "count": 2
+    },
+    {
+      "id": "a210",
+      "classId": "c1-1",
+      "subjectId": "s5",
+      "teacherId": "t38",
+      "count": 3
+    },
+    {
+      "id": "a211",
+      "classId": "c1-2",
+      "subjectId": "s3",
+      "teacherId": "t31",
+      "count": 1
+    },
+    {
+      "id": "a212",
+      "classId": "c1-4",
+      "subjectId": "s1",
+      "teacherId": "t2",
+      "count": 2
+    },
+    {
+      "id": "a213",
       "classId": "c2-1",
       "subjectId": "s11",
       "teacherId": "t42",
       "count": 2
     },
     {
-      "id": "a198",
-      "classId": "c1-6",
-      "subjectId": "s7",
-      "teacherId": "t43",
-      "count": 6
-    },
-    {
-      "id": "a199",
-      "classId": "c3-8",
-      "subjectId": "s7",
-      "teacherId": "t43",
-      "count": 6
-    },
-    {
-      "id": "a200",
-      "classId": "c1-5",
-      "subjectId": "s7",
-      "teacherId": "t43",
-      "count": 6
-    },
-    {
-      "id": "a201",
-      "classId": "c1-1",
-      "subjectId": "s7",
-      "teacherId": "t44",
-      "count": 6
-    },
-    {
-      "id": "a202",
-      "classId": "c1-2",
-      "subjectId": "s7",
-      "teacherId": "t44",
-      "count": 6
-    },
-    {
-      "id": "a203",
-      "classId": "c1-3",
-      "subjectId": "s7",
-      "teacherId": "t44",
-      "count": 6
-    },
-    {
-      "id": "a204",
-      "classId": "c1-4",
-      "subjectId": "s7",
-      "teacherId": "t44",
-      "count": 6
-    },
-    {
-      "id": "a205",
-      "classId": "c3-6",
-      "subjectId": "s9",
-      "teacherId": "t45",
-      "count": 4
-    },
-    {
-      "id": "a206",
-      "classId": "c3-4",
-      "subjectId": "s9",
-      "teacherId": "t45",
-      "count": 4
-    },
-    {
-      "id": "a207",
-      "classId": "c3-5",
-      "subjectId": "s9",
-      "teacherId": "t45",
-      "count": 4
-    },
-    {
-      "id": "a208",
-      "classId": "c1-6",
-      "subjectId": "s9",
-      "teacherId": "t45",
+      "id": "a214",
+      "classId": "c2-8",
+      "subjectId": "s6",
+      "teacherId": "t18",
       "count": 1
     },
     {
-      "id": "a209",
-      "classId": "c3-7",
-      "subjectId": "s9",
-      "teacherId": "t46",
-      "count": 4
-    },
-    {
-      "id": "a210",
-      "classId": "c3-8",
-      "subjectId": "s9",
-      "teacherId": "t46",
-      "count": 4
-    },
-    {
-      "id": "a211",
-      "classId": "c2-9",
-      "subjectId": "s9",
-      "teacherId": "t46",
-      "count": 4
-    },
-    {
-      "id": "a212",
-      "classId": "c3-8",
-      "subjectId": "s11",
-      "teacherId": "t47",
-      "count": 2
-    },
-    {
-      "id": "a213",
-      "classId": "c3-4",
-      "subjectId": "s11",
-      "teacherId": "t47",
-      "count": 2
-    },
-    {
-      "id": "a214",
-      "classId": "c3-1",
-      "subjectId": "s11",
-      "teacherId": "t47",
-      "count": 2
-    },
-    {
       "id": "a215",
-      "classId": "c3-5",
+      "classId": "c3-2",
       "subjectId": "s11",
       "teacherId": "t47",
       "count": 2
     },
     {
       "id": "a216",
-      "classId": "c3-7",
-      "subjectId": "s11",
-      "teacherId": "t47",
+      "classId": "c3-6",
+      "subjectId": "s10",
+      "teacherId": "t21",
       "count": 2
     },
     {
       "id": "a217",
-      "classId": "c3-2",
-      "subjectId": "s11",
-      "teacherId": "t47",
-      "count": 2
-    },
-    {
-      "id": "a218",
-      "classId": "c3-3",
-      "subjectId": "s11",
-      "teacherId": "t47",
-      "count": 2
-    },
-    {
-      "id": "a219",
-      "classId": "c3-6",
-      "subjectId": "s11",
-      "teacherId": "t47",
-      "count": 2
-    },
-    {
-      "id": "a220",
-      "classId": "c1-5",
-      "subjectId": "s10",
-      "teacherId": "t48",
-      "count": 2
-    },
-    {
-      "id": "a221",
-      "classId": "c1-8",
-      "subjectId": "s10",
-      "teacherId": "t48",
-      "count": 2
-    },
-    {
-      "id": "a222",
       "classId": "c1-7",
       "subjectId": "s10",
       "teacherId": "t48",
       "count": 2
     },
     {
-      "id": "a223",
-      "classId": "c1-2",
-      "subjectId": "s10",
-      "teacherId": "t48",
+      "id": "a218",
+      "classId": "c1-8",
+      "subjectId": "s9",
+      "teacherId": "t28",
+      "count": 4
+    },
+    {
+      "id": "a219",
+      "classId": "c3-4",
+      "subjectId": "s8",
+      "teacherId": "t12",
       "count": 2
+    },
+    {
+      "id": "a220",
+      "classId": "c2-4",
+      "subjectId": "s1",
+      "teacherId": "t10",
+      "count": 2
+    },
+    {
+      "id": "a221",
+      "classId": "c1-7",
+      "subjectId": "s11",
+      "teacherId": "t52",
+      "count": 2
+    },
+    {
+      "id": "a222",
+      "classId": "c2-2",
+      "subjectId": "s10",
+      "teacherId": "t17",
+      "count": 2
+    },
+    {
+      "id": "a223",
+      "classId": "c2-7",
+      "subjectId": "s9",
+      "teacherId": "t32",
+      "count": 4
     },
     {
       "id": "a224",
-      "classId": "c1-4",
-      "subjectId": "s10",
-      "teacherId": "t48",
-      "count": 2
+      "classId": "c1-3",
+      "subjectId": "s3",
+      "teacherId": "t12",
+      "count": 1
     },
     {
       "id": "a225",
-      "classId": "c1-1",
-      "subjectId": "s10",
-      "teacherId": "t48",
-      "count": 2
+      "classId": "c1-7",
+      "subjectId": "s3",
+      "teacherId": "t15",
+      "count": 1
     },
     {
       "id": "a226",
-      "classId": "c1-3",
-      "subjectId": "s10",
-      "teacherId": "t48",
+      "classId": "c2-5",
+      "subjectId": "s1",
+      "teacherId": "t10",
       "count": 2
     },
     {
       "id": "a227",
-      "classId": "c1-6",
-      "subjectId": "s10",
-      "teacherId": "t48",
+      "classId": "c3-1",
+      "subjectId": "s1",
+      "teacherId": "t1",
       "count": 2
     },
     {
       "id": "a228",
-      "classId": "c1-3",
+      "classId": "c1-2",
       "subjectId": "s2",
       "teacherId": "t49",
       "count": 5
     },
     {
       "id": "a229",
-      "classId": "c1-1",
-      "subjectId": "s2",
-      "teacherId": "t49",
-      "count": 6
+      "classId": "c1-3",
+      "subjectId": "s1",
+      "teacherId": "t2",
+      "count": 2
     },
     {
       "id": "a230",
-      "classId": "c1-2",
-      "subjectId": "s2",
-      "teacherId": "t49",
-      "count": 5
+      "classId": "c2-1",
+      "subjectId": "s6",
+      "teacherId": "t39",
+      "count": 1
     },
     {
       "id": "a231",
-      "classId": "c2-9",
-      "subjectId": "s2",
-      "teacherId": "t50",
-      "count": 5
+      "classId": "c2-3",
+      "subjectId": "s3",
+      "teacherId": "t5",
+      "count": 1
     },
     {
       "id": "a232",
-      "classId": "c2-7",
-      "subjectId": "s2",
-      "teacherId": "t50",
-      "count": 6
+      "classId": "c3-3",
+      "subjectId": "s5",
+      "teacherId": "t36",
+      "count": 2
     },
     {
       "id": "a233",
-      "classId": "c2-8",
-      "subjectId": "s2",
-      "teacherId": "t50",
-      "count": 5
+      "classId": "c3-8",
+      "subjectId": "s3",
+      "teacherId": "t8",
+      "count": 1
     },
     {
       "id": "a234",
       "classId": "c2-4",
-      "subjectId": "s7",
-      "teacherId": "t51",
-      "count": 6
+      "subjectId": "s5",
+      "teacherId": "t39",
+      "count": 3
     },
     {
       "id": "a235",
-      "classId": "c2-1",
-      "subjectId": "s7",
-      "teacherId": "t51",
-      "count": 6
+      "classId": "c2-5",
+      "subjectId": "s3",
+      "teacherId": "t4",
+      "count": 1
     },
     {
       "id": "a236",
-      "classId": "c2-2",
-      "subjectId": "s7",
-      "teacherId": "t51",
-      "count": 6
+      "classId": "c2-8",
+      "subjectId": "s10",
+      "teacherId": "t17",
+      "count": 2
     },
     {
       "id": "a237",
-      "classId": "c2-3",
-      "subjectId": "s7",
-      "teacherId": "t51",
-      "count": 6
+      "classId": "c3-1",
+      "subjectId": "s5",
+      "teacherId": "t36",
+      "count": 2
     },
     {
       "id": "a238",
-      "classId": "c1-8",
-      "subjectId": "s11",
-      "teacherId": "t52",
+      "classId": "c3-5",
+      "subjectId": "s1",
+      "teacherId": "t1",
       "count": 2
     },
     {
       "id": "a239",
-      "classId": "c1-2",
-      "subjectId": "s11",
-      "teacherId": "t52",
+      "classId": "c1-1",
+      "subjectId": "s1",
+      "teacherId": "t2",
       "count": 2
     },
     {
       "id": "a240",
-      "classId": "c1-5",
+      "classId": "c1-4",
       "subjectId": "s11",
       "teacherId": "t52",
       "count": 2
     },
     {
       "id": "a241",
-      "classId": "c1-7",
-      "subjectId": "s11",
-      "teacherId": "t52",
-      "count": 2
+      "classId": "c2-7",
+      "subjectId": "s6",
+      "teacherId": "t11",
+      "count": 1
     },
     {
       "id": "a242",
-      "classId": "c1-6",
-      "subjectId": "s11",
-      "teacherId": "t52",
-      "count": 2
+      "classId": "c3-1",
+      "subjectId": "s3",
+      "teacherId": "t3",
+      "count": 1
     },
     {
       "id": "a243",
-      "classId": "c1-1",
-      "subjectId": "s11",
-      "teacherId": "t52",
+      "classId": "c3-3",
+      "subjectId": "s10",
+      "teacherId": "t21",
       "count": 2
     },
     {
       "id": "a244",
+      "classId": "c3-4",
+      "subjectId": "s6",
+      "teacherId": "t18",
+      "count": 1
+    },
+    {
+      "id": "a245",
+      "classId": "c3-6",
+      "subjectId": "s11",
+      "teacherId": "t47",
+      "count": 2
+    },
+    {
+      "id": "a246",
+      "classId": "c1-8",
+      "subjectId": "s10",
+      "teacherId": "t48",
+      "count": 2
+    },
+    {
+      "id": "a247",
+      "classId": "c2-5",
+      "subjectId": "s6",
+      "teacherId": "t39",
+      "count": 1
+    },
+    {
+      "id": "a248",
+      "classId": "c2-6",
+      "subjectId": "s10",
+      "teacherId": "t17",
+      "count": 2
+    },
+    {
+      "id": "a249",
+      "classId": "c3-2",
+      "subjectId": "s6",
+      "teacherId": "t18",
+      "count": 1
+    },
+    {
+      "id": "a250",
+      "classId": "c3-8",
+      "subjectId": "s1",
+      "teacherId": "t1",
+      "count": 2
+    },
+    {
+      "id": "a251",
+      "classId": "c1-5",
+      "subjectId": "s6",
+      "teacherId": "t7",
+      "count": 1
+    },
+    {
+      "id": "a252",
+      "classId": "c3-2",
+      "subjectId": "s1",
+      "teacherId": "t1",
+      "count": 2
+    },
+    {
+      "id": "a253",
+      "classId": "c3-6",
+      "subjectId": "s6",
+      "teacherId": "t18",
+      "count": 1
+    },
+    {
+      "id": "a254",
+      "classId": "c1-1",
+      "subjectId": "s6",
+      "teacherId": "t38",
+      "count": 1
+    },
+    {
+      "id": "a255",
+      "classId": "c2-2",
+      "subjectId": "s3",
+      "teacherId": "t15",
+      "count": 1
+    },
+    {
+      "id": "a256",
       "classId": "c1-3",
       "subjectId": "s11",
       "teacherId": "t52",
       "count": 2
     },
     {
-      "id": "a245",
-      "classId": "c1-4",
+      "id": "a257",
+      "classId": "c2-8",
       "subjectId": "s11",
-      "teacherId": "t52",
+      "teacherId": "t42",
       "count": 2
+    },
+    {
+      "id": "a258",
+      "classId": "c3-4",
+      "subjectId": "s3",
+      "teacherId": "t3",
+      "count": 1
+    },
+    {
+      "id": "a259",
+      "classId": "c1-5",
+      "subjectId": "s10",
+      "teacherId": "t48",
+      "count": 2
+    },
+    {
+      "id": "a260",
+      "classId": "c3-8",
+      "subjectId": "s5",
+      "teacherId": "t36",
+      "count": 2
+    },
+    {
+      "id": "a261",
+      "classId": "c1-6",
+      "subjectId": "s6",
+      "teacherId": "t7",
+      "count": 1
+    },
+    {
+      "id": "a262",
+      "classId": "c2-7",
+      "subjectId": "s3",
+      "teacherId": "t50",
+      "count": 1
+    },
+    {
+      "id": "a263",
+      "classId": "c3-7",
+      "subjectId": "s5",
+      "teacherId": "t36",
+      "count": 2
+    },
+    {
+      "id": "a264",
+      "classId": "c1-7",
+      "subjectId": "s6",
+      "teacherId": "t7",
+      "count": 1
+    },
+    {
+      "id": "a265",
+      "classId": "c2-4",
+      "subjectId": "s10",
+      "teacherId": "t17",
+      "count": 2
+    },
+    {
+      "id": "a266",
+      "classId": "c2-6",
+      "subjectId": "s6",
+      "teacherId": "t39",
+      "count": 1
+    },
+    {
+      "id": "a267",
+      "classId": "c2-9",
+      "subjectId": "s10",
+      "teacherId": "t17",
+      "count": 2
+    },
+    {
+      "id": "a268",
+      "classId": "c3-2",
+      "subjectId": "s3",
+      "teacherId": "t3",
+      "count": 1
+    },
+    {
+      "id": "a269",
+      "classId": "c1-6",
+      "subjectId": "s10",
+      "teacherId": "t48",
+      "count": 2
+    },
+    {
+      "id": "a270",
+      "classId": "c3-2",
+      "subjectId": "s10",
+      "teacherId": "t21",
+      "count": 2
+    },
+    {
+      "id": "a271",
+      "classId": "c1-8",
+      "subjectId": "s6",
+      "teacherId": "t7",
+      "count": 1
+    },
+    {
+      "id": "a272",
+      "classId": "c2-2",
+      "subjectId": "s1",
+      "teacherId": "t10",
+      "count": 2
+    },
+    {
+      "id": "a273",
+      "classId": "c3-7",
+      "subjectId": "s3",
+      "teacherId": "t18",
+      "count": 1
+    },
+    {
+      "id": "a274",
+      "classId": "c1-4",
+      "subjectId": "s3",
+      "teacherId": "t6",
+      "count": 1
+    },
+    {
+      "id": "a275",
+      "classId": "c2-1",
+      "subjectId": "s3",
+      "teacherId": "t35",
+      "count": 1
+    },
+    {
+      "id": "a276",
+      "classId": "c2-6",
+      "subjectId": "s3",
+      "teacherId": "t16",
+      "count": 1
+    },
+    {
+      "id": "a277",
+      "classId": "c3-4",
+      "subjectId": "s10",
+      "teacherId": "t21",
+      "count": 2
+    },
+    {
+      "id": "a278",
+      "classId": "c3-8",
+      "subjectId": "s6",
+      "teacherId": "t18",
+      "count": 1
+    },
+    {
+      "id": "a279",
+      "classId": "c1-5",
+      "subjectId": "s3",
+      "teacherId": "t33",
+      "count": 1
+    },
+    {
+      "id": "a280",
+      "classId": "c1-6",
+      "subjectId": "s3",
+      "teacherId": "t45",
+      "count": 1
+    },
+    {
+      "id": "a281",
+      "classId": "c2-8",
+      "subjectId": "s3",
+      "teacherId": "t34",
+      "count": 1
+    },
+    {
+      "id": "a282",
+      "classId": "c3-5",
+      "subjectId": "s3",
+      "teacherId": "t40",
+      "count": 1
+    },
+    {
+      "id": "a283",
+      "classId": "c3-7",
+      "subjectId": "s6",
+      "teacherId": "t18",
+      "count": 1
     }
   ],
   "lessons": [
     {
       "id": "l001",
-      "assignmentId": "a201",
-      "day": 0,
-      "period": 0
-    },
-    {
-      "id": "l002",
-      "assignmentId": "a145",
-      "day": 0,
-      "period": 0
-    },
-    {
-      "id": "l003",
       "assignmentId": "a001",
       "day": 0,
       "period": 0
     },
     {
+      "id": "l002",
+      "assignmentId": "a002",
+      "day": 0,
+      "period": 0
+    },
+    {
+      "id": "l003",
+      "assignmentId": "a003",
+      "day": 0,
+      "period": 0
+    },
+    {
       "id": "l004",
-      "assignmentId": "a174",
+      "assignmentId": "a004",
       "day": 0,
       "period": 0
     },
     {
       "id": "l005",
-      "assignmentId": "a240",
+      "assignmentId": "a005",
       "day": 0,
       "period": 0
     },
     {
       "id": "l006",
-      "assignmentId": "a153",
+      "assignmentId": "a006",
       "day": 0,
       "period": 0
     },
     {
       "id": "l007",
-      "assignmentId": "a132",
+      "assignmentId": "a007",
       "day": 0,
       "period": 0
     },
     {
       "id": "l008",
-      "assignmentId": "a016",
+      "assignmentId": "a008",
       "day": 0,
       "period": 0
     },
     {
       "id": "l009",
-      "assignmentId": "a029",
-      "day": 0,
-      "period": 0
-    },
-    {
-      "id": "l010",
-      "assignmentId": "a092",
-      "day": 0,
-      "period": 0
-    },
-    {
-      "id": "l011",
-      "assignmentId": "a157",
-      "day": 0,
-      "period": 0
-    },
-    {
-      "id": "l012",
-      "assignmentId": "a060",
-      "day": 0,
-      "period": 0
-    },
-    {
-      "id": "l013",
-      "assignmentId": "a195",
-      "day": 0,
-      "period": 0
-    },
-    {
-      "id": "l014",
-      "assignmentId": "a027",
-      "day": 0,
-      "period": 0
-    },
-    {
-      "id": "l015",
-      "assignmentId": "a113",
-      "day": 0,
-      "period": 0
-    },
-    {
-      "id": "l016",
-      "assignmentId": "a140",
-      "day": 0,
-      "period": 0
-    },
-    {
-      "id": "l017",
-      "assignmentId": "a085",
-      "day": 0,
-      "period": 0
-    },
-    {
-      "id": "l018",
-      "assignmentId": "a101",
-      "day": 0,
-      "period": 0
-    },
-    {
-      "id": "l019",
-      "assignmentId": "a127",
-      "day": 0,
-      "period": 0
-    },
-    {
-      "id": "l020",
-      "assignmentId": "a064",
-      "day": 0,
-      "period": 0
-    },
-    {
-      "id": "l021",
-      "assignmentId": "a162",
-      "day": 0,
-      "period": 0
-    },
-    {
-      "id": "l022",
-      "assignmentId": "a111",
-      "day": 0,
-      "period": 0
-    },
-    {
-      "id": "l023",
       "assignmentId": "a009",
       "day": 0,
       "period": 0
     },
     {
+      "id": "l010",
+      "assignmentId": "a010",
+      "day": 0,
+      "period": 0
+    },
+    {
+      "id": "l011",
+      "assignmentId": "a011",
+      "day": 0,
+      "period": 0
+    },
+    {
+      "id": "l012",
+      "assignmentId": "a012",
+      "day": 0,
+      "period": 0
+    },
+    {
+      "id": "l013",
+      "assignmentId": "a013",
+      "day": 0,
+      "period": 0
+    },
+    {
+      "id": "l014",
+      "assignmentId": "a014",
+      "day": 0,
+      "period": 0
+    },
+    {
+      "id": "l015",
+      "assignmentId": "a015",
+      "day": 0,
+      "period": 0
+    },
+    {
+      "id": "l016",
+      "assignmentId": "a016",
+      "day": 0,
+      "period": 0
+    },
+    {
+      "id": "l017",
+      "assignmentId": "a017",
+      "day": 0,
+      "period": 0
+    },
+    {
+      "id": "l018",
+      "assignmentId": "a018",
+      "day": 0,
+      "period": 0
+    },
+    {
+      "id": "l019",
+      "assignmentId": "a019",
+      "day": 0,
+      "period": 0
+    },
+    {
+      "id": "l020",
+      "assignmentId": "a020",
+      "day": 0,
+      "period": 0
+    },
+    {
+      "id": "l021",
+      "assignmentId": "a021",
+      "day": 0,
+      "period": 0
+    },
+    {
+      "id": "l022",
+      "assignmentId": "a022",
+      "day": 0,
+      "period": 0
+    },
+    {
+      "id": "l023",
+      "assignmentId": "a023",
+      "day": 0,
+      "period": 0
+    },
+    {
       "id": "l024",
-      "assignmentId": "a070",
+      "assignmentId": "a024",
       "day": 0,
       "period": 0
     },
     {
       "id": "l025",
-      "assignmentId": "a199",
+      "assignmentId": "a025",
       "day": 0,
       "period": 0
     },
     {
       "id": "l026",
-      "assignmentId": "a229",
-      "day": 0,
-      "period": 1
-    },
-    {
-      "id": "l027",
-      "assignmentId": "a018",
-      "day": 0,
-      "period": 1
-    },
-    {
-      "id": "l028",
-      "assignmentId": "a203",
-      "day": 0,
-      "period": 1
-    },
-    {
-      "id": "l029",
-      "assignmentId": "a151",
-      "day": 0,
-      "period": 1
-    },
-    {
-      "id": "l030",
-      "assignmentId": "a002",
-      "day": 0,
-      "period": 1
-    },
-    {
-      "id": "l031",
-      "assignmentId": "a133",
-      "day": 0,
-      "period": 1
-    },
-    {
-      "id": "l032",
-      "assignmentId": "a184",
-      "day": 0,
-      "period": 1
-    },
-    {
-      "id": "l033",
-      "assignmentId": "a068",
-      "day": 0,
-      "period": 1
-    },
-    {
-      "id": "l034",
-      "assignmentId": "a235",
-      "day": 0,
-      "period": 1
-    },
-    {
-      "id": "l035",
-      "assignmentId": "a159",
-      "day": 0,
-      "period": 1
-    },
-    {
-      "id": "l036",
-      "assignmentId": "a194",
-      "day": 0,
-      "period": 1
-    },
-    {
-      "id": "l037",
       "assignmentId": "a025",
       "day": 0,
       "period": 1
     },
     {
+      "id": "l027",
+      "assignmentId": "a026",
+      "day": 0,
+      "period": 1
+    },
+    {
+      "id": "l028",
+      "assignmentId": "a027",
+      "day": 0,
+      "period": 1
+    },
+    {
+      "id": "l029",
+      "assignmentId": "a028",
+      "day": 0,
+      "period": 1
+    },
+    {
+      "id": "l030",
+      "assignmentId": "a029",
+      "day": 0,
+      "period": 1
+    },
+    {
+      "id": "l031",
+      "assignmentId": "a030",
+      "day": 0,
+      "period": 1
+    },
+    {
+      "id": "l032",
+      "assignmentId": "a031",
+      "day": 0,
+      "period": 1
+    },
+    {
+      "id": "l033",
+      "assignmentId": "a032",
+      "day": 0,
+      "period": 1
+    },
+    {
+      "id": "l034",
+      "assignmentId": "a033",
+      "day": 0,
+      "period": 1
+    },
+    {
+      "id": "l035",
+      "assignmentId": "a034",
+      "day": 0,
+      "period": 1
+    },
+    {
+      "id": "l036",
+      "assignmentId": "a035",
+      "day": 0,
+      "period": 1
+    },
+    {
+      "id": "l037",
+      "assignmentId": "a036",
+      "day": 0,
+      "period": 1
+    },
+    {
       "id": "l038",
-      "assignmentId": "a094",
+      "assignmentId": "a037",
       "day": 0,
       "period": 1
     },
     {
       "id": "l039",
-      "assignmentId": "a112",
+      "assignmentId": "a038",
       "day": 0,
       "period": 1
     },
     {
       "id": "l040",
-      "assignmentId": "a143",
+      "assignmentId": "a039",
       "day": 0,
       "period": 1
     },
     {
       "id": "l041",
-      "assignmentId": "a097",
+      "assignmentId": "a040",
       "day": 0,
       "period": 1
     },
     {
       "id": "l042",
-      "assignmentId": "a155",
+      "assignmentId": "a041",
       "day": 0,
       "period": 1
     },
     {
       "id": "l043",
-      "assignmentId": "a126",
+      "assignmentId": "a042",
       "day": 0,
       "period": 1
     },
     {
       "id": "l044",
-      "assignmentId": "a163",
+      "assignmentId": "a043",
       "day": 0,
       "period": 1
     },
     {
       "id": "l045",
-      "assignmentId": "a024",
+      "assignmentId": "a044",
       "day": 0,
       "period": 1
     },
     {
       "id": "l046",
-      "assignmentId": "a010",
+      "assignmentId": "a045",
       "day": 0,
       "period": 1
     },
     {
       "id": "l047",
-      "assignmentId": "a215",
+      "assignmentId": "a046",
       "day": 0,
       "period": 1
     },
     {
       "id": "l048",
-      "assignmentId": "a118",
+      "assignmentId": "a047",
       "day": 0,
       "period": 1
     },
     {
       "id": "l049",
-      "assignmentId": "a070",
+      "assignmentId": "a048",
       "day": 0,
       "period": 1
     },
     {
       "id": "l050",
-      "assignmentId": "a199",
+      "assignmentId": "a049",
       "day": 0,
       "period": 1
     },
     {
       "id": "l051",
-      "assignmentId": "a144",
+      "assignmentId": "a012",
       "day": 0,
       "period": 2
     },
     {
       "id": "l052",
-      "assignmentId": "a239",
+      "assignmentId": "a050",
       "day": 0,
       "period": 2
     },
     {
       "id": "l053",
-      "assignmentId": "a228",
+      "assignmentId": "a051",
       "day": 0,
       "period": 2
     },
     {
       "id": "l054",
-      "assignmentId": "a004",
+      "assignmentId": "a052",
       "day": 0,
       "period": 2
     },
     {
       "id": "l055",
-      "assignmentId": "a134",
+      "assignmentId": "a053",
       "day": 0,
       "period": 2
     },
     {
       "id": "l056",
-      "assignmentId": "a031",
+      "assignmentId": "a054",
       "day": 0,
       "period": 2
     },
     {
       "id": "l057",
-      "assignmentId": "a017",
+      "assignmentId": "a055",
       "day": 0,
       "period": 2
     },
     {
       "id": "l058",
-      "assignmentId": "a131",
+      "assignmentId": "a056",
       "day": 0,
       "period": 2
     },
     {
       "id": "l059",
-      "assignmentId": "a158",
+      "assignmentId": "a057",
       "day": 0,
       "period": 2
     },
     {
       "id": "l060",
-      "assignmentId": "a028",
+      "assignmentId": "a058",
       "day": 0,
       "period": 2
     },
     {
       "id": "l061",
-      "assignmentId": "a237",
+      "assignmentId": "a059",
       "day": 0,
       "period": 2
     },
@@ -2832,4027 +3091,4027 @@
     },
     {
       "id": "l063",
-      "assignmentId": "a026",
+      "assignmentId": "a061",
       "day": 0,
       "period": 2
     },
     {
       "id": "l064",
-      "assignmentId": "a142",
+      "assignmentId": "a062",
       "day": 0,
       "period": 2
     },
     {
       "id": "l065",
-      "assignmentId": "a078",
+      "assignmentId": "a063",
       "day": 0,
       "period": 2
     },
     {
       "id": "l066",
-      "assignmentId": "a044",
+      "assignmentId": "a064",
       "day": 0,
       "period": 2
     },
     {
       "id": "l067",
-      "assignmentId": "a100",
+      "assignmentId": "a065",
       "day": 0,
       "period": 2
     },
     {
       "id": "l068",
-      "assignmentId": "a214",
+      "assignmentId": "a066",
       "day": 0,
       "period": 2
     },
     {
       "id": "l069",
-      "assignmentId": "a127",
+      "assignmentId": "a067",
       "day": 0,
       "period": 2
     },
     {
       "id": "l070",
-      "assignmentId": "a011",
+      "assignmentId": "a068",
       "day": 0,
       "period": 2
     },
     {
       "id": "l071",
-      "assignmentId": "a119",
+      "assignmentId": "a069",
       "day": 0,
       "period": 2
     },
     {
       "id": "l072",
-      "assignmentId": "a161",
+      "assignmentId": "a070",
       "day": 0,
       "period": 2
     },
     {
       "id": "l073",
-      "assignmentId": "a110",
+      "assignmentId": "a071",
       "day": 0,
       "period": 2
     },
     {
       "id": "l074",
-      "assignmentId": "a038",
+      "assignmentId": "a072",
       "day": 0,
       "period": 2
     },
     {
       "id": "l075",
-      "assignmentId": "a071",
+      "assignmentId": "a073",
       "day": 0,
       "period": 2
     },
     {
       "id": "l076",
-      "assignmentId": "a005",
+      "assignmentId": "a048",
       "day": 0,
       "period": 3
     },
     {
       "id": "l077",
-      "assignmentId": "a239",
+      "assignmentId": "a051",
       "day": 0,
       "period": 3
     },
     {
       "id": "l078",
-      "assignmentId": "a226",
+      "assignmentId": "a056",
       "day": 0,
       "period": 3
     },
     {
       "id": "l079",
-      "assignmentId": "a033",
+      "assignmentId": "a063",
       "day": 0,
       "period": 3
     },
     {
       "id": "l080",
-      "assignmentId": "a200",
+      "assignmentId": "a068",
       "day": 0,
       "period": 3
     },
     {
       "id": "l081",
-      "assignmentId": "a034",
+      "assignmentId": "a074",
       "day": 0,
       "period": 3
     },
     {
       "id": "l082",
-      "assignmentId": "a017",
+      "assignmentId": "a075",
       "day": 0,
       "period": 3
     },
     {
       "id": "l083",
-      "assignmentId": "a182",
+      "assignmentId": "a076",
       "day": 0,
       "period": 3
     },
     {
       "id": "l084",
-      "assignmentId": "a099",
+      "assignmentId": "a077",
       "day": 0,
       "period": 3
     },
     {
       "id": "l085",
-      "assignmentId": "a176",
-      "day": 0,
-      "period": 3
-    },
-    {
-      "id": "l086",
-      "assignmentId": "a093",
-      "day": 0,
-      "period": 3
-    },
-    {
-      "id": "l087",
-      "assignmentId": "a193",
-      "day": 0,
-      "period": 3
-    },
-    {
-      "id": "l088",
-      "assignmentId": "a187",
-      "day": 0,
-      "period": 3
-    },
-    {
-      "id": "l089",
-      "assignmentId": "a045",
-      "day": 0,
-      "period": 3
-    },
-    {
-      "id": "l090",
       "assignmentId": "a078",
       "day": 0,
       "period": 3
     },
     {
+      "id": "l086",
+      "assignmentId": "a079",
+      "day": 0,
+      "period": 3
+    },
+    {
+      "id": "l087",
+      "assignmentId": "a080",
+      "day": 0,
+      "period": 3
+    },
+    {
+      "id": "l088",
+      "assignmentId": "a081",
+      "day": 0,
+      "period": 3
+    },
+    {
+      "id": "l089",
+      "assignmentId": "a082",
+      "day": 0,
+      "period": 3
+    },
+    {
+      "id": "l090",
+      "assignmentId": "a083",
+      "day": 0,
+      "period": 3
+    },
+    {
       "id": "l091",
-      "assignmentId": "a233",
+      "assignmentId": "a084",
       "day": 0,
       "period": 3
     },
     {
       "id": "l092",
-      "assignmentId": "a109",
+      "assignmentId": "a085",
       "day": 0,
       "period": 3
     },
     {
       "id": "l093",
-      "assignmentId": "a122",
+      "assignmentId": "a086",
       "day": 0,
       "period": 3
     },
     {
       "id": "l094",
-      "assignmentId": "a023",
+      "assignmentId": "a087",
       "day": 0,
       "period": 3
     },
     {
       "id": "l095",
-      "assignmentId": "a011",
+      "assignmentId": "a088",
       "day": 0,
       "period": 3
     },
     {
       "id": "l096",
-      "assignmentId": "a136",
+      "assignmentId": "a089",
       "day": 0,
       "period": 3
     },
     {
       "id": "l097",
-      "assignmentId": "a102",
+      "assignmentId": "a090",
       "day": 0,
       "period": 3
     },
     {
       "id": "l098",
-      "assignmentId": "a118",
+      "assignmentId": "a091",
       "day": 0,
       "period": 3
     },
     {
       "id": "l099",
-      "assignmentId": "a116",
+      "assignmentId": "a092",
       "day": 0,
       "period": 3
     },
     {
       "id": "l100",
-      "assignmentId": "a210",
+      "assignmentId": "a093",
       "day": 0,
       "period": 3
     },
     {
       "id": "l101",
-      "assignmentId": "a201",
+      "assignmentId": "a001",
       "day": 0,
       "period": 4
     },
     {
       "id": "l102",
-      "assignmentId": "a173",
+      "assignmentId": "a010",
       "day": 0,
       "period": 4
     },
     {
       "id": "l103",
-      "assignmentId": "a226",
+      "assignmentId": "a011",
       "day": 0,
       "period": 4
     },
     {
       "id": "l104",
-      "assignmentId": "a171",
+      "assignmentId": "a062",
       "day": 0,
       "period": 4
     },
     {
       "id": "l105",
-      "assignmentId": "a152",
+      "assignmentId": "a064",
       "day": 0,
       "period": 4
     },
     {
       "id": "l106",
-      "assignmentId": "a198",
+      "assignmentId": "a075",
       "day": 0,
       "period": 4
     },
     {
       "id": "l107",
-      "assignmentId": "a000",
+      "assignmentId": "a094",
       "day": 0,
       "period": 4
     },
     {
       "id": "l108",
-      "assignmentId": "a035",
+      "assignmentId": "a095",
       "day": 0,
       "period": 4
     },
     {
       "id": "l109",
-      "assignmentId": "a179",
+      "assignmentId": "a096",
       "day": 0,
       "period": 4
     },
     {
       "id": "l110",
-      "assignmentId": "a092",
+      "assignmentId": "a097",
       "day": 0,
       "period": 4
     },
     {
       "id": "l111",
-      "assignmentId": "a157",
+      "assignmentId": "a098",
       "day": 0,
       "period": 4
     },
     {
       "id": "l112",
-      "assignmentId": "a234",
+      "assignmentId": "a099",
       "day": 0,
       "period": 4
     },
     {
       "id": "l113",
-      "assignmentId": "a054",
+      "assignmentId": "a100",
       "day": 0,
       "period": 4
     },
     {
       "id": "l114",
-      "assignmentId": "a142",
+      "assignmentId": "a101",
       "day": 0,
       "period": 4
     },
     {
       "id": "l115",
-      "assignmentId": "a232",
+      "assignmentId": "a102",
       "day": 0,
       "period": 4
     },
     {
       "id": "l116",
-      "assignmentId": "a044",
+      "assignmentId": "a103",
       "day": 0,
       "period": 4
     },
     {
       "id": "l117",
-      "assignmentId": "a192",
+      "assignmentId": "a104",
       "day": 0,
       "period": 4
     },
     {
       "id": "l118",
-      "assignmentId": "a022",
+      "assignmentId": "a105",
       "day": 0,
       "period": 4
     },
     {
       "id": "l119",
-      "assignmentId": "a124",
+      "assignmentId": "a106",
       "day": 0,
       "period": 4
     },
     {
       "id": "l120",
-      "assignmentId": "a042",
+      "assignmentId": "a107",
       "day": 0,
       "period": 4
     },
     {
       "id": "l121",
-      "assignmentId": "a213",
+      "assignmentId": "a108",
       "day": 0,
       "period": 4
     },
     {
       "id": "l122",
-      "assignmentId": "a117",
+      "assignmentId": "a109",
       "day": 0,
       "period": 4
     },
     {
       "id": "l123",
-      "assignmentId": "a183",
+      "assignmentId": "a110",
       "day": 0,
       "period": 4
     },
     {
       "id": "l124",
-      "assignmentId": "a209",
+      "assignmentId": "a111",
       "day": 0,
       "period": 4
     },
     {
       "id": "l125",
-      "assignmentId": "a138",
+      "assignmentId": "a112",
       "day": 0,
       "period": 4
     },
     {
       "id": "l126",
-      "assignmentId": "a225",
+      "assignmentId": "a029",
       "day": 0,
       "period": 5
     },
     {
       "id": "l127",
-      "assignmentId": "a202",
+      "assignmentId": "a078",
       "day": 0,
       "period": 5
     },
     {
       "id": "l128",
-      "assignmentId": "a169",
+      "assignmentId": "a091",
       "day": 0,
       "period": 5
     },
     {
       "id": "l129",
-      "assignmentId": "a151",
+      "assignmentId": "a106",
       "day": 0,
       "period": 5
     },
     {
       "id": "l130",
-      "assignmentId": "a032",
+      "assignmentId": "a113",
       "day": 0,
       "period": 5
     },
     {
       "id": "l131",
-      "assignmentId": "a034",
+      "assignmentId": "a114",
       "day": 0,
       "period": 5
     },
     {
       "id": "l132",
-      "assignmentId": "a069",
+      "assignmentId": "a115",
       "day": 0,
       "period": 5
     },
     {
       "id": "l133",
-      "assignmentId": "a238",
+      "assignmentId": "a116",
       "day": 0,
       "period": 5
     },
     {
       "id": "l134",
-      "assignmentId": "a077",
+      "assignmentId": "a117",
       "day": 0,
       "period": 5
     },
     {
       "id": "l135",
-      "assignmentId": "a236",
+      "assignmentId": "a118",
       "day": 0,
       "period": 5
     },
     {
       "id": "l136",
-      "assignmentId": "a178",
+      "assignmentId": "a119",
       "day": 0,
       "period": 5
     },
     {
       "id": "l137",
-      "assignmentId": "a186",
+      "assignmentId": "a120",
       "day": 0,
       "period": 5
     },
     {
       "id": "l138",
-      "assignmentId": "a141",
+      "assignmentId": "a121",
       "day": 0,
       "period": 5
     },
     {
       "id": "l139",
-      "assignmentId": "a191",
+      "assignmentId": "a122",
       "day": 0,
       "period": 5
     },
     {
       "id": "l140",
-      "assignmentId": "a053",
+      "assignmentId": "a123",
       "day": 0,
       "period": 5
     },
     {
       "id": "l141",
-      "assignmentId": "a148",
+      "assignmentId": "a124",
       "day": 0,
       "period": 5
     },
     {
       "id": "l142",
-      "assignmentId": "a130",
+      "assignmentId": "a125",
       "day": 0,
       "period": 5
     },
     {
       "id": "l143",
-      "assignmentId": "a041",
+      "assignmentId": "a126",
       "day": 0,
       "period": 5
     },
     {
       "id": "l144",
-      "assignmentId": "a124",
+      "assignmentId": "a127",
       "day": 0,
       "period": 5
     },
     {
       "id": "l145",
-      "assignmentId": "a058",
+      "assignmentId": "a128",
       "day": 0,
       "period": 5
     },
     {
       "id": "l146",
-      "assignmentId": "a206",
+      "assignmentId": "a129",
       "day": 0,
       "period": 5
     },
     {
       "id": "l147",
-      "assignmentId": "a102",
+      "assignmentId": "a130",
       "day": 0,
       "period": 5
     },
     {
       "id": "l148",
-      "assignmentId": "a114",
+      "assignmentId": "a131",
       "day": 0,
       "period": 5
     },
     {
       "id": "l149",
-      "assignmentId": "a120",
+      "assignmentId": "a132",
       "day": 0,
       "period": 5
     },
     {
       "id": "l150",
-      "assignmentId": "a212",
+      "assignmentId": "a133",
       "day": 0,
       "period": 5
     },
     {
       "id": "l151",
-      "assignmentId": "a225",
+      "assignmentId": "a018",
       "day": 0,
       "period": 6
     },
     {
       "id": "l152",
-      "assignmentId": "a170",
+      "assignmentId": "a055",
       "day": 0,
       "period": 6
     },
     {
       "id": "l153",
-      "assignmentId": "a172",
-      "day": 0,
-      "period": 6
-    },
-    {
-      "id": "l154",
-      "assignmentId": "a204",
-      "day": 0,
-      "period": 6
-    },
-    {
-      "id": "l155",
-      "assignmentId": "a200",
-      "day": 0,
-      "period": 6
-    },
-    {
-      "id": "l156",
-      "assignmentId": "a031",
-      "day": 0,
-      "period": 6
-    },
-    {
-      "id": "l157",
-      "assignmentId": "a129",
-      "day": 0,
-      "period": 6
-    },
-    {
-      "id": "l158",
-      "assignmentId": "a068",
-      "day": 0,
-      "period": 6
-    },
-    {
-      "id": "l159",
       "assignmentId": "a077",
       "day": 0,
       "period": 6
     },
     {
+      "id": "l154",
+      "assignmentId": "a111",
+      "day": 0,
+      "period": 6
+    },
+    {
+      "id": "l155",
+      "assignmentId": "a113",
+      "day": 0,
+      "period": 6
+    },
+    {
+      "id": "l156",
+      "assignmentId": "a119",
+      "day": 0,
+      "period": 6
+    },
+    {
+      "id": "l157",
+      "assignmentId": "a120",
+      "day": 0,
+      "period": 6
+    },
+    {
+      "id": "l158",
+      "assignmentId": "a134",
+      "day": 0,
+      "period": 6
+    },
+    {
+      "id": "l159",
+      "assignmentId": "a135",
+      "day": 0,
+      "period": 6
+    },
+    {
       "id": "l160",
-      "assignmentId": "a236",
+      "assignmentId": "a136",
       "day": 0,
       "period": 6
     },
     {
       "id": "l161",
-      "assignmentId": "a178",
+      "assignmentId": "a137",
       "day": 0,
       "period": 6
     },
     {
       "id": "l162",
-      "assignmentId": "a186",
+      "assignmentId": "a138",
       "day": 0,
       "period": 6
     },
     {
       "id": "l163",
-      "assignmentId": "a147",
+      "assignmentId": "a139",
       "day": 0,
       "period": 6
     },
     {
       "id": "l164",
-      "assignmentId": "a052",
+      "assignmentId": "a140",
       "day": 0,
       "period": 6
     },
     {
       "id": "l165",
-      "assignmentId": "a043",
+      "assignmentId": "a141",
       "day": 0,
       "period": 6
     },
     {
       "id": "l166",
-      "assignmentId": "a154",
+      "assignmentId": "a142",
       "day": 0,
       "period": 6
     },
     {
       "id": "l167",
-      "assignmentId": "a231",
+      "assignmentId": "a143",
       "day": 0,
       "period": 6
     },
     {
       "id": "l168",
-      "assignmentId": "a101",
+      "assignmentId": "a144",
       "day": 0,
       "period": 6
     },
     {
       "id": "l169",
-      "assignmentId": "a040",
+      "assignmentId": "a145",
       "day": 0,
       "period": 6
     },
     {
       "id": "l170",
-      "assignmentId": "a082",
+      "assignmentId": "a146",
       "day": 0,
       "period": 6
     },
     {
       "id": "l171",
-      "assignmentId": "a057",
+      "assignmentId": "a147",
       "day": 0,
       "period": 6
     },
     {
       "id": "l172",
-      "assignmentId": "a121",
+      "assignmentId": "a148",
       "day": 0,
       "period": 6
     },
     {
       "id": "l173",
-      "assignmentId": "a205",
+      "assignmentId": "a149",
       "day": 0,
       "period": 6
     },
     {
       "id": "l174",
-      "assignmentId": "a209",
+      "assignmentId": "a150",
       "day": 0,
       "period": 6
     },
     {
       "id": "l175",
-      "assignmentId": "a115",
+      "assignmentId": "a151",
       "day": 0,
       "period": 6
     },
     {
       "id": "l176",
-      "assignmentId": "a229",
+      "assignmentId": "a005",
       "day": 1,
       "period": 0
     },
     {
       "id": "l177",
-      "assignmentId": "a003",
+      "assignmentId": "a008",
       "day": 1,
       "period": 0
     },
     {
       "id": "l178",
-      "assignmentId": "a146",
-      "day": 1,
-      "period": 0
-    },
-    {
-      "id": "l179",
-      "assignmentId": "a204",
-      "day": 1,
-      "period": 0
-    },
-    {
-      "id": "l180",
-      "assignmentId": "a240",
-      "day": 1,
-      "period": 0
-    },
-    {
-      "id": "l181",
-      "assignmentId": "a031",
-      "day": 1,
-      "period": 0
-    },
-    {
-      "id": "l182",
-      "assignmentId": "a069",
-      "day": 1,
-      "period": 0
-    },
-    {
-      "id": "l183",
       "assignmentId": "a016",
       "day": 1,
       "period": 0
     },
     {
+      "id": "l179",
+      "assignmentId": "a026",
+      "day": 1,
+      "period": 0
+    },
+    {
+      "id": "l180",
+      "assignmentId": "a055",
+      "day": 1,
+      "period": 0
+    },
+    {
+      "id": "l181",
+      "assignmentId": "a058",
+      "day": 1,
+      "period": 0
+    },
+    {
+      "id": "l182",
+      "assignmentId": "a066",
+      "day": 1,
+      "period": 0
+    },
+    {
+      "id": "l183",
+      "assignmentId": "a082",
+      "day": 1,
+      "period": 0
+    },
+    {
       "id": "l184",
-      "assignmentId": "a158",
+      "assignmentId": "a089",
       "day": 1,
       "period": 0
     },
     {
       "id": "l185",
-      "assignmentId": "a190",
+      "assignmentId": "a092",
       "day": 1,
       "period": 0
     },
     {
       "id": "l186",
-      "assignmentId": "a093",
+      "assignmentId": "a107",
       "day": 1,
       "period": 0
     },
     {
       "id": "l187",
-      "assignmentId": "a177",
+      "assignmentId": "a117",
       "day": 1,
       "period": 0
     },
     {
       "id": "l188",
-      "assignmentId": "a076",
+      "assignmentId": "a136",
       "day": 1,
       "period": 0
     },
     {
       "id": "l189",
-      "assignmentId": "a149",
+      "assignmentId": "a150",
       "day": 1,
       "period": 0
     },
     {
       "id": "l190",
-      "assignmentId": "a156",
+      "assignmentId": "a152",
       "day": 1,
       "period": 0
     },
     {
       "id": "l191",
-      "assignmentId": "a140",
+      "assignmentId": "a153",
       "day": 1,
       "period": 0
     },
     {
       "id": "l192",
-      "assignmentId": "a051",
+      "assignmentId": "a154",
       "day": 1,
       "period": 0
     },
     {
       "id": "l193",
-      "assignmentId": "a214",
+      "assignmentId": "a155",
       "day": 1,
       "period": 0
     },
     {
       "id": "l194",
-      "assignmentId": "a023",
+      "assignmentId": "a156",
       "day": 1,
       "period": 0
     },
     {
       "id": "l195",
-      "assignmentId": "a042",
+      "assignmentId": "a157",
       "day": 1,
       "period": 0
     },
     {
       "id": "l196",
-      "assignmentId": "a123",
+      "assignmentId": "a158",
       "day": 1,
       "period": 0
     },
     {
       "id": "l197",
-      "assignmentId": "a111",
+      "assignmentId": "a159",
       "day": 1,
       "period": 0
     },
     {
       "id": "l198",
-      "assignmentId": "a205",
+      "assignmentId": "a160",
       "day": 1,
       "period": 0
     },
     {
       "id": "l199",
-      "assignmentId": "a116",
+      "assignmentId": "a161",
       "day": 1,
       "period": 0
     },
     {
       "id": "l200",
-      "assignmentId": "a104",
+      "assignmentId": "a162",
       "day": 1,
       "period": 0
     },
     {
       "id": "l201",
-      "assignmentId": "a243",
+      "assignmentId": "a002",
       "day": 1,
       "period": 1
     },
     {
       "id": "l202",
-      "assignmentId": "a145",
+      "assignmentId": "a006",
       "day": 1,
       "period": 1
     },
     {
       "id": "l203",
-      "assignmentId": "a203",
+      "assignmentId": "a014",
       "day": 1,
       "period": 1
     },
     {
       "id": "l204",
-      "assignmentId": "a174",
+      "assignmentId": "a019",
       "day": 1,
       "period": 1
     },
     {
       "id": "l205",
-      "assignmentId": "a200",
+      "assignmentId": "a028",
       "day": 1,
       "period": 1
     },
     {
       "id": "l206",
-      "assignmentId": "a015",
+      "assignmentId": "a035",
       "day": 1,
       "period": 1
     },
     {
       "id": "l207",
-      "assignmentId": "a037",
+      "assignmentId": "a040",
       "day": 1,
       "period": 1
     },
     {
       "id": "l208",
-      "assignmentId": "a131",
+      "assignmentId": "a042",
       "day": 1,
       "period": 1
     },
     {
       "id": "l209",
-      "assignmentId": "a099",
+      "assignmentId": "a057",
       "day": 1,
       "period": 1
     },
     {
       "id": "l210",
-      "assignmentId": "a159",
+      "assignmentId": "a077",
       "day": 1,
       "period": 1
     },
     {
       "id": "l211",
-      "assignmentId": "a049",
+      "assignmentId": "a080",
       "day": 1,
       "period": 1
     },
     {
       "id": "l212",
-      "assignmentId": "a234",
+      "assignmentId": "a101",
       "day": 1,
       "period": 1
     },
     {
       "id": "l213",
-      "assignmentId": "a076",
+      "assignmentId": "a126",
       "day": 1,
       "period": 1
     },
     {
       "id": "l214",
-      "assignmentId": "a027",
+      "assignmentId": "a128",
       "day": 1,
       "period": 1
     },
     {
       "id": "l215",
-      "assignmentId": "a143",
+      "assignmentId": "a130",
       "day": 1,
       "period": 1
     },
     {
       "id": "l216",
-      "assignmentId": "a148",
+      "assignmentId": "a133",
       "day": 1,
       "period": 1
     },
     {
       "id": "l217",
-      "assignmentId": "a155",
+      "assignmentId": "a149",
       "day": 1,
       "period": 1
     },
     {
       "id": "l218",
-      "assignmentId": "a041",
+      "assignmentId": "a156",
       "day": 1,
       "period": 1
     },
     {
       "id": "l219",
-      "assignmentId": "a127",
+      "assignmentId": "a163",
       "day": 1,
       "period": 1
     },
     {
       "id": "l220",
-      "assignmentId": "a024",
+      "assignmentId": "a164",
       "day": 1,
       "period": 1
     },
     {
       "id": "l221",
-      "assignmentId": "a206",
+      "assignmentId": "a165",
       "day": 1,
       "period": 1
     },
     {
       "id": "l222",
-      "assignmentId": "a121",
+      "assignmentId": "a166",
       "day": 1,
       "period": 1
     },
     {
       "id": "l223",
-      "assignmentId": "a137",
+      "assignmentId": "a167",
       "day": 1,
       "period": 1
     },
     {
       "id": "l224",
-      "assignmentId": "a103",
+      "assignmentId": "a168",
       "day": 1,
       "period": 1
     },
     {
       "id": "l225",
-      "assignmentId": "a212",
+      "assignmentId": "a169",
       "day": 1,
       "period": 1
     },
     {
       "id": "l226",
-      "assignmentId": "a229",
+      "assignmentId": "a025",
       "day": 1,
       "period": 2
     },
     {
       "id": "l227",
-      "assignmentId": "a173",
+      "assignmentId": "a028",
       "day": 1,
       "period": 2
     },
     {
       "id": "l228",
-      "assignmentId": "a203",
+      "assignmentId": "a069",
       "day": 1,
       "period": 2
     },
     {
       "id": "l229",
-      "assignmentId": "a033",
+      "assignmentId": "a076",
       "day": 1,
       "period": 2
     },
     {
       "id": "l230",
-      "assignmentId": "a014",
+      "assignmentId": "a084",
       "day": 1,
       "period": 2
     },
     {
       "id": "l231",
-      "assignmentId": "a242",
+      "assignmentId": "a098",
       "day": 1,
       "period": 2
     },
     {
       "id": "l232",
-      "assignmentId": "a000",
+      "assignmentId": "a105",
       "day": 1,
       "period": 2
     },
     {
       "id": "l233",
-      "assignmentId": "a096",
+      "assignmentId": "a144",
       "day": 1,
       "period": 2
     },
     {
       "id": "l234",
-      "assignmentId": "a048",
+      "assignmentId": "a145",
       "day": 1,
       "period": 2
     },
     {
       "id": "l235",
-      "assignmentId": "a176",
+      "assignmentId": "a146",
       "day": 1,
       "period": 2
     },
     {
       "id": "l236",
-      "assignmentId": "a063",
+      "assignmentId": "a157",
       "day": 1,
       "period": 2
     },
     {
       "id": "l237",
-      "assignmentId": "a095",
+      "assignmentId": "a170",
       "day": 1,
       "period": 2
     },
     {
       "id": "l238",
-      "assignmentId": "a187",
+      "assignmentId": "a171",
       "day": 1,
       "period": 2
     },
     {
       "id": "l239",
-      "assignmentId": "a149",
+      "assignmentId": "a172",
       "day": 1,
       "period": 2
     },
     {
       "id": "l240",
-      "assignmentId": "a189",
+      "assignmentId": "a173",
       "day": 1,
       "period": 2
     },
     {
       "id": "l241",
-      "assignmentId": "a154",
+      "assignmentId": "a174",
       "day": 1,
       "period": 2
     },
     {
       "id": "l242",
-      "assignmentId": "a231",
+      "assignmentId": "a175",
       "day": 1,
       "period": 2
     },
     {
       "id": "l243",
-      "assignmentId": "a022",
+      "assignmentId": "a176",
       "day": 1,
       "period": 2
     },
     {
       "id": "l244",
-      "assignmentId": "a040",
+      "assignmentId": "a177",
       "day": 1,
       "period": 2
     },
     {
       "id": "l245",
-      "assignmentId": "a125",
+      "assignmentId": "a178",
       "day": 1,
       "period": 2
     },
     {
       "id": "l246",
-      "assignmentId": "a119",
+      "assignmentId": "a179",
       "day": 1,
       "period": 2
     },
     {
       "id": "l247",
-      "assignmentId": "a139",
+      "assignmentId": "a180",
       "day": 1,
       "period": 2
     },
     {
       "id": "l248",
-      "assignmentId": "a110",
+      "assignmentId": "a181",
       "day": 1,
       "period": 2
     },
     {
       "id": "l249",
-      "assignmentId": "a216",
+      "assignmentId": "a182",
       "day": 1,
       "period": 2
     },
     {
       "id": "l250",
-      "assignmentId": "a199",
+      "assignmentId": "a183",
       "day": 1,
       "period": 2
     },
     {
       "id": "l251",
-      "assignmentId": "a005",
+      "assignmentId": "a033",
       "day": 1,
       "period": 3
     },
     {
       "id": "l252",
-      "assignmentId": "a202",
+      "assignmentId": "a034",
       "day": 1,
       "period": 3
     },
     {
       "id": "l253",
-      "assignmentId": "a172",
+      "assignmentId": "a046",
       "day": 1,
       "period": 3
     },
     {
       "id": "l254",
-      "assignmentId": "a224",
+      "assignmentId": "a054",
       "day": 1,
       "period": 3
     },
     {
       "id": "l255",
-      "assignmentId": "a134",
+      "assignmentId": "a061",
       "day": 1,
       "period": 3
     },
     {
       "id": "l256",
-      "assignmentId": "a098",
+      "assignmentId": "a062",
       "day": 1,
       "period": 3
     },
     {
       "id": "l257",
-      "assignmentId": "a037",
+      "assignmentId": "a073",
       "day": 1,
       "period": 3
     },
     {
       "id": "l258",
-      "assignmentId": "a068",
+      "assignmentId": "a074",
       "day": 1,
       "period": 3
     },
     {
       "id": "l259",
-      "assignmentId": "a235",
+      "assignmentId": "a081",
       "day": 1,
       "period": 3
     },
     {
       "id": "l260",
-      "assignmentId": "a176",
-      "day": 1,
-      "period": 3
-    },
-    {
-      "id": "l261",
-      "assignmentId": "a030",
-      "day": 1,
-      "period": 3
-    },
-    {
-      "id": "l262",
-      "assignmentId": "a186",
-      "day": 1,
-      "period": 3
-    },
-    {
-      "id": "l263",
-      "assignmentId": "a026",
-      "day": 1,
-      "period": 3
-    },
-    {
-      "id": "l264",
-      "assignmentId": "a142",
-      "day": 1,
-      "period": 3
-    },
-    {
-      "id": "l265",
-      "assignmentId": "a232",
-      "day": 1,
-      "period": 3
-    },
-    {
-      "id": "l266",
-      "assignmentId": "a056",
-      "day": 1,
-      "period": 3
-    },
-    {
-      "id": "l267",
-      "assignmentId": "a130",
-      "day": 1,
-      "period": 3
-    },
-    {
-      "id": "l268",
-      "assignmentId": "a065",
-      "day": 1,
-      "period": 3
-    },
-    {
-      "id": "l269",
-      "assignmentId": "a040",
-      "day": 1,
-      "period": 3
-    },
-    {
-      "id": "l270",
-      "assignmentId": "a218",
-      "day": 1,
-      "period": 3
-    },
-    {
-      "id": "l271",
-      "assignmentId": "a010",
-      "day": 1,
-      "period": 3
-    },
-    {
-      "id": "l272",
-      "assignmentId": "a117",
-      "day": 1,
-      "period": 3
-    },
-    {
-      "id": "l273",
-      "assignmentId": "a114",
-      "day": 1,
-      "period": 3
-    },
-    {
-      "id": "l274",
       "assignmentId": "a103",
       "day": 1,
       "period": 3
     },
     {
+      "id": "l261",
+      "assignmentId": "a109",
+      "day": 1,
+      "period": 3
+    },
+    {
+      "id": "l262",
+      "assignmentId": "a114",
+      "day": 1,
+      "period": 3
+    },
+    {
+      "id": "l263",
+      "assignmentId": "a127",
+      "day": 1,
+      "period": 3
+    },
+    {
+      "id": "l264",
+      "assignmentId": "a131",
+      "day": 1,
+      "period": 3
+    },
+    {
+      "id": "l265",
+      "assignmentId": "a135",
+      "day": 1,
+      "period": 3
+    },
+    {
+      "id": "l266",
+      "assignmentId": "a140",
+      "day": 1,
+      "period": 3
+    },
+    {
+      "id": "l267",
+      "assignmentId": "a146",
+      "day": 1,
+      "period": 3
+    },
+    {
+      "id": "l268",
+      "assignmentId": "a165",
+      "day": 1,
+      "period": 3
+    },
+    {
+      "id": "l269",
+      "assignmentId": "a169",
+      "day": 1,
+      "period": 3
+    },
+    {
+      "id": "l270",
+      "assignmentId": "a184",
+      "day": 1,
+      "period": 3
+    },
+    {
+      "id": "l271",
+      "assignmentId": "a185",
+      "day": 1,
+      "period": 3
+    },
+    {
+      "id": "l272",
+      "assignmentId": "a186",
+      "day": 1,
+      "period": 3
+    },
+    {
+      "id": "l273",
+      "assignmentId": "a187",
+      "day": 1,
+      "period": 3
+    },
+    {
+      "id": "l274",
+      "assignmentId": "a188",
+      "day": 1,
+      "period": 3
+    },
+    {
       "id": "l275",
-      "assignmentId": "a071",
+      "assignmentId": "a189",
       "day": 1,
       "period": 3
     },
     {
       "id": "l276",
-      "assignmentId": "a201",
+      "assignmentId": "a001",
       "day": 1,
       "period": 4
     },
     {
       "id": "l277",
-      "assignmentId": "a170",
-      "day": 1,
-      "period": 4
-    },
-    {
-      "id": "l278",
-      "assignmentId": "a172",
-      "day": 1,
-      "period": 4
-    },
-    {
-      "id": "l279",
-      "assignmentId": "a224",
-      "day": 1,
-      "period": 4
-    },
-    {
-      "id": "l280",
-      "assignmentId": "a036",
-      "day": 1,
-      "period": 4
-    },
-    {
-      "id": "l281",
-      "assignmentId": "a153",
-      "day": 1,
-      "period": 4
-    },
-    {
-      "id": "l282",
-      "assignmentId": "a129",
-      "day": 1,
-      "period": 4
-    },
-    {
-      "id": "l283",
-      "assignmentId": "a182",
-      "day": 1,
-      "period": 4
-    },
-    {
-      "id": "l284",
-      "assignmentId": "a029",
-      "day": 1,
-      "period": 4
-    },
-    {
-      "id": "l285",
-      "assignmentId": "a061",
-      "day": 1,
-      "period": 4
-    },
-    {
-      "id": "l286",
-      "assignmentId": "a237",
-      "day": 1,
-      "period": 4
-    },
-    {
-      "id": "l287",
-      "assignmentId": "a025",
-      "day": 1,
-      "period": 4
-    },
-    {
-      "id": "l288",
-      "assignmentId": "a147",
-      "day": 1,
-      "period": 4
-    },
-    {
-      "id": "l289",
-      "assignmentId": "a112",
-      "day": 1,
-      "period": 4
-    },
-    {
-      "id": "l290",
-      "assignmentId": "a156",
-      "day": 1,
-      "period": 4
-    },
-    {
-      "id": "l291",
-      "assignmentId": "a097",
-      "day": 1,
-      "period": 4
-    },
-    {
-      "id": "l292",
-      "assignmentId": "a211",
-      "day": 1,
-      "period": 4
-    },
-    {
-      "id": "l293",
-      "assignmentId": "a041",
-      "day": 1,
-      "period": 4
-    },
-    {
-      "id": "l294",
-      "assignmentId": "a066",
-      "day": 1,
-      "period": 4
-    },
-    {
-      "id": "l295",
-      "assignmentId": "a058",
-      "day": 1,
-      "period": 4
-    },
-    {
-      "id": "l296",
-      "assignmentId": "a162",
-      "day": 1,
-      "period": 4
-    },
-    {
-      "id": "l297",
-      "assignmentId": "a084",
-      "day": 1,
-      "period": 4
-    },
-    {
-      "id": "l298",
       "assignmentId": "a009",
       "day": 1,
       "period": 4
     },
     {
+      "id": "l278",
+      "assignmentId": "a021",
+      "day": 1,
+      "period": 4
+    },
+    {
+      "id": "l279",
+      "assignmentId": "a023",
+      "day": 1,
+      "period": 4
+    },
+    {
+      "id": "l280",
+      "assignmentId": "a037",
+      "day": 1,
+      "period": 4
+    },
+    {
+      "id": "l281",
+      "assignmentId": "a039",
+      "day": 1,
+      "period": 4
+    },
+    {
+      "id": "l282",
+      "assignmentId": "a041",
+      "day": 1,
+      "period": 4
+    },
+    {
+      "id": "l283",
+      "assignmentId": "a060",
+      "day": 1,
+      "period": 4
+    },
+    {
+      "id": "l284",
+      "assignmentId": "a079",
+      "day": 1,
+      "period": 4
+    },
+    {
+      "id": "l285",
+      "assignmentId": "a128",
+      "day": 1,
+      "period": 4
+    },
+    {
+      "id": "l286",
+      "assignmentId": "a132",
+      "day": 1,
+      "period": 4
+    },
+    {
+      "id": "l287",
+      "assignmentId": "a134",
+      "day": 1,
+      "period": 4
+    },
+    {
+      "id": "l288",
+      "assignmentId": "a137",
+      "day": 1,
+      "period": 4
+    },
+    {
+      "id": "l289",
+      "assignmentId": "a141",
+      "day": 1,
+      "period": 4
+    },
+    {
+      "id": "l290",
+      "assignmentId": "a158",
+      "day": 1,
+      "period": 4
+    },
+    {
+      "id": "l291",
+      "assignmentId": "a184",
+      "day": 1,
+      "period": 4
+    },
+    {
+      "id": "l292",
+      "assignmentId": "a190",
+      "day": 1,
+      "period": 4
+    },
+    {
+      "id": "l293",
+      "assignmentId": "a191",
+      "day": 1,
+      "period": 4
+    },
+    {
+      "id": "l294",
+      "assignmentId": "a192",
+      "day": 1,
+      "period": 4
+    },
+    {
+      "id": "l295",
+      "assignmentId": "a193",
+      "day": 1,
+      "period": 4
+    },
+    {
+      "id": "l296",
+      "assignmentId": "a194",
+      "day": 1,
+      "period": 4
+    },
+    {
+      "id": "l297",
+      "assignmentId": "a195",
+      "day": 1,
+      "period": 4
+    },
+    {
+      "id": "l298",
+      "assignmentId": "a196",
+      "day": 1,
+      "period": 4
+    },
+    {
       "id": "l299",
-      "assignmentId": "a120",
+      "assignmentId": "a197",
       "day": 1,
       "period": 4
     },
     {
       "id": "l300",
-      "assignmentId": "a071",
+      "assignmentId": "a198",
       "day": 1,
       "period": 4
     },
     {
       "id": "l301",
-      "assignmentId": "a144",
+      "assignmentId": "a012",
       "day": 1,
       "period": 5
     },
     {
       "id": "l302",
-      "assignmentId": "a223",
+      "assignmentId": "a015",
       "day": 1,
       "period": 5
     },
     {
       "id": "l303",
-      "assignmentId": "a169",
+      "assignmentId": "a020",
       "day": 1,
       "period": 5
     },
     {
       "id": "l304",
-      "assignmentId": "a004",
+      "assignmentId": "a031",
       "day": 1,
       "period": 5
     },
     {
       "id": "l305",
-      "assignmentId": "a152",
+      "assignmentId": "a034",
       "day": 1,
       "period": 5
     },
     {
       "id": "l306",
-      "assignmentId": "a133",
+      "assignmentId": "a048",
       "day": 1,
       "period": 5
     },
     {
       "id": "l307",
-      "assignmentId": "a129",
+      "assignmentId": "a050",
       "day": 1,
       "period": 5
     },
     {
       "id": "l308",
-      "assignmentId": "a096",
+      "assignmentId": "a053",
       "day": 1,
       "period": 5
     },
     {
       "id": "l309",
-      "assignmentId": "a235",
+      "assignmentId": "a059",
       "day": 1,
       "period": 5
     },
     {
       "id": "l310",
-      "assignmentId": "a028",
+      "assignmentId": "a067",
       "day": 1,
       "period": 5
     },
     {
       "id": "l311",
-      "assignmentId": "a075",
+      "assignmentId": "a070",
       "day": 1,
       "period": 5
     },
     {
       "id": "l312",
-      "assignmentId": "a060",
+      "assignmentId": "a086",
       "day": 1,
       "period": 5
     },
     {
       "id": "l313",
-      "assignmentId": "a141",
+      "assignmentId": "a093",
       "day": 1,
       "period": 5
     },
     {
       "id": "l314",
-      "assignmentId": "a188",
+      "assignmentId": "a096",
       "day": 1,
       "period": 5
     },
     {
       "id": "l315",
-      "assignmentId": "a113",
+      "assignmentId": "a115",
       "day": 1,
       "period": 5
     },
     {
       "id": "l316",
-      "assignmentId": "a233",
+      "assignmentId": "a123",
       "day": 1,
       "period": 5
     },
     {
       "id": "l317",
-      "assignmentId": "a055",
+      "assignmentId": "a137",
       "day": 1,
       "period": 5
     },
     {
       "id": "l318",
-      "assignmentId": "a083",
+      "assignmentId": "a148",
       "day": 1,
       "period": 5
     },
     {
       "id": "l319",
-      "assignmentId": "a127",
+      "assignmentId": "a174",
       "day": 1,
       "period": 5
     },
     {
       "id": "l320",
-      "assignmentId": "a064",
+      "assignmentId": "a199",
       "day": 1,
       "period": 5
     },
     {
       "id": "l321",
-      "assignmentId": "a057",
+      "assignmentId": "a200",
       "day": 1,
       "period": 5
     },
     {
       "id": "l322",
-      "assignmentId": "a161",
+      "assignmentId": "a201",
       "day": 1,
       "period": 5
     },
     {
       "id": "l323",
-      "assignmentId": "a118",
+      "assignmentId": "a202",
       "day": 1,
       "period": 5
     },
     {
       "id": "l324",
-      "assignmentId": "a008",
+      "assignmentId": "a203",
       "day": 1,
       "period": 5
     },
     {
       "id": "l325",
-      "assignmentId": "a210",
+      "assignmentId": "a204",
       "day": 1,
       "period": 5
     },
     {
       "id": "l326",
-      "assignmentId": "a168",
+      "assignmentId": "a007",
       "day": 1,
       "period": 6
     },
     {
       "id": "l327",
-      "assignmentId": "a223",
+      "assignmentId": "a024",
       "day": 1,
       "period": 6
     },
     {
       "id": "l328",
-      "assignmentId": "a146",
+      "assignmentId": "a029",
       "day": 1,
       "period": 6
     },
     {
       "id": "l329",
-      "assignmentId": "a151",
+      "assignmentId": "a030",
       "day": 1,
       "period": 6
     },
     {
       "id": "l330",
-      "assignmentId": "a002",
+      "assignmentId": "a059",
       "day": 1,
       "period": 6
     },
     {
       "id": "l331",
-      "assignmentId": "a198",
+      "assignmentId": "a062",
       "day": 1,
       "period": 6
     },
     {
       "id": "l332",
-      "assignmentId": "a132",
+      "assignmentId": "a069",
       "day": 1,
       "period": 6
     },
     {
       "id": "l333",
-      "assignmentId": "a182",
+      "assignmentId": "a079",
       "day": 1,
       "period": 6
     },
     {
       "id": "l334",
-      "assignmentId": "a062",
+      "assignmentId": "a084",
       "day": 1,
       "period": 6
     },
     {
       "id": "l335",
-      "assignmentId": "a028",
+      "assignmentId": "a086",
       "day": 1,
       "period": 6
     },
     {
       "id": "l336",
-      "assignmentId": "a075",
+      "assignmentId": "a097",
       "day": 1,
       "period": 6
     },
     {
       "id": "l337",
-      "assignmentId": "a234",
+      "assignmentId": "a101",
       "day": 1,
       "period": 6
     },
     {
       "id": "l338",
-      "assignmentId": "a187",
+      "assignmentId": "a125",
       "day": 1,
       "period": 6
     },
     {
       "id": "l339",
-      "assignmentId": "a142",
+      "assignmentId": "a127",
       "day": 1,
       "period": 6
     },
     {
       "id": "l340",
-      "assignmentId": "a053",
+      "assignmentId": "a129",
       "day": 1,
       "period": 6
     },
     {
       "id": "l341",
-      "assignmentId": "a233",
+      "assignmentId": "a151",
       "day": 1,
       "period": 6
     },
     {
       "id": "l342",
-      "assignmentId": "a130",
+      "assignmentId": "a153",
       "day": 1,
       "period": 6
     },
     {
       "id": "l343",
-      "assignmentId": "a126",
+      "assignmentId": "a195",
       "day": 1,
       "period": 6
     },
     {
       "id": "l344",
-      "assignmentId": "a066",
+      "assignmentId": "a199",
       "day": 1,
       "period": 6
     },
     {
       "id": "l345",
-      "assignmentId": "a058",
+      "assignmentId": "a200",
       "day": 1,
       "period": 6
     },
     {
       "id": "l346",
-      "assignmentId": "a119",
+      "assignmentId": "a205",
       "day": 1,
       "period": 6
     },
     {
       "id": "l347",
-      "assignmentId": "a207",
+      "assignmentId": "a206",
       "day": 1,
       "period": 6
     },
     {
       "id": "l348",
-      "assignmentId": "a160",
+      "assignmentId": "a207",
       "day": 1,
       "period": 6
     },
     {
       "id": "l349",
-      "assignmentId": "a070",
+      "assignmentId": "a208",
       "day": 1,
       "period": 6
     },
     {
       "id": "l350",
-      "assignmentId": "a115",
+      "assignmentId": "a209",
       "day": 1,
       "period": 6
     },
     {
       "id": "l351",
-      "assignmentId": "a175",
+      "assignmentId": "a003",
       "day": 2,
       "period": 0
     },
     {
       "id": "l352",
-      "assignmentId": "a145",
+      "assignmentId": "a006",
       "day": 2,
       "period": 0
     },
     {
       "id": "l353",
-      "assignmentId": "a001",
+      "assignmentId": "a037",
       "day": 2,
       "period": 0
     },
     {
       "id": "l354",
-      "assignmentId": "a021",
+      "assignmentId": "a042",
       "day": 2,
       "period": 0
     },
     {
       "id": "l355",
-      "assignmentId": "a134",
+      "assignmentId": "a043",
       "day": 2,
       "period": 0
     },
     {
       "id": "l356",
-      "assignmentId": "a153",
+      "assignmentId": "a054",
       "day": 2,
       "period": 0
     },
     {
       "id": "l357",
-      "assignmentId": "a129",
+      "assignmentId": "a099",
       "day": 2,
       "period": 0
     },
     {
       "id": "l358",
-      "assignmentId": "a035",
+      "assignmentId": "a103",
       "day": 2,
       "period": 0
     },
     {
       "id": "l359",
-      "assignmentId": "a197",
+      "assignmentId": "a120",
       "day": 2,
       "period": 0
     },
     {
       "id": "l360",
-      "assignmentId": "a236",
+      "assignmentId": "a123",
       "day": 2,
       "period": 0
     },
     {
       "id": "l361",
-      "assignmentId": "a063",
+      "assignmentId": "a129",
       "day": 2,
       "period": 0
     },
     {
       "id": "l362",
-      "assignmentId": "a025",
+      "assignmentId": "a130",
       "day": 2,
       "period": 0
     },
     {
       "id": "l363",
-      "assignmentId": "a141",
+      "assignmentId": "a132",
       "day": 2,
       "period": 0
     },
     {
       "id": "l364",
-      "assignmentId": "a188",
+      "assignmentId": "a137",
       "day": 2,
       "period": 0
     },
     {
       "id": "l365",
-      "assignmentId": "a232",
+      "assignmentId": "a149",
       "day": 2,
       "period": 0
     },
     {
       "id": "l366",
-      "assignmentId": "a089",
+      "assignmentId": "a151",
       "day": 2,
       "period": 0
     },
     {
       "id": "l367",
-      "assignmentId": "a155",
+      "assignmentId": "a177",
       "day": 2,
       "period": 0
     },
     {
       "id": "l368",
-      "assignmentId": "a126",
+      "assignmentId": "a201",
       "day": 2,
       "period": 0
     },
     {
       "id": "l369",
-      "assignmentId": "a217",
+      "assignmentId": "a210",
       "day": 2,
       "period": 0
     },
     {
       "id": "l370",
-      "assignmentId": "a058",
+      "assignmentId": "a211",
       "day": 2,
       "period": 0
     },
     {
       "id": "l371",
-      "assignmentId": "a206",
+      "assignmentId": "a212",
       "day": 2,
       "period": 0
     },
     {
       "id": "l372",
-      "assignmentId": "a121",
+      "assignmentId": "a213",
       "day": 2,
       "period": 0
     },
     {
       "id": "l373",
-      "assignmentId": "a105",
+      "assignmentId": "a214",
       "day": 2,
       "period": 0
     },
     {
       "id": "l374",
-      "assignmentId": "a120",
+      "assignmentId": "a215",
       "day": 2,
       "period": 0
     },
     {
       "id": "l375",
-      "assignmentId": "a115",
+      "assignmentId": "a216",
       "day": 2,
       "period": 0
     },
     {
       "id": "l376",
-      "assignmentId": "a168",
+      "assignmentId": "a013",
       "day": 2,
       "period": 1
     },
     {
       "id": "l377",
-      "assignmentId": "a173",
+      "assignmentId": "a014",
       "day": 2,
       "period": 1
     },
     {
       "id": "l378",
-      "assignmentId": "a228",
+      "assignmentId": "a024",
       "day": 2,
       "period": 1
     },
     {
       "id": "l379",
-      "assignmentId": "a151",
+      "assignmentId": "a029",
       "day": 2,
       "period": 1
     },
     {
       "id": "l380",
-      "assignmentId": "a002",
+      "assignmentId": "a030",
       "day": 2,
       "period": 1
     },
     {
       "id": "l381",
-      "assignmentId": "a242",
+      "assignmentId": "a047",
       "day": 2,
       "period": 1
     },
     {
       "id": "l382",
-      "assignmentId": "a222",
+      "assignmentId": "a052",
       "day": 2,
       "period": 1
     },
     {
       "id": "l383",
-      "assignmentId": "a135",
+      "assignmentId": "a060",
       "day": 2,
       "period": 1
     },
     {
       "id": "l384",
-      "assignmentId": "a099",
+      "assignmentId": "a067",
       "day": 2,
       "period": 1
     },
     {
       "id": "l385",
-      "assignmentId": "a061",
+      "assignmentId": "a080",
       "day": 2,
       "period": 1
     },
     {
       "id": "l386",
-      "assignmentId": "a237",
+      "assignmentId": "a086",
       "day": 2,
       "period": 1
     },
     {
       "id": "l387",
-      "assignmentId": "a186",
+      "assignmentId": "a112",
       "day": 2,
       "period": 1
     },
     {
       "id": "l388",
-      "assignmentId": "a195",
+      "assignmentId": "a127",
       "day": 2,
       "period": 1
     },
     {
       "id": "l389",
-      "assignmentId": "a027",
+      "assignmentId": "a140",
       "day": 2,
       "period": 1
     },
     {
       "id": "l390",
-      "assignmentId": "a156",
+      "assignmentId": "a150",
       "day": 2,
       "period": 1
     },
     {
       "id": "l391",
-      "assignmentId": "a233",
+      "assignmentId": "a158",
       "day": 2,
       "period": 1
     },
     {
       "id": "l392",
-      "assignmentId": "a130",
+      "assignmentId": "a171",
       "day": 2,
       "period": 1
     },
     {
       "id": "l393",
-      "assignmentId": "a065",
+      "assignmentId": "a173",
       "day": 2,
       "period": 1
     },
     {
       "id": "l394",
-      "assignmentId": "a127",
+      "assignmentId": "a180",
       "day": 2,
       "period": 1
     },
     {
       "id": "l395",
-      "assignmentId": "a125",
+      "assignmentId": "a188",
       "day": 2,
       "period": 1
     },
     {
       "id": "l396",
-      "assignmentId": "a057",
+      "assignmentId": "a193",
       "day": 2,
       "period": 1
     },
     {
       "id": "l397",
-      "assignmentId": "a215",
-      "day": 2,
-      "period": 1
-    },
-    {
-      "id": "l398",
       "assignmentId": "a205",
       "day": 2,
       "period": 1
     },
     {
+      "id": "l398",
+      "assignmentId": "a217",
+      "day": 2,
+      "period": 1
+    },
+    {
       "id": "l399",
-      "assignmentId": "a070",
+      "assignmentId": "a218",
       "day": 2,
       "period": 1
     },
     {
       "id": "l400",
-      "assignmentId": "a138",
+      "assignmentId": "a219",
       "day": 2,
       "period": 1
     },
     {
       "id": "l401",
-      "assignmentId": "a005",
+      "assignmentId": "a009",
       "day": 2,
       "period": 2
     },
     {
       "id": "l402",
-      "assignmentId": "a170",
+      "assignmentId": "a020",
       "day": 2,
       "period": 2
     },
     {
       "id": "l403",
-      "assignmentId": "a228",
+      "assignmentId": "a025",
       "day": 2,
       "period": 2
     },
     {
       "id": "l404",
-      "assignmentId": "a204",
+      "assignmentId": "a031",
       "day": 2,
       "period": 2
     },
     {
       "id": "l405",
-      "assignmentId": "a152",
+      "assignmentId": "a049",
       "day": 2,
       "period": 2
     },
     {
       "id": "l406",
-      "assignmentId": "a133",
-      "day": 2,
-      "period": 2
-    },
-    {
-      "id": "l407",
-      "assignmentId": "a222",
-      "day": 2,
-      "period": 2
-    },
-    {
-      "id": "l408",
-      "assignmentId": "a131",
-      "day": 2,
-      "period": 2
-    },
-    {
-      "id": "l409",
-      "assignmentId": "a029",
-      "day": 2,
-      "period": 2
-    },
-    {
-      "id": "l410",
-      "assignmentId": "a236",
-      "day": 2,
-      "period": 2
-    },
-    {
-      "id": "l411",
-      "assignmentId": "a063",
-      "day": 2,
-      "period": 2
-    },
-    {
-      "id": "l412",
-      "assignmentId": "a050",
-      "day": 2,
-      "period": 2
-    },
-    {
-      "id": "l413",
-      "assignmentId": "a141",
-      "day": 2,
-      "period": 2
-    },
-    {
-      "id": "l414",
       "assignmentId": "a052",
       "day": 2,
       "period": 2
     },
     {
+      "id": "l407",
+      "assignmentId": "a057",
+      "day": 2,
+      "period": 2
+    },
+    {
+      "id": "l408",
+      "assignmentId": "a067",
+      "day": 2,
+      "period": 2
+    },
+    {
+      "id": "l409",
+      "assignmentId": "a074",
+      "day": 2,
+      "period": 2
+    },
+    {
+      "id": "l410",
+      "assignmentId": "a088",
+      "day": 2,
+      "period": 2
+    },
+    {
+      "id": "l411",
+      "assignmentId": "a090",
+      "day": 2,
+      "period": 2
+    },
+    {
+      "id": "l412",
+      "assignmentId": "a096",
+      "day": 2,
+      "period": 2
+    },
+    {
+      "id": "l413",
+      "assignmentId": "a120",
+      "day": 2,
+      "period": 2
+    },
+    {
+      "id": "l414",
+      "assignmentId": "a123",
+      "day": 2,
+      "period": 2
+    },
+    {
       "id": "l415",
-      "assignmentId": "a189",
+      "assignmentId": "a131",
       "day": 2,
       "period": 2
     },
     {
       "id": "l416",
-      "assignmentId": "a154",
+      "assignmentId": "a134",
       "day": 2,
       "period": 2
     },
     {
       "id": "l417",
-      "assignmentId": "a231",
+      "assignmentId": "a136",
       "day": 2,
       "period": 2
     },
     {
       "id": "l418",
-      "assignmentId": "a122",
+      "assignmentId": "a142",
       "day": 2,
       "period": 2
     },
     {
       "id": "l419",
-      "assignmentId": "a127",
+      "assignmentId": "a144",
       "day": 2,
       "period": 2
     },
     {
       "id": "l420",
-      "assignmentId": "a064",
+      "assignmentId": "a145",
       "day": 2,
       "period": 2
     },
     {
       "id": "l421",
-      "assignmentId": "a136",
+      "assignmentId": "a177",
       "day": 2,
       "period": 2
     },
     {
       "id": "l422",
-      "assignmentId": "a207",
+      "assignmentId": "a179",
       "day": 2,
       "period": 2
     },
     {
       "id": "l423",
-      "assignmentId": "a114",
+      "assignmentId": "a208",
       "day": 2,
       "period": 2
     },
     {
       "id": "l424",
-      "assignmentId": "a070",
+      "assignmentId": "a217",
       "day": 2,
       "period": 2
     },
     {
       "id": "l425",
-      "assignmentId": "a199",
+      "assignmentId": "a220",
       "day": 2,
       "period": 2
     },
     {
       "id": "l426",
-      "assignmentId": "a229",
+      "assignmentId": "a011",
       "day": 2,
       "period": 3
     },
     {
       "id": "l427",
-      "assignmentId": "a003",
+      "assignmentId": "a026",
       "day": 2,
       "period": 3
     },
     {
       "id": "l428",
-      "assignmentId": "a203",
+      "assignmentId": "a028",
       "day": 2,
       "period": 3
     },
     {
       "id": "l429",
-      "assignmentId": "a033",
+      "assignmentId": "a038",
       "day": 2,
       "period": 3
     },
     {
       "id": "l430",
-      "assignmentId": "a036",
+      "assignmentId": "a076",
       "day": 2,
       "period": 3
     },
     {
       "id": "l431",
-      "assignmentId": "a198",
+      "assignmentId": "a089",
       "day": 2,
       "period": 3
     },
     {
       "id": "l432",
-      "assignmentId": "a241",
+      "assignmentId": "a093",
       "day": 2,
       "period": 3
     },
     {
       "id": "l433",
-      "assignmentId": "a096",
+      "assignmentId": "a097",
       "day": 2,
       "period": 3
     },
     {
       "id": "l434",
-      "assignmentId": "a179",
+      "assignmentId": "a100",
       "day": 2,
       "period": 3
     },
     {
       "id": "l435",
-      "assignmentId": "a074",
+      "assignmentId": "a101",
       "day": 2,
       "period": 3
     },
     {
       "id": "l436",
-      "assignmentId": "a157",
+      "assignmentId": "a109",
       "day": 2,
       "period": 3
     },
     {
       "id": "l437",
-      "assignmentId": "a234",
+      "assignmentId": "a128",
       "day": 2,
       "period": 3
     },
     {
       "id": "l438",
-      "assignmentId": "a094",
+      "assignmentId": "a148",
       "day": 2,
       "period": 3
     },
     {
       "id": "l439",
-      "assignmentId": "a188",
+      "assignmentId": "a152",
       "day": 2,
       "period": 3
     },
     {
       "id": "l440",
-      "assignmentId": "a150",
+      "assignmentId": "a159",
       "day": 2,
       "period": 3
     },
     {
       "id": "l441",
-      "assignmentId": "a056",
+      "assignmentId": "a174",
       "day": 2,
       "period": 3
     },
     {
       "id": "l442",
-      "assignmentId": "a051",
+      "assignmentId": "a180",
       "day": 2,
       "period": 3
     },
     {
       "id": "l443",
-      "assignmentId": "a041",
+      "assignmentId": "a183",
       "day": 2,
       "period": 3
     },
     {
       "id": "l444",
-      "assignmentId": "a023",
+      "assignmentId": "a187",
       "day": 2,
       "period": 3
     },
     {
       "id": "l445",
-      "assignmentId": "a125",
+      "assignmentId": "a191",
       "day": 2,
       "period": 3
     },
     {
       "id": "l446",
-      "assignmentId": "a057",
+      "assignmentId": "a201",
       "day": 2,
       "period": 3
     },
     {
       "id": "l447",
-      "assignmentId": "a117",
+      "assignmentId": "a209",
       "day": 2,
       "period": 3
     },
     {
       "id": "l448",
-      "assignmentId": "a160",
+      "assignmentId": "a221",
       "day": 2,
       "period": 3
     },
     {
       "id": "l449",
-      "assignmentId": "a216",
+      "assignmentId": "a222",
       "day": 2,
       "period": 3
     },
     {
       "id": "l450",
-      "assignmentId": "a210",
+      "assignmentId": "a223",
       "day": 2,
       "period": 3
     },
     {
       "id": "l451",
-      "assignmentId": "a144",
+      "assignmentId": "a015",
       "day": 2,
       "period": 4
     },
     {
       "id": "l452",
-      "assignmentId": "a202",
+      "assignmentId": "a016",
       "day": 2,
       "period": 4
     },
     {
       "id": "l453",
-      "assignmentId": "a059",
+      "assignmentId": "a034",
       "day": 2,
       "period": 4
     },
     {
       "id": "l454",
-      "assignmentId": "a171",
+      "assignmentId": "a044",
       "day": 2,
       "period": 4
     },
     {
       "id": "l455",
-      "assignmentId": "a200",
+      "assignmentId": "a050",
       "day": 2,
       "period": 4
     },
     {
       "id": "l456",
-      "assignmentId": "a031",
+      "assignmentId": "a055",
       "day": 2,
       "period": 4
     },
     {
       "id": "l457",
-      "assignmentId": "a069",
+      "assignmentId": "a071",
       "day": 2,
       "period": 4
     },
     {
       "id": "l458",
-      "assignmentId": "a135",
+      "assignmentId": "a073",
       "day": 2,
       "period": 4
     },
     {
       "id": "l459",
-      "assignmentId": "a235",
+      "assignmentId": "a077",
       "day": 2,
       "period": 4
     },
     {
       "id": "l460",
-      "assignmentId": "a074",
+      "assignmentId": "a095",
       "day": 2,
       "period": 4
     },
     {
       "id": "l461",
-      "assignmentId": "a178",
+      "assignmentId": "a107",
       "day": 2,
       "period": 4
     },
     {
       "id": "l462",
-      "assignmentId": "a186",
+      "assignmentId": "a114",
       "day": 2,
       "period": 4
     },
     {
       "id": "l463",
-      "assignmentId": "a047",
+      "assignmentId": "a132",
       "day": 2,
       "period": 4
     },
     {
       "id": "l464",
-      "assignmentId": "a149",
+      "assignmentId": "a139",
       "day": 2,
       "period": 4
     },
     {
       "id": "l465",
-      "assignmentId": "a113",
+      "assignmentId": "a140",
       "day": 2,
       "period": 4
     },
     {
       "id": "l466",
-      "assignmentId": "a140",
+      "assignmentId": "a157",
       "day": 2,
       "period": 4
     },
     {
       "id": "l467",
-      "assignmentId": "a055",
+      "assignmentId": "a160",
       "day": 2,
       "period": 4
     },
     {
       "id": "l468",
-      "assignmentId": "a007",
+      "assignmentId": "a181",
       "day": 2,
       "period": 4
     },
     {
       "id": "l469",
-      "assignmentId": "a163",
+      "assignmentId": "a202",
       "day": 2,
       "period": 4
     },
     {
       "id": "l470",
-      "assignmentId": "a042",
+      "assignmentId": "a218",
       "day": 2,
       "period": 4
     },
     {
       "id": "l471",
-      "assignmentId": "a123",
+      "assignmentId": "a222",
       "day": 2,
       "period": 4
     },
     {
       "id": "l472",
-      "assignmentId": "a139",
+      "assignmentId": "a224",
       "day": 2,
       "period": 4
     },
     {
       "id": "l473",
-      "assignmentId": "a110",
+      "assignmentId": "a225",
       "day": 2,
       "period": 4
     },
     {
       "id": "l474",
-      "assignmentId": "a120",
+      "assignmentId": "a226",
       "day": 2,
       "period": 4
     },
     {
       "id": "l475",
-      "assignmentId": "a071",
+      "assignmentId": "a227",
       "day": 2,
       "period": 4
     },
     {
       "id": "l476",
-      "assignmentId": "a144",
+      "assignmentId": "a016",
       "day": 2,
       "period": 5
     },
     {
       "id": "l477",
-      "assignmentId": "a230",
+      "assignmentId": "a032",
       "day": 2,
       "period": 5
     },
     {
       "id": "l478",
-      "assignmentId": "a019",
+      "assignmentId": "a033",
       "day": 2,
       "period": 5
     },
     {
       "id": "l479",
-      "assignmentId": "a204",
+      "assignmentId": "a035",
       "day": 2,
       "period": 5
     },
     {
       "id": "l480",
-      "assignmentId": "a032",
-      "day": 2,
-      "period": 5
-    },
-    {
-      "id": "l481",
-      "assignmentId": "a198",
-      "day": 2,
-      "period": 5
-    },
-    {
-      "id": "l482",
-      "assignmentId": "a184",
-      "day": 2,
-      "period": 5
-    },
-    {
-      "id": "l483",
-      "assignmentId": "a068",
-      "day": 2,
-      "period": 5
-    },
-    {
-      "id": "l484",
-      "assignmentId": "a179",
-      "day": 2,
-      "period": 5
-    },
-    {
-      "id": "l485",
-      "assignmentId": "a159",
-      "day": 2,
-      "period": 5
-    },
-    {
-      "id": "l486",
-      "assignmentId": "a030",
-      "day": 2,
-      "period": 5
-    },
-    {
-      "id": "l487",
-      "assignmentId": "a095",
-      "day": 2,
-      "period": 5
-    },
-    {
-      "id": "l488",
-      "assignmentId": "a026",
-      "day": 2,
-      "period": 5
-    },
-    {
-      "id": "l489",
-      "assignmentId": "a112",
-      "day": 2,
-      "period": 5
-    },
-    {
-      "id": "l490",
-      "assignmentId": "a150",
-      "day": 2,
-      "period": 5
-    },
-    {
-      "id": "l491",
-      "assignmentId": "a140",
-      "day": 2,
-      "period": 5
-    },
-    {
-      "id": "l492",
-      "assignmentId": "a100",
-      "day": 2,
-      "period": 5
-    },
-    {
-      "id": "l493",
-      "assignmentId": "a022",
-      "day": 2,
-      "period": 5
-    },
-    {
-      "id": "l494",
-      "assignmentId": "a040",
-      "day": 2,
-      "period": 5
-    },
-    {
-      "id": "l495",
-      "assignmentId": "a165",
-      "day": 2,
-      "period": 5
-    },
-    {
-      "id": "l496",
-      "assignmentId": "a119",
-      "day": 2,
-      "period": 5
-    },
-    {
-      "id": "l497",
-      "assignmentId": "a111",
-      "day": 2,
-      "period": 5
-    },
-    {
-      "id": "l498",
-      "assignmentId": "a137",
-      "day": 2,
-      "period": 5
-    },
-    {
-      "id": "l499",
-      "assignmentId": "a209",
-      "day": 2,
-      "period": 5
-    },
-    {
-      "id": "l500",
       "assignmentId": "a039",
       "day": 2,
       "period": 5
     },
     {
+      "id": "l481",
+      "assignmentId": "a050",
+      "day": 2,
+      "period": 5
+    },
+    {
+      "id": "l482",
+      "assignmentId": "a061",
+      "day": 2,
+      "period": 5
+    },
+    {
+      "id": "l483",
+      "assignmentId": "a065",
+      "day": 2,
+      "period": 5
+    },
+    {
+      "id": "l484",
+      "assignmentId": "a069",
+      "day": 2,
+      "period": 5
+    },
+    {
+      "id": "l485",
+      "assignmentId": "a097",
+      "day": 2,
+      "period": 5
+    },
+    {
+      "id": "l486",
+      "assignmentId": "a105",
+      "day": 2,
+      "period": 5
+    },
+    {
+      "id": "l487",
+      "assignmentId": "a111",
+      "day": 2,
+      "period": 5
+    },
+    {
+      "id": "l488",
+      "assignmentId": "a116",
+      "day": 2,
+      "period": 5
+    },
+    {
+      "id": "l489",
+      "assignmentId": "a136",
+      "day": 2,
+      "period": 5
+    },
+    {
+      "id": "l490",
+      "assignmentId": "a146",
+      "day": 2,
+      "period": 5
+    },
+    {
+      "id": "l491",
+      "assignmentId": "a161",
+      "day": 2,
+      "period": 5
+    },
+    {
+      "id": "l492",
+      "assignmentId": "a168",
+      "day": 2,
+      "period": 5
+    },
+    {
+      "id": "l493",
+      "assignmentId": "a178",
+      "day": 2,
+      "period": 5
+    },
+    {
+      "id": "l494",
+      "assignmentId": "a223",
+      "day": 2,
+      "period": 5
+    },
+    {
+      "id": "l495",
+      "assignmentId": "a228",
+      "day": 2,
+      "period": 5
+    },
+    {
+      "id": "l496",
+      "assignmentId": "a229",
+      "day": 2,
+      "period": 5
+    },
+    {
+      "id": "l497",
+      "assignmentId": "a230",
+      "day": 2,
+      "period": 5
+    },
+    {
+      "id": "l498",
+      "assignmentId": "a231",
+      "day": 2,
+      "period": 5
+    },
+    {
+      "id": "l499",
+      "assignmentId": "a232",
+      "day": 2,
+      "period": 5
+    },
+    {
+      "id": "l500",
+      "assignmentId": "a233",
+      "day": 2,
+      "period": 5
+    },
+    {
       "id": "l501",
-      "assignmentId": "a201",
+      "assignmentId": "a001",
       "day": 2,
       "period": 6
     },
     {
       "id": "l502",
-      "assignmentId": "a230",
+      "assignmentId": "a010",
       "day": 2,
       "period": 6
     },
     {
       "id": "l503",
-      "assignmentId": "a146",
+      "assignmentId": "a025",
       "day": 2,
       "period": 6
     },
     {
       "id": "l504",
-      "assignmentId": "a021",
+      "assignmentId": "a040",
       "day": 2,
       "period": 6
     },
     {
       "id": "l505",
-      "assignmentId": "a032",
+      "assignmentId": "a058",
       "day": 2,
       "period": 6
     },
     {
       "id": "l506",
-      "assignmentId": "a098",
+      "assignmentId": "a069",
       "day": 2,
       "period": 6
     },
     {
       "id": "l507",
-      "assignmentId": "a069",
+      "assignmentId": "a072",
       "day": 2,
       "period": 6
     },
     {
       "id": "l508",
-      "assignmentId": "a182",
+      "assignmentId": "a079",
       "day": 2,
       "period": 6
     },
     {
       "id": "l509",
-      "assignmentId": "a158",
+      "assignmentId": "a116",
       "day": 2,
       "period": 6
     },
     {
       "id": "l510",
-      "assignmentId": "a092",
+      "assignmentId": "a117",
       "day": 2,
       "period": 6
     },
     {
       "id": "l511",
-      "assignmentId": "a030",
+      "assignmentId": "a146",
       "day": 2,
       "period": 6
     },
     {
       "id": "l512",
-      "assignmentId": "a177",
+      "assignmentId": "a153",
       "day": 2,
       "period": 6
     },
     {
       "id": "l513",
-      "assignmentId": "a026",
+      "assignmentId": "a157",
       "day": 2,
       "period": 6
     },
     {
       "id": "l514",
-      "assignmentId": "a149",
+      "assignmentId": "a167",
       "day": 2,
       "period": 6
     },
     {
       "id": "l515",
-      "assignmentId": "a143",
+      "assignmentId": "a185",
       "day": 2,
       "period": 6
     },
     {
       "id": "l516",
-      "assignmentId": "a073",
+      "assignmentId": "a186",
       "day": 2,
       "period": 6
     },
     {
       "id": "l517",
-      "assignmentId": "a211",
+      "assignmentId": "a194",
       "day": 2,
       "period": 6
     },
     {
       "id": "l518",
-      "assignmentId": "a164",
+      "assignmentId": "a212",
       "day": 2,
       "period": 6
     },
     {
       "id": "l519",
-      "assignmentId": "a040",
+      "assignmentId": "a216",
       "day": 2,
       "period": 6
     },
     {
       "id": "l520",
-      "assignmentId": "a024",
+      "assignmentId": "a228",
       "day": 2,
       "period": 6
     },
     {
       "id": "l521",
-      "assignmentId": "a119",
+      "assignmentId": "a234",
       "day": 2,
       "period": 6
     },
     {
       "id": "l522",
-      "assignmentId": "a006",
+      "assignmentId": "a235",
       "day": 2,
       "period": 6
     },
     {
       "id": "l523",
-      "assignmentId": "a105",
+      "assignmentId": "a236",
       "day": 2,
       "period": 6
     },
     {
       "id": "l524",
-      "assignmentId": "a038",
+      "assignmentId": "a237",
       "day": 2,
       "period": 6
     },
     {
       "id": "l525",
-      "assignmentId": "a199",
+      "assignmentId": "a238",
       "day": 2,
       "period": 6
     },
     {
       "id": "l526",
-      "assignmentId": "a020",
+      "assignmentId": "a002",
       "day": 3,
       "period": 0
     },
     {
       "id": "l527",
-      "assignmentId": "a145",
+      "assignmentId": "a006",
       "day": 3,
       "period": 0
     },
     {
       "id": "l528",
-      "assignmentId": "a169",
+      "assignmentId": "a036",
       "day": 3,
       "period": 0
     },
     {
       "id": "l529",
-      "assignmentId": "a245",
-      "day": 3,
-      "period": 0
-    },
-    {
-      "id": "l530",
-      "assignmentId": "a032",
-      "day": 3,
-      "period": 0
-    },
-    {
-      "id": "l531",
-      "assignmentId": "a153",
-      "day": 3,
-      "period": 0
-    },
-    {
-      "id": "l532",
-      "assignmentId": "a000",
-      "day": 3,
-      "period": 0
-    },
-    {
-      "id": "l533",
-      "assignmentId": "a182",
-      "day": 3,
-      "period": 0
-    },
-    {
-      "id": "l534",
       "assignmentId": "a062",
       "day": 3,
       "period": 0
     },
     {
+      "id": "l530",
+      "assignmentId": "a079",
+      "day": 3,
+      "period": 0
+    },
+    {
+      "id": "l531",
+      "assignmentId": "a098",
+      "day": 3,
+      "period": 0
+    },
+    {
+      "id": "l532",
+      "assignmentId": "a106",
+      "day": 3,
+      "period": 0
+    },
+    {
+      "id": "l533",
+      "assignmentId": "a109",
+      "day": 3,
+      "period": 0
+    },
+    {
+      "id": "l534",
+      "assignmentId": "a111",
+      "day": 3,
+      "period": 0
+    },
+    {
       "id": "l535",
-      "assignmentId": "a236",
-      "day": 3,
-      "period": 0
-    },
-    {
-      "id": "l536",
-      "assignmentId": "a194",
-      "day": 3,
-      "period": 0
-    },
-    {
-      "id": "l537",
-      "assignmentId": "a177",
-      "day": 3,
-      "period": 0
-    },
-    {
-      "id": "l538",
-      "assignmentId": "a147",
-      "day": 3,
-      "period": 0
-    },
-    {
-      "id": "l539",
-      "assignmentId": "a142",
-      "day": 3,
-      "period": 0
-    },
-    {
-      "id": "l540",
-      "assignmentId": "a053",
-      "day": 3,
-      "period": 0
-    },
-    {
-      "id": "l541",
-      "assignmentId": "a073",
-      "day": 3,
-      "period": 0
-    },
-    {
-      "id": "l542",
-      "assignmentId": "a130",
-      "day": 3,
-      "period": 0
-    },
-    {
-      "id": "l543",
-      "assignmentId": "a022",
-      "day": 3,
-      "period": 0
-    },
-    {
-      "id": "l544",
-      "assignmentId": "a124",
-      "day": 3,
-      "period": 0
-    },
-    {
-      "id": "l545",
-      "assignmentId": "a108",
-      "day": 3,
-      "period": 0
-    },
-    {
-      "id": "l546",
-      "assignmentId": "a088",
-      "day": 3,
-      "period": 0
-    },
-    {
-      "id": "l547",
-      "assignmentId": "a117",
-      "day": 3,
-      "period": 0
-    },
-    {
-      "id": "l548",
-      "assignmentId": "a219",
-      "day": 3,
-      "period": 0
-    },
-    {
-      "id": "l549",
-      "assignmentId": "a209",
-      "day": 3,
-      "period": 0
-    },
-    {
-      "id": "l550",
       "assignmentId": "a115",
       "day": 3,
       "period": 0
     },
     {
+      "id": "l536",
+      "assignmentId": "a116",
+      "day": 3,
+      "period": 0
+    },
+    {
+      "id": "l537",
+      "assignmentId": "a120",
+      "day": 3,
+      "period": 0
+    },
+    {
+      "id": "l538",
+      "assignmentId": "a127",
+      "day": 3,
+      "period": 0
+    },
+    {
+      "id": "l539",
+      "assignmentId": "a141",
+      "day": 3,
+      "period": 0
+    },
+    {
+      "id": "l540",
+      "assignmentId": "a151",
+      "day": 3,
+      "period": 0
+    },
+    {
+      "id": "l541",
+      "assignmentId": "a206",
+      "day": 3,
+      "period": 0
+    },
+    {
+      "id": "l542",
+      "assignmentId": "a234",
+      "day": 3,
+      "period": 0
+    },
+    {
+      "id": "l543",
+      "assignmentId": "a236",
+      "day": 3,
+      "period": 0
+    },
+    {
+      "id": "l544",
+      "assignmentId": "a239",
+      "day": 3,
+      "period": 0
+    },
+    {
+      "id": "l545",
+      "assignmentId": "a240",
+      "day": 3,
+      "period": 0
+    },
+    {
+      "id": "l546",
+      "assignmentId": "a241",
+      "day": 3,
+      "period": 0
+    },
+    {
+      "id": "l547",
+      "assignmentId": "a242",
+      "day": 3,
+      "period": 0
+    },
+    {
+      "id": "l548",
+      "assignmentId": "a243",
+      "day": 3,
+      "period": 0
+    },
+    {
+      "id": "l549",
+      "assignmentId": "a244",
+      "day": 3,
+      "period": 0
+    },
+    {
+      "id": "l550",
+      "assignmentId": "a245",
+      "day": 3,
+      "period": 0
+    },
+    {
       "id": "l551",
-      "assignmentId": "a168",
+      "assignmentId": "a002",
       "day": 3,
       "period": 1
     },
     {
       "id": "l552",
-      "assignmentId": "a145",
+      "assignmentId": "a006",
       "day": 3,
       "period": 1
     },
     {
       "id": "l553",
-      "assignmentId": "a203",
+      "assignmentId": "a016",
       "day": 3,
       "period": 1
     },
     {
       "id": "l554",
-      "assignmentId": "a033",
+      "assignmentId": "a028",
       "day": 3,
       "period": 1
     },
     {
       "id": "l555",
-      "assignmentId": "a200",
+      "assignmentId": "a032",
       "day": 3,
       "period": 1
     },
     {
       "id": "l556",
-      "assignmentId": "a153",
+      "assignmentId": "a034",
       "day": 3,
       "period": 1
     },
     {
       "id": "l557",
-      "assignmentId": "a184",
+      "assignmentId": "a043",
       "day": 3,
       "period": 1
     },
     {
       "id": "l558",
-      "assignmentId": "a221",
+      "assignmentId": "a076",
       "day": 3,
       "period": 1
     },
     {
       "id": "l559",
-      "assignmentId": "a235",
+      "assignmentId": "a077",
       "day": 3,
       "period": 1
     },
     {
       "id": "l560",
-      "assignmentId": "a190",
+      "assignmentId": "a082",
       "day": 3,
       "period": 1
     },
     {
       "id": "l561",
-      "assignmentId": "a093",
+      "assignmentId": "a131",
       "day": 3,
       "period": 1
     },
     {
       "id": "l562",
-      "assignmentId": "a186",
+      "assignmentId": "a132",
       "day": 3,
       "period": 1
     },
     {
       "id": "l563",
-      "assignmentId": "a181",
-      "day": 3,
-      "period": 1
-    },
-    {
-      "id": "l564",
-      "assignmentId": "a081",
-      "day": 3,
-      "period": 1
-    },
-    {
-      "id": "l565",
-      "assignmentId": "a150",
-      "day": 3,
-      "period": 1
-    },
-    {
-      "id": "l566",
       "assignmentId": "a140",
       "day": 3,
       "period": 1
     },
     {
+      "id": "l564",
+      "assignmentId": "a154",
+      "day": 3,
+      "period": 1
+    },
+    {
+      "id": "l565",
+      "assignmentId": "a160",
+      "day": 3,
+      "period": 1
+    },
+    {
+      "id": "l566",
+      "assignmentId": "a202",
+      "day": 3,
+      "period": 1
+    },
+    {
       "id": "l567",
-      "assignmentId": "a055",
+      "assignmentId": "a205",
       "day": 3,
       "period": 1
     },
     {
       "id": "l568",
-      "assignmentId": "a126",
+      "assignmentId": "a208",
       "day": 3,
       "period": 1
     },
     {
       "id": "l569",
-      "assignmentId": "a087",
+      "assignmentId": "a223",
       "day": 3,
       "period": 1
     },
     {
       "id": "l570",
-      "assignmentId": "a108",
+      "assignmentId": "a243",
       "day": 3,
       "period": 1
     },
     {
       "id": "l571",
-      "assignmentId": "a123",
+      "assignmentId": "a246",
       "day": 3,
       "period": 1
     },
     {
       "id": "l572",
-      "assignmentId": "a207",
+      "assignmentId": "a247",
       "day": 3,
       "period": 1
     },
     {
       "id": "l573",
-      "assignmentId": "a114",
+      "assignmentId": "a248",
       "day": 3,
       "period": 1
     },
     {
       "id": "l574",
-      "assignmentId": "a120",
+      "assignmentId": "a249",
       "day": 3,
       "period": 1
     },
     {
       "id": "l575",
-      "assignmentId": "a013",
+      "assignmentId": "a250",
       "day": 3,
       "period": 1
     },
     {
       "id": "l576",
-      "assignmentId": "a201",
+      "assignmentId": "a001",
       "day": 3,
       "period": 2
     },
     {
       "id": "l577",
-      "assignmentId": "a003",
+      "assignmentId": "a032",
       "day": 3,
       "period": 2
     },
     {
       "id": "l578",
-      "assignmentId": "a146",
+      "assignmentId": "a040",
       "day": 3,
       "period": 2
     },
     {
       "id": "l579",
-      "assignmentId": "a171",
+      "assignmentId": "a060",
       "day": 3,
       "period": 2
     },
     {
       "id": "l580",
-      "assignmentId": "a036",
+      "assignmentId": "a080",
       "day": 3,
       "period": 2
     },
     {
       "id": "l581",
-      "assignmentId": "a198",
+      "assignmentId": "a088",
       "day": 3,
       "period": 2
     },
     {
       "id": "l582",
-      "assignmentId": "a184",
+      "assignmentId": "a092",
       "day": 3,
       "period": 2
     },
     {
       "id": "l583",
-      "assignmentId": "a221",
+      "assignmentId": "a095",
       "day": 3,
       "period": 2
     },
     {
       "id": "l584",
-      "assignmentId": "a099",
+      "assignmentId": "a097",
       "day": 3,
       "period": 2
     },
     {
       "id": "l585",
-      "assignmentId": "a061",
+      "assignmentId": "a102",
       "day": 3,
       "period": 2
     },
     {
       "id": "l586",
-      "assignmentId": "a237",
+      "assignmentId": "a109",
       "day": 3,
       "period": 2
     },
     {
       "id": "l587",
-      "assignmentId": "a177",
+      "assignmentId": "a126",
       "day": 3,
       "period": 2
     },
     {
       "id": "l588",
-      "assignmentId": "a054",
-      "day": 3,
-      "period": 2
-    },
-    {
-      "id": "l589",
-      "assignmentId": "a081",
-      "day": 3,
-      "period": 2
-    },
-    {
-      "id": "l590",
-      "assignmentId": "a143",
-      "day": 3,
-      "period": 2
-    },
-    {
-      "id": "l591",
       "assignmentId": "a148",
       "day": 3,
       "period": 2
     },
     {
+      "id": "l589",
+      "assignmentId": "a152",
+      "day": 3,
+      "period": 2
+    },
+    {
+      "id": "l590",
+      "assignmentId": "a153",
+      "day": 3,
+      "period": 2
+    },
+    {
+      "id": "l591",
+      "assignmentId": "a162",
+      "day": 3,
+      "period": 2
+    },
+    {
       "id": "l592",
-      "assignmentId": "a211",
+      "assignmentId": "a189",
       "day": 3,
       "period": 2
     },
     {
       "id": "l593",
-      "assignmentId": "a122",
+      "assignmentId": "a193",
       "day": 3,
       "period": 2
     },
     {
       "id": "l594",
-      "assignmentId": "a012",
+      "assignmentId": "a194",
       "day": 3,
       "period": 2
     },
     {
       "id": "l595",
-      "assignmentId": "a218",
+      "assignmentId": "a234",
       "day": 3,
       "period": 2
     },
     {
       "id": "l596",
-      "assignmentId": "a057",
+      "assignmentId": "a246",
       "day": 3,
       "period": 2
     },
     {
       "id": "l597",
-      "assignmentId": "a117",
+      "assignmentId": "a248",
       "day": 3,
       "period": 2
     },
     {
       "id": "l598",
-      "assignmentId": "a086",
+      "assignmentId": "a251",
       "day": 3,
       "period": 2
     },
     {
       "id": "l599",
-      "assignmentId": "a116",
+      "assignmentId": "a252",
       "day": 3,
       "period": 2
     },
     {
       "id": "l600",
-      "assignmentId": "a104",
+      "assignmentId": "a253",
       "day": 3,
       "period": 2
     },
     {
       "id": "l601",
-      "assignmentId": "a175",
+      "assignmentId": "a003",
       "day": 3,
       "period": 3
     },
     {
       "id": "l602",
-      "assignmentId": "a230",
+      "assignmentId": "a040",
       "day": 3,
       "period": 3
     },
     {
       "id": "l603",
-      "assignmentId": "a001",
+      "assignmentId": "a061",
       "day": 3,
       "period": 3
     },
     {
       "id": "l604",
-      "assignmentId": "a204",
+      "assignmentId": "a071",
       "day": 3,
       "period": 3
     },
     {
       "id": "l605",
-      "assignmentId": "a152",
+      "assignmentId": "a085",
       "day": 3,
       "period": 3
     },
     {
       "id": "l606",
-      "assignmentId": "a098",
+      "assignmentId": "a096",
       "day": 3,
       "period": 3
     },
     {
       "id": "l607",
-      "assignmentId": "a129",
+      "assignmentId": "a101",
       "day": 3,
       "period": 3
     },
     {
       "id": "l608",
-      "assignmentId": "a238",
+      "assignmentId": "a118",
       "day": 3,
       "period": 3
     },
     {
       "id": "l609",
-      "assignmentId": "a197",
-      "day": 3,
-      "period": 3
-    },
-    {
-      "id": "l610",
       "assignmentId": "a128",
       "day": 3,
       "period": 3
     },
     {
+      "id": "l610",
+      "assignmentId": "a129",
+      "day": 3,
+      "period": 3
+    },
+    {
       "id": "l611",
-      "assignmentId": "a030",
+      "assignmentId": "a130",
       "day": 3,
       "period": 3
     },
     {
       "id": "l612",
-      "assignmentId": "a234",
+      "assignmentId": "a132",
       "day": 3,
       "period": 3
     },
     {
       "id": "l613",
-      "assignmentId": "a026",
+      "assignmentId": "a136",
       "day": 3,
       "period": 3
     },
     {
       "id": "l614",
-      "assignmentId": "a045",
+      "assignmentId": "a137",
       "day": 3,
       "period": 3
     },
     {
       "id": "l615",
-      "assignmentId": "a143",
+      "assignmentId": "a144",
       "day": 3,
       "period": 3
     },
     {
       "id": "l616",
-      "assignmentId": "a154",
+      "assignmentId": "a145",
       "day": 3,
       "period": 3
     },
     {
       "id": "l617",
-      "assignmentId": "a231",
+      "assignmentId": "a181",
       "day": 3,
       "period": 3
     },
     {
       "id": "l618",
-      "assignmentId": "a041",
+      "assignmentId": "a185",
       "day": 3,
       "period": 3
     },
     {
       "id": "l619",
-      "assignmentId": "a066",
+      "assignmentId": "a186",
       "day": 3,
       "period": 3
     },
     {
       "id": "l620",
-      "assignmentId": "a058",
+      "assignmentId": "a195",
       "day": 3,
       "period": 3
     },
     {
       "id": "l621",
-      "assignmentId": "a206",
+      "assignmentId": "a213",
       "day": 3,
       "period": 3
     },
     {
       "id": "l622",
-      "assignmentId": "a139",
+      "assignmentId": "a228",
       "day": 3,
       "period": 3
     },
     {
       "id": "l623",
-      "assignmentId": "a110",
+      "assignmentId": "a250",
       "day": 3,
       "period": 3
     },
     {
       "id": "l624",
-      "assignmentId": "a120",
+      "assignmentId": "a254",
       "day": 3,
       "period": 3
     },
     {
       "id": "l625",
-      "assignmentId": "a013",
+      "assignmentId": "a255",
       "day": 3,
       "period": 3
     },
     {
       "id": "l626",
-      "assignmentId": "a005",
+      "assignmentId": "a010",
       "day": 3,
       "period": 4
     },
     {
       "id": "l627",
-      "assignmentId": "a202",
+      "assignmentId": "a024",
       "day": 3,
       "period": 4
     },
     {
       "id": "l628",
-      "assignmentId": "a244",
+      "assignmentId": "a029",
       "day": 3,
       "period": 4
     },
     {
       "id": "l629",
-      "assignmentId": "a151",
+      "assignmentId": "a039",
       "day": 3,
       "period": 4
     },
     {
       "id": "l630",
-      "assignmentId": "a036",
+      "assignmentId": "a043",
       "day": 3,
       "period": 4
     },
     {
       "id": "l631",
-      "assignmentId": "a031",
+      "assignmentId": "a048",
       "day": 3,
       "period": 4
     },
     {
       "id": "l632",
-      "assignmentId": "a069",
+      "assignmentId": "a055",
       "day": 3,
       "period": 4
     },
     {
       "id": "l633",
-      "assignmentId": "a131",
+      "assignmentId": "a057",
       "day": 3,
       "period": 4
     },
     {
       "id": "l634",
-      "assignmentId": "a158",
+      "assignmentId": "a058",
       "day": 3,
       "period": 4
     },
     {
       "id": "l635",
-      "assignmentId": "a092",
+      "assignmentId": "a060",
       "day": 3,
       "period": 4
     },
     {
       "id": "l636",
-      "assignmentId": "a237",
+      "assignmentId": "a065",
       "day": 3,
       "period": 4
     },
     {
       "id": "l637",
-      "assignmentId": "a050",
+      "assignmentId": "a074",
       "day": 3,
       "period": 4
     },
     {
       "id": "l638",
-      "assignmentId": "a141",
-      "day": 3,
-      "period": 4
-    },
-    {
-      "id": "l639",
       "assignmentId": "a112",
       "day": 3,
       "period": 4
     },
     {
+      "id": "l639",
+      "assignmentId": "a114",
+      "day": 3,
+      "period": 4
+    },
+    {
       "id": "l640",
-      "assignmentId": "a156",
+      "assignmentId": "a117",
       "day": 3,
       "period": 4
     },
     {
       "id": "l641",
-      "assignmentId": "a196",
+      "assignmentId": "a123",
       "day": 3,
       "period": 4
     },
     {
       "id": "l642",
-      "assignmentId": "a100",
+      "assignmentId": "a146",
       "day": 3,
       "period": 4
     },
     {
       "id": "l643",
-      "assignmentId": "a126",
+      "assignmentId": "a158",
       "day": 3,
       "period": 4
     },
     {
       "id": "l644",
-      "assignmentId": "a040",
+      "assignmentId": "a161",
       "day": 3,
       "period": 4
     },
     {
       "id": "l645",
-      "assignmentId": "a058",
+      "assignmentId": "a191",
       "day": 3,
       "period": 4
     },
     {
       "id": "l646",
-      "assignmentId": "a067",
+      "assignmentId": "a196",
       "day": 3,
       "period": 4
     },
     {
       "id": "l647",
-      "assignmentId": "a111",
+      "assignmentId": "a220",
       "day": 3,
       "period": 4
     },
     {
       "id": "l648",
-      "assignmentId": "a118",
+      "assignmentId": "a256",
       "day": 3,
       "period": 4
     },
     {
       "id": "l649",
-      "assignmentId": "a070",
+      "assignmentId": "a257",
       "day": 3,
       "period": 4
     },
     {
       "id": "l650",
-      "assignmentId": "a138",
+      "assignmentId": "a258",
       "day": 3,
       "period": 4
     },
     {
       "id": "l651",
-      "assignmentId": "a175",
+      "assignmentId": "a009",
       "day": 3,
       "period": 5
     },
     {
       "id": "l652",
-      "assignmentId": "a202",
+      "assignmentId": "a014",
       "day": 3,
       "period": 5
     },
     {
       "id": "l653",
-      "assignmentId": "a228",
+      "assignmentId": "a035",
       "day": 3,
       "period": 5
     },
     {
       "id": "l654",
-      "assignmentId": "a004",
+      "assignmentId": "a052",
       "day": 3,
       "period": 5
     },
     {
       "id": "l655",
-      "assignmentId": "a220",
+      "assignmentId": "a053",
       "day": 3,
       "period": 5
     },
     {
       "id": "l656",
-      "assignmentId": "a034",
-      "day": 3,
-      "period": 5
-    },
-    {
-      "id": "l657",
-      "assignmentId": "a241",
-      "day": 3,
-      "period": 5
-    },
-    {
-      "id": "l658",
-      "assignmentId": "a135",
-      "day": 3,
-      "period": 5
-    },
-    {
-      "id": "l659",
-      "assignmentId": "a029",
-      "day": 3,
-      "period": 5
-    },
-    {
-      "id": "l660",
-      "assignmentId": "a159",
-      "day": 3,
-      "period": 5
-    },
-    {
-      "id": "l661",
-      "assignmentId": "a049",
-      "day": 3,
-      "period": 5
-    },
-    {
-      "id": "l662",
-      "assignmentId": "a095",
-      "day": 3,
-      "period": 5
-    },
-    {
-      "id": "l663",
-      "assignmentId": "a187",
-      "day": 3,
-      "period": 5
-    },
-    {
-      "id": "l664",
-      "assignmentId": "a027",
-      "day": 3,
-      "period": 5
-    },
-    {
-      "id": "l665",
-      "assignmentId": "a232",
-      "day": 3,
-      "period": 5
-    },
-    {
-      "id": "l666",
-      "assignmentId": "a154",
-      "day": 3,
-      "period": 5
-    },
-    {
-      "id": "l667",
-      "assignmentId": "a100",
-      "day": 3,
-      "period": 5
-    },
-    {
-      "id": "l668",
       "assignmentId": "a065",
       "day": 3,
       "period": 5
     },
     {
+      "id": "l657",
+      "assignmentId": "a071",
+      "day": 3,
+      "period": 5
+    },
+    {
+      "id": "l658",
+      "assignmentId": "a072",
+      "day": 3,
+      "period": 5
+    },
+    {
+      "id": "l659",
+      "assignmentId": "a078",
+      "day": 3,
+      "period": 5
+    },
+    {
+      "id": "l660",
+      "assignmentId": "a084",
+      "day": 3,
+      "period": 5
+    },
+    {
+      "id": "l661",
+      "assignmentId": "a090",
+      "day": 3,
+      "period": 5
+    },
+    {
+      "id": "l662",
+      "assignmentId": "a103",
+      "day": 3,
+      "period": 5
+    },
+    {
+      "id": "l663",
+      "assignmentId": "a107",
+      "day": 3,
+      "period": 5
+    },
+    {
+      "id": "l664",
+      "assignmentId": "a114",
+      "day": 3,
+      "period": 5
+    },
+    {
+      "id": "l665",
+      "assignmentId": "a144",
+      "day": 3,
+      "period": 5
+    },
+    {
+      "id": "l666",
+      "assignmentId": "a149",
+      "day": 3,
+      "period": 5
+    },
+    {
+      "id": "l667",
+      "assignmentId": "a166",
+      "day": 3,
+      "period": 5
+    },
+    {
+      "id": "l668",
+      "assignmentId": "a178",
+      "day": 3,
+      "period": 5
+    },
+    {
       "id": "l669",
-      "assignmentId": "a012",
+      "assignmentId": "a188",
       "day": 3,
       "period": 5
     },
     {
       "id": "l670",
-      "assignmentId": "a042",
+      "assignmentId": "a210",
       "day": 3,
       "period": 5
     },
     {
       "id": "l671",
-      "assignmentId": "a136",
+      "assignmentId": "a218",
       "day": 3,
       "period": 5
     },
     {
       "id": "l672",
-      "assignmentId": "a121",
+      "assignmentId": "a221",
       "day": 3,
       "period": 5
     },
     {
       "id": "l673",
-      "assignmentId": "a110",
+      "assignmentId": "a252",
       "day": 3,
       "period": 5
     },
     {
       "id": "l674",
-      "assignmentId": "a038",
+      "assignmentId": "a259",
       "day": 3,
       "period": 5
     },
     {
       "id": "l675",
-      "assignmentId": "a167",
+      "assignmentId": "a260",
       "day": 3,
       "period": 5
     },
     {
       "id": "l676",
-      "assignmentId": "a020",
-      "day": 3,
-      "period": 6
-    },
-    {
-      "id": "l677",
-      "assignmentId": "a173",
-      "day": 3,
-      "period": 6
-    },
-    {
-      "id": "l678",
-      "assignmentId": "a228",
-      "day": 3,
-      "period": 6
-    },
-    {
-      "id": "l679",
-      "assignmentId": "a004",
-      "day": 3,
-      "period": 6
-    },
-    {
-      "id": "l680",
-      "assignmentId": "a220",
-      "day": 3,
-      "period": 6
-    },
-    {
-      "id": "l681",
-      "assignmentId": "a034",
-      "day": 3,
-      "period": 6
-    },
-    {
-      "id": "l682",
-      "assignmentId": "a132",
-      "day": 3,
-      "period": 6
-    },
-    {
-      "id": "l683",
-      "assignmentId": "a068",
-      "day": 3,
-      "period": 6
-    },
-    {
-      "id": "l684",
-      "assignmentId": "a048",
-      "day": 3,
-      "period": 6
-    },
-    {
-      "id": "l685",
-      "assignmentId": "a028",
-      "day": 3,
-      "period": 6
-    },
-    {
-      "id": "l686",
-      "assignmentId": "a157",
-      "day": 3,
-      "period": 6
-    },
-    {
-      "id": "l687",
-      "assignmentId": "a025",
-      "day": 3,
-      "period": 6
-    },
-    {
-      "id": "l688",
-      "assignmentId": "a094",
-      "day": 3,
-      "period": 6
-    },
-    {
-      "id": "l689",
-      "assignmentId": "a188",
-      "day": 3,
-      "period": 6
-    },
-    {
-      "id": "l690",
-      "assignmentId": "a232",
-      "day": 3,
-      "period": 6
-    },
-    {
-      "id": "l691",
-      "assignmentId": "a097",
-      "day": 3,
-      "period": 6
-    },
-    {
-      "id": "l692",
-      "assignmentId": "a155",
-      "day": 3,
-      "period": 6
-    },
-    {
-      "id": "l693",
       "assignmentId": "a007",
       "day": 3,
       "period": 6
     },
     {
+      "id": "l677",
+      "assignmentId": "a011",
+      "day": 3,
+      "period": 6
+    },
+    {
+      "id": "l678",
+      "assignmentId": "a020",
+      "day": 3,
+      "period": 6
+    },
+    {
+      "id": "l679",
+      "assignmentId": "a033",
+      "day": 3,
+      "period": 6
+    },
+    {
+      "id": "l680",
+      "assignmentId": "a037",
+      "day": 3,
+      "period": 6
+    },
+    {
+      "id": "l681",
+      "assignmentId": "a038",
+      "day": 3,
+      "period": 6
+    },
+    {
+      "id": "l682",
+      "assignmentId": "a041",
+      "day": 3,
+      "period": 6
+    },
+    {
+      "id": "l683",
+      "assignmentId": "a042",
+      "day": 3,
+      "period": 6
+    },
+    {
+      "id": "l684",
+      "assignmentId": "a052",
+      "day": 3,
+      "period": 6
+    },
+    {
+      "id": "l685",
+      "assignmentId": "a053",
+      "day": 3,
+      "period": 6
+    },
+    {
+      "id": "l686",
+      "assignmentId": "a059",
+      "day": 3,
+      "period": 6
+    },
+    {
+      "id": "l687",
+      "assignmentId": "a073",
+      "day": 3,
+      "period": 6
+    },
+    {
+      "id": "l688",
+      "assignmentId": "a089",
+      "day": 3,
+      "period": 6
+    },
+    {
+      "id": "l689",
+      "assignmentId": "a161",
+      "day": 3,
+      "period": 6
+    },
+    {
+      "id": "l690",
+      "assignmentId": "a168",
+      "day": 3,
+      "period": 6
+    },
+    {
+      "id": "l691",
+      "assignmentId": "a171",
+      "day": 3,
+      "period": 6
+    },
+    {
+      "id": "l692",
+      "assignmentId": "a175",
+      "day": 3,
+      "period": 6
+    },
+    {
+      "id": "l693",
+      "assignmentId": "a201",
+      "day": 3,
+      "period": 6
+    },
+    {
       "id": "l694",
-      "assignmentId": "a023",
+      "assignmentId": "a219",
       "day": 3,
       "period": 6
     },
     {
       "id": "l695",
-      "assignmentId": "a064",
+      "assignmentId": "a227",
       "day": 3,
       "period": 6
     },
     {
       "id": "l696",
-      "assignmentId": "a057",
+      "assignmentId": "a239",
       "day": 3,
       "period": 6
     },
     {
       "id": "l697",
-      "assignmentId": "a111",
+      "assignmentId": "a259",
       "day": 3,
       "period": 6
     },
     {
       "id": "l698",
-      "assignmentId": "a137",
+      "assignmentId": "a261",
       "day": 3,
       "period": 6
     },
     {
       "id": "l699",
-      "assignmentId": "a166",
+      "assignmentId": "a262",
       "day": 3,
       "period": 6
     },
     {
       "id": "l700",
-      "assignmentId": "a071",
+      "assignmentId": "a263",
       "day": 3,
       "period": 6
     },
     {
       "id": "l701",
-      "assignmentId": "a168",
+      "assignmentId": "a009",
       "day": 4,
       "period": 0
     },
     {
       "id": "l702",
-      "assignmentId": "a003",
+      "assignmentId": "a040",
       "day": 4,
       "period": 0
     },
     {
       "id": "l703",
-      "assignmentId": "a244",
+      "assignmentId": "a057",
       "day": 4,
       "period": 0
     },
     {
       "id": "l704",
-      "assignmentId": "a204",
+      "assignmentId": "a060",
       "day": 4,
       "period": 0
     },
     {
       "id": "l705",
-      "assignmentId": "a200",
+      "assignmentId": "a069",
       "day": 4,
       "period": 0
     },
     {
       "id": "l706",
-      "assignmentId": "a015",
+      "assignmentId": "a071",
       "day": 4,
       "period": 0
     },
     {
       "id": "l707",
-      "assignmentId": "a037",
+      "assignmentId": "a077",
       "day": 4,
       "period": 0
     },
     {
       "id": "l708",
-      "assignmentId": "a131",
+      "assignmentId": "a092",
       "day": 4,
       "period": 0
     },
     {
       "id": "l709",
-      "assignmentId": "a029",
+      "assignmentId": "a128",
       "day": 4,
       "period": 0
     },
     {
       "id": "l710",
-      "assignmentId": "a061",
+      "assignmentId": "a129",
       "day": 4,
       "period": 0
     },
     {
       "id": "l711",
-      "assignmentId": "a237",
+      "assignmentId": "a136",
       "day": 4,
       "period": 0
     },
     {
       "id": "l712",
-      "assignmentId": "a080",
+      "assignmentId": "a145",
       "day": 4,
       "period": 0
     },
     {
       "id": "l713",
-      "assignmentId": "a047",
+      "assignmentId": "a152",
       "day": 4,
       "period": 0
     },
     {
       "id": "l714",
-      "assignmentId": "a188",
+      "assignmentId": "a192",
       "day": 4,
       "period": 0
     },
     {
       "id": "l715",
-      "assignmentId": "a143",
+      "assignmentId": "a193",
       "day": 4,
       "period": 0
     },
     {
       "id": "l716",
-      "assignmentId": "a196",
+      "assignmentId": "a201",
       "day": 4,
       "period": 0
     },
     {
       "id": "l717",
-      "assignmentId": "a231",
+      "assignmentId": "a205",
       "day": 4,
       "period": 0
     },
     {
       "id": "l718",
-      "assignmentId": "a041",
+      "assignmentId": "a215",
       "day": 4,
       "period": 0
     },
     {
       "id": "l719",
-      "assignmentId": "a217",
+      "assignmentId": "a226",
       "day": 4,
       "period": 0
     },
     {
       "id": "l720",
-      "assignmentId": "a058",
+      "assignmentId": "a238",
       "day": 4,
       "period": 0
     },
     {
       "id": "l721",
-      "assignmentId": "a119",
+      "assignmentId": "a256",
       "day": 4,
       "period": 0
     },
     {
       "id": "l722",
-      "assignmentId": "a006",
+      "assignmentId": "a257",
       "day": 4,
       "period": 0
     },
     {
       "id": "l723",
-      "assignmentId": "a110",
+      "assignmentId": "a260",
       "day": 4,
       "period": 0
     },
     {
       "id": "l724",
-      "assignmentId": "a116",
+      "assignmentId": "a264",
       "day": 4,
       "period": 0
     },
     {
       "id": "l725",
-      "assignmentId": "a167",
+      "assignmentId": "a265",
       "day": 4,
       "period": 0
     },
     {
       "id": "l726",
-      "assignmentId": "a243",
+      "assignmentId": "a015",
       "day": 4,
       "period": 1
     },
     {
       "id": "l727",
-      "assignmentId": "a018",
+      "assignmentId": "a022",
       "day": 4,
       "period": 1
     },
     {
       "id": "l728",
-      "assignmentId": "a203",
+      "assignmentId": "a027",
       "day": 4,
       "period": 1
     },
     {
       "id": "l729",
-      "assignmentId": "a174",
+      "assignmentId": "a028",
       "day": 4,
       "period": 1
     },
     {
       "id": "l730",
-      "assignmentId": "a002",
+      "assignmentId": "a030",
       "day": 4,
       "period": 1
     },
     {
       "id": "l731",
-      "assignmentId": "a198",
+      "assignmentId": "a041",
       "day": 4,
       "period": 1
     },
     {
       "id": "l732",
-      "assignmentId": "a069",
+      "assignmentId": "a048",
       "day": 4,
       "period": 1
     },
     {
       "id": "l733",
-      "assignmentId": "a131",
+      "assignmentId": "a057",
       "day": 4,
       "period": 1
     },
@@ -6864,445 +7123,445 @@
     },
     {
       "id": "l735",
-      "assignmentId": "a236",
+      "assignmentId": "a073",
       "day": 4,
       "period": 1
     },
     {
       "id": "l736",
-      "assignmentId": "a030",
+      "assignmentId": "a084",
       "day": 4,
       "period": 1
     },
     {
       "id": "l737",
-      "assignmentId": "a080",
-      "day": 4,
-      "period": 1
-    },
-    {
-      "id": "l738",
-      "assignmentId": "a187",
-      "day": 4,
-      "period": 1
-    },
-    {
-      "id": "l739",
-      "assignmentId": "a142",
-      "day": 4,
-      "period": 1
-    },
-    {
-      "id": "l740",
-      "assignmentId": "a113",
-      "day": 4,
-      "period": 1
-    },
-    {
-      "id": "l741",
       "assignmentId": "a097",
       "day": 4,
       "period": 1
     },
     {
+      "id": "l738",
+      "assignmentId": "a104",
+      "day": 4,
+      "period": 1
+    },
+    {
+      "id": "l739",
+      "assignmentId": "a107",
+      "day": 4,
+      "period": 1
+    },
+    {
+      "id": "l740",
+      "assignmentId": "a108",
+      "day": 4,
+      "period": 1
+    },
+    {
+      "id": "l741",
+      "assignmentId": "a117",
+      "day": 4,
+      "period": 1
+    },
+    {
       "id": "l742",
-      "assignmentId": "a192",
+      "assignmentId": "a120",
       "day": 4,
       "period": 1
     },
     {
       "id": "l743",
-      "assignmentId": "a164",
+      "assignmentId": "a163",
       "day": 4,
       "period": 1
     },
     {
       "id": "l744",
-      "assignmentId": "a066",
+      "assignmentId": "a164",
       "day": 4,
       "period": 1
     },
     {
       "id": "l745",
-      "assignmentId": "a042",
+      "assignmentId": "a186",
       "day": 4,
       "period": 1
     },
     {
       "id": "l746",
-      "assignmentId": "a213",
+      "assignmentId": "a195",
       "day": 4,
       "period": 1
     },
     {
       "id": "l747",
-      "assignmentId": "a111",
+      "assignmentId": "a204",
       "day": 4,
       "period": 1
     },
     {
       "id": "l748",
-      "assignmentId": "a118",
+      "assignmentId": "a206",
       "day": 4,
       "period": 1
     },
     {
       "id": "l749",
-      "assignmentId": "a008",
+      "assignmentId": "a237",
       "day": 4,
       "period": 1
     },
     {
       "id": "l750",
-      "assignmentId": "a071",
+      "assignmentId": "a265",
       "day": 4,
       "period": 1
     },
     {
       "id": "l751",
-      "assignmentId": "a229",
+      "assignmentId": "a003",
       "day": 4,
       "period": 2
     },
     {
       "id": "l752",
-      "assignmentId": "a202",
+      "assignmentId": "a025",
       "day": 4,
       "period": 2
     },
     {
       "id": "l753",
-      "assignmentId": "a001",
+      "assignmentId": "a026",
       "day": 4,
       "period": 2
     },
     {
       "id": "l754",
-      "assignmentId": "a245",
+      "assignmentId": "a032",
       "day": 4,
       "period": 2
     },
     {
       "id": "l755",
-      "assignmentId": "a014",
+      "assignmentId": "a033",
       "day": 4,
       "period": 2
     },
     {
       "id": "l756",
-      "assignmentId": "a098",
+      "assignmentId": "a034",
       "day": 4,
       "period": 2
     },
     {
       "id": "l757",
-      "assignmentId": "a184",
+      "assignmentId": "a048",
       "day": 4,
       "period": 2
     },
     {
       "id": "l758",
-      "assignmentId": "a068",
+      "assignmentId": "a059",
       "day": 4,
       "period": 2
     },
     {
       "id": "l759",
-      "assignmentId": "a235",
+      "assignmentId": "a082",
       "day": 4,
       "period": 2
     },
     {
       "id": "l760",
-      "assignmentId": "a028",
+      "assignmentId": "a083",
       "day": 4,
       "period": 2
     },
     {
       "id": "l761",
-      "assignmentId": "a093",
+      "assignmentId": "a086",
       "day": 4,
       "period": 2
     },
     {
       "id": "l762",
-      "assignmentId": "a193",
+      "assignmentId": "a107",
       "day": 4,
       "period": 2
     },
     {
       "id": "l763",
-      "assignmentId": "a141",
+      "assignmentId": "a114",
       "day": 4,
       "period": 2
     },
     {
       "id": "l764",
-      "assignmentId": "a180",
+      "assignmentId": "a123",
       "day": 4,
       "period": 2
     },
     {
       "id": "l765",
-      "assignmentId": "a053",
+      "assignmentId": "a125",
       "day": 4,
       "period": 2
     },
     {
       "id": "l766",
-      "assignmentId": "a233",
+      "assignmentId": "a148",
       "day": 4,
       "period": 2
     },
     {
       "id": "l767",
-      "assignmentId": "a079",
+      "assignmentId": "a161",
       "day": 4,
       "period": 2
     },
     {
       "id": "l768",
-      "assignmentId": "a065",
+      "assignmentId": "a172",
       "day": 4,
       "period": 2
     },
     {
       "id": "l769",
-      "assignmentId": "a023",
+      "assignmentId": "a185",
       "day": 4,
       "period": 2
     },
     {
       "id": "l770",
-      "assignmentId": "a042",
+      "assignmentId": "a188",
       "day": 4,
       "period": 2
     },
     {
       "id": "l771",
-      "assignmentId": "a057",
+      "assignmentId": "a240",
       "day": 4,
       "period": 2
     },
     {
       "id": "l772",
-      "assignmentId": "a111",
+      "assignmentId": "a263",
       "day": 4,
       "period": 2
     },
     {
       "id": "l773",
-      "assignmentId": "a118",
+      "assignmentId": "a266",
       "day": 4,
       "period": 2
     },
     {
       "id": "l774",
-      "assignmentId": "a166",
+      "assignmentId": "a267",
       "day": 4,
       "period": 2
     },
     {
       "id": "l775",
-      "assignmentId": "a199",
+      "assignmentId": "a268",
       "day": 4,
       "period": 2
     },
     {
       "id": "l776",
-      "assignmentId": "a201",
+      "assignmentId": "a001",
       "day": 4,
       "period": 3
     },
     {
       "id": "l777",
-      "assignmentId": "a145",
+      "assignmentId": "a002",
       "day": 4,
       "period": 3
     },
     {
       "id": "l778",
-      "assignmentId": "a019",
+      "assignmentId": "a016",
       "day": 4,
       "period": 3
     },
     {
       "id": "l779",
-      "assignmentId": "a033",
+      "assignmentId": "a024",
       "day": 4,
       "period": 3
     },
     {
       "id": "l780",
-      "assignmentId": "a134",
+      "assignmentId": "a035",
       "day": 4,
       "period": 3
     },
     {
       "id": "l781",
-      "assignmentId": "a227",
+      "assignmentId": "a054",
       "day": 4,
       "period": 3
     },
     {
       "id": "l782",
-      "assignmentId": "a000",
+      "assignmentId": "a076",
       "day": 4,
       "period": 3
     },
     {
       "id": "l783",
-      "assignmentId": "a096",
+      "assignmentId": "a088",
       "day": 4,
       "period": 3
     },
     {
       "id": "l784",
-      "assignmentId": "a062",
+      "assignmentId": "a090",
       "day": 4,
       "period": 3
     },
     {
       "id": "l785",
-      "assignmentId": "a159",
+      "assignmentId": "a093",
       "day": 4,
       "period": 3
     },
     {
       "id": "l786",
-      "assignmentId": "a178",
+      "assignmentId": "a098",
       "day": 4,
       "period": 3
     },
     {
       "id": "l787",
-      "assignmentId": "a234",
+      "assignmentId": "a101",
       "day": 4,
       "period": 3
     },
     {
       "id": "l788",
-      "assignmentId": "a147",
+      "assignmentId": "a103",
       "day": 4,
       "period": 3
     },
     {
       "id": "l789",
-      "assignmentId": "a191",
+      "assignmentId": "a109",
       "day": 4,
       "period": 3
     },
     {
       "id": "l790",
-      "assignmentId": "a232",
+      "assignmentId": "a124",
       "day": 4,
       "period": 3
     },
     {
       "id": "l791",
-      "assignmentId": "a140",
+      "assignmentId": "a139",
       "day": 4,
       "period": 3
     },
     {
       "id": "l792",
-      "assignmentId": "a079",
+      "assignmentId": "a141",
       "day": 4,
       "period": 3
     },
     {
       "id": "l793",
-      "assignmentId": "a122",
+      "assignmentId": "a174",
       "day": 4,
       "period": 3
     },
     {
       "id": "l794",
-      "assignmentId": "a107",
+      "assignmentId": "a206",
       "day": 4,
       "period": 3
     },
     {
       "id": "l795",
-      "assignmentId": "a165",
+      "assignmentId": "a229",
       "day": 4,
       "period": 3
     },
     {
       "id": "l796",
-      "assignmentId": "a136",
+      "assignmentId": "a232",
       "day": 4,
       "period": 3
     },
     {
       "id": "l797",
-      "assignmentId": "a117",
+      "assignmentId": "a245",
       "day": 4,
       "period": 3
     },
     {
       "id": "l798",
-      "assignmentId": "a219",
+      "assignmentId": "a267",
       "day": 4,
       "period": 3
     },
     {
       "id": "l799",
-      "assignmentId": "a070",
+      "assignmentId": "a269",
       "day": 4,
       "period": 3
     },
     {
       "id": "l800",
-      "assignmentId": "a210",
+      "assignmentId": "a270",
       "day": 4,
       "period": 3
     },
     {
       "id": "l801",
-      "assignmentId": "a144",
+      "assignmentId": "a007",
       "day": 4,
       "period": 4
     },
     {
       "id": "l802",
-      "assignmentId": "a230",
+      "assignmentId": "a050",
       "day": 4,
       "period": 4
     },
     {
       "id": "l803",
-      "assignmentId": "a169",
+      "assignmentId": "a058",
       "day": 4,
       "period": 4
     },
     {
       "id": "l804",
-      "assignmentId": "a174",
+      "assignmentId": "a061",
       "day": 4,
       "period": 4
     },
     {
       "id": "l805",
-      "assignmentId": "a032",
+      "assignmentId": "a115",
       "day": 4,
       "period": 4
     },
     {
       "id": "l806",
-      "assignmentId": "a227",
+      "assignmentId": "a116",
       "day": 4,
       "period": 4
     },
     {
       "id": "l807",
-      "assignmentId": "a132",
+      "assignmentId": "a126",
       "day": 4,
       "period": 4
     },
     {
       "id": "l808",
-      "assignmentId": "a035",
+      "assignmentId": "a142",
       "day": 4,
       "period": 4
     },
@@ -7314,397 +7573,397 @@
     },
     {
       "id": "l810",
-      "assignmentId": "a046",
+      "assignmentId": "a160",
       "day": 4,
       "period": 4
     },
     {
       "id": "l811",
-      "assignmentId": "a030",
+      "assignmentId": "a164",
       "day": 4,
       "period": 4
     },
     {
       "id": "l812",
-      "assignmentId": "a095",
+      "assignmentId": "a167",
       "day": 4,
       "period": 4
     },
     {
       "id": "l813",
-      "assignmentId": "a026",
+      "assignmentId": "a168",
       "day": 4,
       "period": 4
     },
     {
       "id": "l814",
-      "assignmentId": "a052",
+      "assignmentId": "a178",
       "day": 4,
       "period": 4
     },
     {
       "id": "l815",
-      "assignmentId": "a156",
+      "assignmentId": "a186",
       "day": 4,
       "period": 4
     },
     {
       "id": "l816",
-      "assignmentId": "a148",
+      "assignmentId": "a194",
       "day": 4,
       "period": 4
     },
     {
       "id": "l817",
-      "assignmentId": "a211",
+      "assignmentId": "a198",
       "day": 4,
       "period": 4
     },
     {
       "id": "l818",
-      "assignmentId": "a126",
-      "day": 4,
-      "period": 4
-    },
-    {
-      "id": "l819",
-      "assignmentId": "a107",
-      "day": 4,
-      "period": 4
-    },
-    {
-      "id": "l820",
-      "assignmentId": "a024",
-      "day": 4,
-      "period": 4
-    },
-    {
-      "id": "l821",
-      "assignmentId": "a123",
-      "day": 4,
-      "period": 4
-    },
-    {
-      "id": "l822",
       "assignmentId": "a207",
       "day": 4,
       "period": 4
     },
     {
+      "id": "l819",
+      "assignmentId": "a208",
+      "day": 4,
+      "period": 4
+    },
+    {
+      "id": "l820",
+      "assignmentId": "a228",
+      "day": 4,
+      "period": 4
+    },
+    {
+      "id": "l821",
+      "assignmentId": "a269",
+      "day": 4,
+      "period": 4
+    },
+    {
+      "id": "l822",
+      "assignmentId": "a270",
+      "day": 4,
+      "period": 4
+    },
+    {
       "id": "l823",
-      "assignmentId": "a137",
+      "assignmentId": "a271",
       "day": 4,
       "period": 4
     },
     {
       "id": "l824",
-      "assignmentId": "a090",
+      "assignmentId": "a272",
       "day": 4,
       "period": 4
     },
     {
       "id": "l825",
-      "assignmentId": "a071",
+      "assignmentId": "a273",
       "day": 4,
       "period": 4
     },
     {
       "id": "l826",
-      "assignmentId": "a229",
+      "assignmentId": "a026",
       "day": 4,
       "period": 5
     },
     {
       "id": "l827",
-      "assignmentId": "a170",
+      "assignmentId": "a031",
       "day": 4,
       "period": 5
     },
     {
       "id": "l828",
-      "assignmentId": "a172",
+      "assignmentId": "a037",
       "day": 4,
       "period": 5
     },
     {
       "id": "l829",
-      "assignmentId": "a033",
-      "day": 4,
-      "period": 5
-    },
-    {
-      "id": "l830",
-      "assignmentId": "a152",
-      "day": 4,
-      "period": 5
-    },
-    {
-      "id": "l831",
-      "assignmentId": "a133",
-      "day": 4,
-      "period": 5
-    },
-    {
-      "id": "l832",
-      "assignmentId": "a129",
-      "day": 4,
-      "period": 5
-    },
-    {
-      "id": "l833",
-      "assignmentId": "a035",
-      "day": 4,
-      "period": 5
-    },
-    {
-      "id": "l834",
-      "assignmentId": "a158",
-      "day": 4,
-      "period": 5
-    },
-    {
-      "id": "l835",
-      "assignmentId": "a176",
-      "day": 4,
-      "period": 5
-    },
-    {
-      "id": "l836",
-      "assignmentId": "a063",
-      "day": 4,
-      "period": 5
-    },
-    {
-      "id": "l837",
-      "assignmentId": "a025",
-      "day": 4,
-      "period": 5
-    },
-    {
-      "id": "l838",
-      "assignmentId": "a094",
-      "day": 4,
-      "period": 5
-    },
-    {
-      "id": "l839",
-      "assignmentId": "a072",
-      "day": 4,
-      "period": 5
-    },
-    {
-      "id": "l840",
-      "assignmentId": "a043",
-      "day": 4,
-      "period": 5
-    },
-    {
-      "id": "l841",
-      "assignmentId": "a056",
-      "day": 4,
-      "period": 5
-    },
-    {
-      "id": "l842",
-      "assignmentId": "a155",
-      "day": 4,
-      "period": 5
-    },
-    {
-      "id": "l843",
-      "assignmentId": "a126",
-      "day": 4,
-      "period": 5
-    },
-    {
-      "id": "l844",
-      "assignmentId": "a124",
-      "day": 4,
-      "period": 5
-    },
-    {
-      "id": "l845",
-      "assignmentId": "a024",
-      "day": 4,
-      "period": 5
-    },
-    {
-      "id": "l846",
-      "assignmentId": "a106",
-      "day": 4,
-      "period": 5
-    },
-    {
-      "id": "l847",
-      "assignmentId": "a139",
-      "day": 4,
-      "period": 5
-    },
-    {
-      "id": "l848",
-      "assignmentId": "a205",
-      "day": 4,
-      "period": 5
-    },
-    {
-      "id": "l849",
       "assignmentId": "a038",
       "day": 4,
       "period": 5
     },
     {
+      "id": "l830",
+      "assignmentId": "a042",
+      "day": 4,
+      "period": 5
+    },
+    {
+      "id": "l831",
+      "assignmentId": "a043",
+      "day": 4,
+      "period": 5
+    },
+    {
+      "id": "l832",
+      "assignmentId": "a072",
+      "day": 4,
+      "period": 5
+    },
+    {
+      "id": "l833",
+      "assignmentId": "a081",
+      "day": 4,
+      "period": 5
+    },
+    {
+      "id": "l834",
+      "assignmentId": "a096",
+      "day": 4,
+      "period": 5
+    },
+    {
+      "id": "l835",
+      "assignmentId": "a099",
+      "day": 4,
+      "period": 5
+    },
+    {
+      "id": "l836",
+      "assignmentId": "a106",
+      "day": 4,
+      "period": 5
+    },
+    {
+      "id": "l837",
+      "assignmentId": "a134",
+      "day": 4,
+      "period": 5
+    },
+    {
+      "id": "l838",
+      "assignmentId": "a135",
+      "day": 4,
+      "period": 5
+    },
+    {
+      "id": "l839",
+      "assignmentId": "a137",
+      "day": 4,
+      "period": 5
+    },
+    {
+      "id": "l840",
+      "assignmentId": "a143",
+      "day": 4,
+      "period": 5
+    },
+    {
+      "id": "l841",
+      "assignmentId": "a150",
+      "day": 4,
+      "period": 5
+    },
+    {
+      "id": "l842",
+      "assignmentId": "a167",
+      "day": 4,
+      "period": 5
+    },
+    {
+      "id": "l843",
+      "assignmentId": "a177",
+      "day": 4,
+      "period": 5
+    },
+    {
+      "id": "l844",
+      "assignmentId": "a181",
+      "day": 4,
+      "period": 5
+    },
+    {
+      "id": "l845",
+      "assignmentId": "a187",
+      "day": 4,
+      "period": 5
+    },
+    {
+      "id": "l846",
+      "assignmentId": "a274",
+      "day": 4,
+      "period": 5
+    },
+    {
+      "id": "l847",
+      "assignmentId": "a275",
+      "day": 4,
+      "period": 5
+    },
+    {
+      "id": "l848",
+      "assignmentId": "a276",
+      "day": 4,
+      "period": 5
+    },
+    {
+      "id": "l849",
+      "assignmentId": "a277",
+      "day": 4,
+      "period": 5
+    },
+    {
       "id": "l850",
-      "assignmentId": "a091",
+      "assignmentId": "a278",
       "day": 4,
       "period": 5
     },
     {
       "id": "l851",
-      "assignmentId": "a175",
+      "assignmentId": "a011",
       "day": 4,
       "period": 6
     },
     {
       "id": "l852",
-      "assignmentId": "a230",
+      "assignmentId": "a012",
       "day": 4,
       "period": 6
     },
     {
       "id": "l853",
-      "assignmentId": "a146",
+      "assignmentId": "a014",
       "day": 4,
       "period": 6
     },
     {
       "id": "l854",
-      "assignmentId": "a171",
+      "assignmentId": "a067",
       "day": 4,
       "period": 6
     },
     {
       "id": "l855",
-      "assignmentId": "a152",
+      "assignmentId": "a095",
       "day": 4,
       "period": 6
     },
     {
       "id": "l856",
-      "assignmentId": "a208",
+      "assignmentId": "a100",
       "day": 4,
       "period": 6
     },
     {
       "id": "l857",
-      "assignmentId": "a037",
+      "assignmentId": "a102",
       "day": 4,
       "period": 6
     },
     {
       "id": "l858",
-      "assignmentId": "a135",
+      "assignmentId": "a105",
       "day": 4,
       "period": 6
     },
     {
       "id": "l859",
-      "assignmentId": "a179",
+      "assignmentId": "a112",
       "day": 4,
       "period": 6
     },
     {
       "id": "l860",
-      "assignmentId": "a046",
-      "day": 4,
-      "period": 6
-    },
-    {
-      "id": "l861",
-      "assignmentId": "a157",
-      "day": 4,
-      "period": 6
-    },
-    {
-      "id": "l862",
-      "assignmentId": "a060",
-      "day": 4,
-      "period": 6
-    },
-    {
-      "id": "l863",
-      "assignmentId": "a054",
-      "day": 4,
-      "period": 6
-    },
-    {
-      "id": "l864",
-      "assignmentId": "a027",
-      "day": 4,
-      "period": 6
-    },
-    {
-      "id": "l865",
-      "assignmentId": "a150",
-      "day": 4,
-      "period": 6
-    },
-    {
-      "id": "l866",
-      "assignmentId": "a154",
-      "day": 4,
-      "period": 6
-    },
-    {
-      "id": "l867",
-      "assignmentId": "a130",
-      "day": 4,
-      "period": 6
-    },
-    {
-      "id": "l868",
-      "assignmentId": "a022",
-      "day": 4,
-      "period": 6
-    },
-    {
-      "id": "l869",
       "assignmentId": "a127",
       "day": 4,
       "period": 6
     },
     {
+      "id": "l861",
+      "assignmentId": "a153",
+      "day": 4,
+      "period": 6
+    },
+    {
+      "id": "l862",
+      "assignmentId": "a165",
+      "day": 4,
+      "period": 6
+    },
+    {
+      "id": "l863",
+      "assignmentId": "a180",
+      "day": 4,
+      "period": 6
+    },
+    {
+      "id": "l864",
+      "assignmentId": "a182",
+      "day": 4,
+      "period": 6
+    },
+    {
+      "id": "l865",
+      "assignmentId": "a210",
+      "day": 4,
+      "period": 6
+    },
+    {
+      "id": "l866",
+      "assignmentId": "a218",
+      "day": 4,
+      "period": 6
+    },
+    {
+      "id": "l867",
+      "assignmentId": "a223",
+      "day": 4,
+      "period": 6
+    },
+    {
+      "id": "l868",
+      "assignmentId": "a228",
+      "day": 4,
+      "period": 6
+    },
+    {
+      "id": "l869",
+      "assignmentId": "a272",
+      "day": 4,
+      "period": 6
+    },
+    {
       "id": "l870",
-      "assignmentId": "a125",
+      "assignmentId": "a277",
       "day": 4,
       "period": 6
     },
     {
       "id": "l871",
-      "assignmentId": "a106",
+      "assignmentId": "a279",
       "day": 4,
       "period": 6
     },
     {
       "id": "l872",
-      "assignmentId": "a185",
+      "assignmentId": "a280",
       "day": 4,
       "period": 6
     },
     {
       "id": "l873",
-      "assignmentId": "a110",
+      "assignmentId": "a281",
       "day": 4,
       "period": 6
     },
     {
       "id": "l874",
-      "assignmentId": "a090",
+      "assignmentId": "a282",
       "day": 4,
       "period": 6
     },
     {
       "id": "l875",
-      "assignmentId": "a138",
+      "assignmentId": "a283",
       "day": 4,
       "period": 6
     }
@@ -7714,5 +7973,6 @@
     "peSeparateGrade3": false
   },
   "absences": [],
-  "covers": []
+  "covers": [],
+  "days": 5
 }
