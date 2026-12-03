@@ -1,4 +1,5 @@
 import type { ExamSlot, ID, SchoolData } from '../types';
+import { gradeOf } from './model';
 
 const CORE = [/لغتي/, /رياضيات/, /علوم/, /إنجليزي/, /إسلام/, /اجتماع/];
 /** مواد لا تُدرج في جدول اختبارات الفترات. */
@@ -11,15 +12,17 @@ function generatePeriodic(data: SchoolData): ExamSlot[] {
   const perDay = 2;
   const assignmentById = new Map(data.assignments.map((a) => [a.id, a]));
   const subjectOf = (id: ID) => data.subjects.find((s) => s.id === id);
-  const isExcluded = (id: ID) => NOT_EXAMINED.some((re) => re.test(subjectOf(id)?.name ?? ''));
+  const isActivity = (id: ID) => /نشاط/.test(subjectOf(id)?.name ?? '');
+  const isPhysical = (id: ID) => /بدني/.test(subjectOf(id)?.name ?? '');
 
   const teacherBusy = new Set<string>();
   const out: ExamSlot[] = [];
 
   const classes = [...data.classes].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
   for (const cls of classes) {
+    const grade = gradeOf(cls.name) ?? 1;
     const items = [...new Set(data.assignments.filter((a) => a.classId === cls.id).map((a) => a.subjectId))]
-      .filter((subjectId) => !isExcluded(subjectId))
+      .filter((subjectId) => !isActivity(subjectId) && (!isPhysical(subjectId) || grade !== 3))
       .map((subjectId) => {
         const slots: { day: number; period: number }[] = [];
         for (const lesson of data.lessons) {
@@ -181,4 +184,5 @@ export function validateExams(data: SchoolData, exams: ExamSlot[]): string[] {
   }
   return [...new Set(errors)];
 }
+
 
