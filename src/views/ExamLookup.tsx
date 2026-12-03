@@ -82,7 +82,7 @@ export function ExamLookup({ data, payload, code }: { data: SchoolData; payload:
             </button>
           </div>
           <div className="scroll-x">
-            <table className="table">
+            <table className="table table-grid">
               <thead>
                 <tr>
                   <th>اليوم والتاريخ</th>
@@ -101,9 +101,9 @@ export function ExamLookup({ data, payload, code }: { data: SchoolData; payload:
                         {[...list]
                           .sort((a, b) => a[1] - b[1])
                           .map(([subjectIndex, period]) => (
-                            <div key={`${subjectIndex}-${period}`} className="flex flex-wrap items-center justify-between gap-2">
+                            <div key={`${subjectIndex}-${period}`} className="flex flex-wrap items-baseline gap-1.5">
                               <span className="font-semibold">{subjects[subjectIndex] ?? '—'}</span>
-                              <span className="text-[11px] text-[var(--muted)]">الحصة {period + 1}</span>
+                              <span className="text-[11px] text-[var(--muted)]">— الحصة {period + 1}</span>
                             </div>
                           ))}
                       </div>
@@ -118,6 +118,7 @@ export function ExamLookup({ data, payload, code }: { data: SchoolData; payload:
     </div>
   );
 }
+
 
 
 

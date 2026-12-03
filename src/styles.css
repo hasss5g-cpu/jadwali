@@ -443,6 +443,20 @@ body {
   vertical-align: middle;
 }
 
+.table-grid th,
+.table-grid td {
+  border: 1px solid var(--line);
+}
+
+.table-grid th {
+  background: #f1f6f3;
+  color: var(--ink);
+}
+
+.table-grid tbody tr:hover {
+  background: #f8fbf9;
+}
+
 .table tbody tr:hover {
   background: #fbfdfc;
 }
@@ -769,6 +783,7 @@ body {
     font-size: 11px;
   }
 }
+
 
 
 
