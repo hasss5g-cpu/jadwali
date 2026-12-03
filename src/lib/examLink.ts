@@ -194,9 +194,13 @@ export async function decodeExamPayloadShort(code: string, data?: SchoolData): P
   return decodeExamPayload(code);
 }
 
-/** رابط استعلام مختصر جاهز للنسخ. */
-export async function examLookupUrl(payload: ExamPayload, data?: SchoolData): Promise<string> {
-  const base = `${window.location.origin}${window.location.pathname}`;
-  return `${base}#/exams?d=${await encodeExamPayloadShort(payload, data)}`;
+/** مسار قصير جدًا: يعيد الموقع توليد جدول الاختبارات نفسه من بياناته. */
+export function examLookupPath(data: SchoolData): string {
+  const start = data.exams.startDate;
+  return `#/exams${start ? `?d=${start}` : ''}`;
+}
+
+export function examLookupUrl(data: SchoolData): string {
+  return `${window.location.origin}${window.location.pathname}${examLookupPath(data)}`;
 }
 

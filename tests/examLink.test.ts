@@ -3,7 +3,7 @@ import raw from '../src/data/school.json';
 import type { SchoolData } from '../src/types';
 import { normalizeData } from '../src/lib/model';
 import { generateExams, examDates } from '../src/lib/exams';
-import { buildExamPayload, decodeExamPayload, decodeExamPayloadShort, encodeExamPayload, encodeExamPayloadShort } from '../src/lib/examLink';
+import { buildExamPayload, decodeExamPayload, decodeExamPayloadShort, encodeExamPayload, encodeExamPayloadShort, examLookupPath } from '../src/lib/examLink';
 
 const data = normalizeData(raw as unknown as SchoolData);
 const exams = generateExams(data, 'periodic');
@@ -43,6 +43,13 @@ describe('رابط استعلام الاختبارات', () => {
       value.classes[0].exams.map(([subject, day, period]) => `${value.subjects[subject]}|${day}|${period}`);
     expect(examsOf(decoded!)).toEqual(examsOf(payload));
     expect(decoded!.subjects).toHaveLength(payload.subjects.length);
+  });
+
+  it('مسار ولي الأمر قصير جدًا', () => {
+    const withDate = { ...data, exams: { ...data.exams, startDate: '2026-09-27' } };
+    expect(examLookupPath(withDate)).toBe('#/exams?d=2026-09-27');
+    const withoutDate = { ...withDate, exams: { ...withDate.exams, startDate: undefined } };
+    expect(examLookupPath(withoutDate)).toBe('#/exams');
   });
 
   it('لا يفشل مع رابط غير صالح', () => {

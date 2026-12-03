@@ -3,7 +3,6 @@ import { useStore } from '../store';
 import { copyText, download, numberAr, sha256 } from '../lib/utils';
 import { Card } from '../components/ui';
 import { Icon } from '../components/Icon';
-import { buildExamPayload, encodeExamPayload } from '../lib/examLink';
 
 export function ShareView() {
   const { data, update, toast, print } = useStore();
@@ -24,9 +23,7 @@ export function ShareView() {
       },
       {
         title: 'رابط استعلام الاختبارات',
-        url: data.exams.periodic.length
-          ? `${base}#/exams?d=${encodeExamPayload(buildExamPayload(data, data.exams.periodic))}`
-          : `${base}#/exams`,
+        url: `${base}#/exams${data.exams.startDate ? `?d=${data.exams.startDate}` : ''}`,
         hint: 'يختار الطالب فصله فيرى جدول اختباراته الفترية فقط.',
       },
       {

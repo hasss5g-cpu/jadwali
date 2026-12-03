@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import type { SchoolData } from '../types';
 import { DAY_NAMES, classPeriodTimes } from '../lib/model';
-import { examDates } from '../lib/exams';
+import { examDates, generateExams } from '../lib/exams';
 import { decodeExamPayloadShort, type ExamPayload } from '../lib/examLink';
 import { hijriNumeric, weekdayLabel } from '../lib/utils';
 import { Icon } from '../components/Icon';
 
 /** صفحة استعلام عامة: يختار الطالب فصله فيرى جدول اختباراته الفترية. */
 export function ExamLookup({ data, payload, code }: { data: SchoolData; payload: ExamPayload | null; code?: string }) {
+  const isDate = /^\d{4}-\d{2}-\d{2}$/.test(code ?? '');
   const [decoded, setDecoded] = useState<ExamPayload | null>(payload);
   useEffect(() => {
     let active = true;
@@ -15,7 +16,7 @@ export function ExamLookup({ data, payload, code }: { data: SchoolData; payload:
       setDecoded(payload);
       return;
     }
-    if (!code) {
+    if (!code || isDate) {
       setDecoded(null);
       return;
     }
@@ -25,15 +26,16 @@ export function ExamLookup({ data, payload, code }: { data: SchoolData; payload:
     return () => {
       active = false;
     };
-  }, [payload, code]);
+  }, [payload, code, isDate]);
   const effective = decoded ?? payload;
+  const examSource = isDate || !data.exams.periodic.length ? generateExams(data, 'periodic') : data.exams.periodic;
   const subjects = effective?.subjects ?? data.subjects.map((subject) => subject.name);
   const classes =
     effective?.classes ??
     data.classes
       .map((cls) => ({
         name: cls.name,
-        exams: data.exams.periodic
+        exams: examSource
           .filter((exam) => exam.classId === cls.id)
           .sort((a, b) => a.day - b.day || a.period - b.period)
           .map((exam) => {
@@ -47,7 +49,7 @@ export function ExamLookup({ data, payload, code }: { data: SchoolData; payload:
   const active = classes.find((cls) => cls.name === className) ?? classes[0];
   const schoolClass = data.classes.find((cls) => cls.name === active?.name);
   const times = schoolClass ? classPeriodTimes(data, schoolClass) : [];
-  const dates = effective?.dates?.length ? effective.dates : examDates(data.exams.startDate, data.days);
+  const dates = effective?.dates?.length ? effective.dates : examDates(isDate ? code : data.exams.startDate, data.days);
   const byDay = new Map<number, [number, number][]>();
   for (const [subjectIndex, day, period] of active?.exams ?? []) {
     const list = byDay.get(day) ?? [];
@@ -121,5 +123,6 @@ export function ExamLookup({ data, payload, code }: { data: SchoolData; payload:
     </div>
   );
 }
+
 
 
