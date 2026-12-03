@@ -3,6 +3,7 @@ import { useStore } from '../store';
 import { copyText, download, numberAr, sha256 } from '../lib/utils';
 import { Card } from '../components/ui';
 import { Icon } from '../components/Icon';
+import { buildExamPayload, encodeExamPayload } from '../lib/examLink';
 
 export function ShareView() {
   const { data, update, toast, print } = useStore();
@@ -22,12 +23,19 @@ export function ShareView() {
         hint: 'يفتح قائمة الفصول لولي الأمر أو الطالب، بلا أي بيانات شخصية.',
       },
       {
+        title: 'رابط استعلام الاختبارات',
+        url: data.exams.periodic.length
+          ? `${base}#/exams?d=${encodeExamPayload(buildExamPayload(data, data.exams.periodic))}`
+          : `${base}#/exams`,
+        hint: 'يختار الطالب فصله فيرى جدول اختباراته الفترية فقط.',
+      },
+      {
         title: 'رابط استعلام المعلم',
         url: `${base}#/lookup`,
         hint: 'يدخل المعلم سجله المدني فيرى جدوله فقط. يُحفظ السجل كبصمة SHA-256 لا كنص صريح.',
       },
     ],
-    [base],
+    [base, data],
   );
 
   const activeCodes = data.teachers.filter((t) => t.codeHash).length;
@@ -162,3 +170,4 @@ export function ShareView() {
     </div>
   );
 }
+

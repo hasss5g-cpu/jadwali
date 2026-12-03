@@ -122,7 +122,7 @@ function Root() {
     return () => window.removeEventListener('hashchange', onChange);
   }, []);
 
-  const isPublic = /^#\/(classes|class\/|lookup|live)/.test(route);
+  const isPublic = /^#\/(classes|class\/|lookup|live|exams)/.test(route);
 
   return (
     <StoreProvider>
@@ -140,6 +140,7 @@ function Root() {
 }
 
 export default Root;
+
 
 
 

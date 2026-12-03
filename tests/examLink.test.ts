@@ -1,0 +1,30 @@
+import { describe, expect, it } from 'vitest';
+import raw from '../src/data/school.json';
+import type { SchoolData } from '../src/types';
+import { normalizeData } from '../src/lib/model';
+import { generateExams } from '../src/lib/exams';
+import { buildExamPayload, decodeExamPayload, encodeExamPayload } from '../src/lib/examLink';
+
+const data = normalizeData(raw as unknown as SchoolData);
+const exams = generateExams(data, 'periodic');
+const payload = buildExamPayload(data, exams);
+
+describe('رابط استعلام الاختبارات', () => {
+  it('يبني حمولة لكل الفصول والمواد', () => {
+    expect(payload.classes).toHaveLength(data.classes.length);
+    expect(payload.subjects.length).toBeGreaterThan(0);
+    const total = payload.classes.reduce((sum, cls) => sum + cls.exams.length, 0);
+    expect(total).toBe(exams.length);
+  });
+
+  it('يستعيد الحمولة من الرابط بعد الترميز', () => {
+    const decoded = decodeExamPayload(encodeExamPayload(payload));
+    expect(decoded).not.toBeNull();
+    expect(decoded!.classes.map((cls) => cls.name)).toEqual(payload.classes.map((cls) => cls.name));
+    expect(decoded!.classes[0].exams).toEqual(payload.classes[0].exams);
+  });
+
+  it('لا يفشل مع رابط غير صالح', () => {
+    expect(decodeExamPayload('not-a-valid-payload')).toBeNull();
+  });
+});

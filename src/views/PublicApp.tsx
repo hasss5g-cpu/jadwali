@@ -5,6 +5,8 @@ import { DAY_NAMES, classPeriodTimes, lessonTeacherId, subjectName, teacherName 
 import { periodTimes, sha256 } from '../lib/utils';
 import { Icon } from '../components/Icon';
 import { LiveBoard } from './LiveView';
+import { ExamLookup } from './ExamLookup';
+import { decodeExamPayload } from '../lib/examLink';
 
 function useHash(): string {
   const [hash, setHash] = useState(() => window.location.hash);
@@ -131,6 +133,16 @@ export function PublicApp() {
     );
   }
 
+  if (route.startsWith('exams')) {
+    const code = new URLSearchParams(route.split('?')[1] ?? '').get('d') ?? '';
+    const payload = code ? decodeExamPayload(code) : null;
+    return (
+      <Shell data={data} title="استعلام جدول الاختبارات" subtitle="اختر فصل الطالب لعرض جدول اختباراته الفترية">
+        <ExamLookup data={data} payload={payload} />
+      </Shell>
+    );
+  }
+
   if (route === 'lookup') {
     const submit = async () => {
       if (!code.trim()) return;
@@ -223,5 +235,6 @@ export function PublicApp() {
     </Shell>
   );
 }
+
 
 

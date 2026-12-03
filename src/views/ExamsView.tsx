@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { useStore } from '../store';
 import { generateExams, validateExams, type ExamKind } from '../lib/exams';
 import { DAY_NAMES, className, subjectName, teacherName } from '../lib/model';
-import { numberAr } from '../lib/utils';
+import { copyText, numberAr } from '../lib/utils';
+import { buildExamPayload, examLookupUrl } from '../lib/examLink';
 import { Card, Empty } from '../components/ui';
 import { Icon } from '../components/Icon';
 import { ExamsSheet } from '../components/PrintSheets';
@@ -12,6 +13,15 @@ export function ExamsView() {
   const [kind, setKind] = useState<ExamKind>('periodic');
   const exams = kind === 'periodic' ? data.exams.periodic : data.exams.official;
   const errors = useMemo(() => validateExams(data, exams), [data, exams]);
+
+  const shareLookup = async () => {
+    if (!data.exams.periodic.length) {
+      toast('ولّد جدول الاختبارات الفترية أولًا.', 'warn');
+      return;
+    }
+    const ok = await copyText(examLookupUrl(buildExamPayload(data, data.exams.periodic)));
+    toast(ok ? 'نُسخ رابط استعلام الاختبارات — شاركه مع الطلاب.' : 'تعذّر النسخ — حدّد الرابط يدويًا.', ok ? 'ok' : 'warn');
+  };
 
   const generate = () => {
     const next = generateExams(data, kind);
@@ -48,6 +58,9 @@ export function ExamsView() {
               onClick={() => print(kind === 'periodic' ? 'جدول الاختبارات الفترية' : 'جدول الاختبارات الرسمية', <ExamsSheet data={data} kind={kind} />)}
             >
               <Icon name="printer" size={15} /> طباعة
+            </button>
+            <button className="btn btn-sm" onClick={() => void shareLookup()}>
+              <Icon name="share" size={15} /> رابط الاستعلام
             </button>
           </>
         }
@@ -138,4 +151,5 @@ export function ExamsView() {
     </div>
   );
 }
+
 
