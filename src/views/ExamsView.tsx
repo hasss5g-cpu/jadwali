@@ -42,7 +42,7 @@ export function ExamsView() {
     <div className="grid gap-4">
       <Card
         title="جدول الاختبارات"
-        subtitle="اختباران كحد أقصى في اليوم للفصل، وبلا تعارض في إشراف المعلمين"
+        subtitle="اختباران كحد أقصى في اليوم، ولا يجتمع اختباران علميان (رياضيات/علوم/إنجليزي) في يوم واحد — وبلا تعارض إشراف"
         actions={
           <>
             <div className="tabs">
@@ -177,6 +177,7 @@ export function ExamsView() {
     </div>
   );
 }
+
 
 
 

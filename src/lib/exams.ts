@@ -2,6 +2,8 @@ import type { ExamSlot, ID, SchoolData } from '../types';
 import { gradeOf } from './model';
 
 const CORE = [/لغتي/, /رياضيات/, /علوم/, /إنجليزي/, /إسلام/, /اجتماع/];
+/** مواد «علمية/صعبة»: لا يجتمع اثنان منها في يوم واحد. */
+const HEAVY = [/رياضيات/, /علوم/, /إنجليز/];
 /** مواد لا تُدرج في جدول اختبارات الفترات. */
 const NOT_EXAMINED = [/نشاط/, /بدني/];
 
@@ -50,7 +52,8 @@ function generatePeriodic(data: SchoolData): ExamSlot[] {
           }
         }
         const teacherId = data.assignments.find((a) => a.classId === cls.id && a.subjectId === subjectId)?.teacherId ?? '';
-        return { subjectId, teacherId, slots };
+        const heavy = HEAVY.some((re) => re.test(subjectOf(subjectId)?.name ?? ''));
+        return { subjectId, teacherId, slots, heavy };
       })
       .sort((a, b) => a.slots.length - b.slots.length || (subjectOf(a.subjectId)?.name ?? '').localeCompare(subjectOf(b.subjectId)?.name ?? '', 'ar'));
 
@@ -60,21 +63,29 @@ function generatePeriodic(data: SchoolData): ExamSlot[] {
     const assigned = new Map<ID, { day: number; period: number }>();
     const used = new Set<string>();
     const dayCount = new Map<number, number>();
+    const dayHeavy = new Map<number, number>();
 
     const dfs = (index: number): boolean => {
       if (index === ordered.length) return true;
       const item = ordered[index];
       const options = item.slots
-        .filter((slot) => !used.has(`${slot.day}:${slot.period}`) && (dayCount.get(slot.day) ?? 0) < perDay)
+        .filter(
+          (slot) =>
+            !used.has(`${slot.day}:${slot.period}`) &&
+            (dayCount.get(slot.day) ?? 0) < perDay &&
+            (!item.heavy || (dayHeavy.get(slot.day) ?? 0) === 0),
+        )
         .sort((a, b) => (dayCount.get(a.day) ?? 0) - (dayCount.get(b.day) ?? 0) || a.day - b.day || a.period - b.period);
       for (const slot of options) {
         used.add(`${slot.day}:${slot.period}`);
         dayCount.set(slot.day, (dayCount.get(slot.day) ?? 0) + 1);
+        if (item.heavy) dayHeavy.set(slot.day, (dayHeavy.get(slot.day) ?? 0) + 1);
         assigned.set(item.subjectId, slot);
         if (dfs(index + 1)) return true;
         assigned.delete(item.subjectId);
         used.delete(`${slot.day}:${slot.period}`);
         dayCount.set(slot.day, (dayCount.get(slot.day) ?? 0) - 1);
+        if (item.heavy) dayHeavy.set(slot.day, (dayHeavy.get(slot.day) ?? 0) - 1);
       }
       return false;
     };
@@ -89,6 +100,7 @@ function generatePeriodic(data: SchoolData): ExamSlot[] {
             if (
               (dayCount.get(day) ?? 0) < perDay &&
               !used.has(`${day}:${period}`) &&
+              (!item.heavy || (dayHeavy.get(day) ?? 0) === 0) &&
               !teacherBusy.has(`${item.teacherId}:${day}:${period}`)
             ) {
               picked = { day, period };
@@ -100,6 +112,7 @@ function generatePeriodic(data: SchoolData): ExamSlot[] {
       if (!assigned.has(item.subjectId)) {
         used.add(`${picked.day}:${picked.period}`);
         dayCount.set(picked.day, (dayCount.get(picked.day) ?? 0) + 1);
+        if (item.heavy) dayHeavy.set(picked.day, (dayHeavy.get(picked.day) ?? 0) + 1);
       }
       out.push({ classId: cls.id, subjectId: item.subjectId, day: picked.day, period: picked.period });
       teacherBusy.add(`${item.teacherId}:${picked.day}:${picked.period}`);

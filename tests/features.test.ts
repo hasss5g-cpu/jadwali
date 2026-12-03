@@ -85,6 +85,21 @@ describe('جدول الاختبارات', () => {
     expect(exams.every((exam) => lessonSlots.has(`${exam.classId}|${exam.subjectId}|${exam.day}|${exam.period}`))).toBe(true);
   });
 
+  it('لا يجتمع اختباران علميان في يوم واحد', () => {
+    const exams = generateExams(data, 'periodic');
+    const heavy = new Set(
+      data.subjects.filter((subject) => /رياضيات|علوم|إنجليز/.test(subject.name)).map((subject) => subject.id),
+    );
+    const heavyPerDay = new Map<string, number>();
+    for (const exam of exams) {
+      if (!heavy.has(exam.subjectId)) continue;
+      const key = `${exam.classId}:${exam.day}`;
+      heavyPerDay.set(key, (heavyPerDay.get(key) ?? 0) + 1);
+    }
+    expect([...heavyPerDay.values()].every((count) => count <= 1)).toBe(true);
+    expect(exams).toHaveLength(250);
+  });
+
   it('الرسمية للمواد الأساسية فقط', () => {
     const exams = generateExams(data, 'official');
     expect(exams.length).toBeGreaterThan(0);
