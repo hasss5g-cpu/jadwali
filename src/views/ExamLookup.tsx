@@ -1,16 +1,35 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { SchoolData } from '../types';
 import { DAY_NAMES, classPeriodTimes } from '../lib/model';
 import { examDates } from '../lib/exams';
-import type { ExamPayload } from '../lib/examLink';
+import { decodeExamPayloadShort, type ExamPayload } from '../lib/examLink';
 import { hijriNumeric, weekdayLabel } from '../lib/utils';
 import { Icon } from '../components/Icon';
 
 /** صفحة استعلام عامة: يختار الطالب فصله فيرى جدول اختباراته الفترية. */
-export function ExamLookup({ data, payload }: { data: SchoolData; payload: ExamPayload | null }) {
-  const subjects = payload?.subjects ?? data.subjects.map((subject) => subject.name);
+export function ExamLookup({ data, payload, code }: { data: SchoolData; payload: ExamPayload | null; code?: string }) {
+  const [decoded, setDecoded] = useState<ExamPayload | null>(payload);
+  useEffect(() => {
+    let active = true;
+    if (payload) {
+      setDecoded(payload);
+      return;
+    }
+    if (!code) {
+      setDecoded(null);
+      return;
+    }
+    void decodeExamPayloadShort(code).then((result) => {
+      if (active) setDecoded(result);
+    });
+    return () => {
+      active = false;
+    };
+  }, [payload, code]);
+  const effective = decoded ?? payload;
+  const subjects = effective?.subjects ?? data.subjects.map((subject) => subject.name);
   const classes =
-    payload?.classes ??
+    effective?.classes ??
     data.classes
       .map((cls) => ({
         name: cls.name,
@@ -28,7 +47,7 @@ export function ExamLookup({ data, payload }: { data: SchoolData; payload: ExamP
   const active = classes.find((cls) => cls.name === className) ?? classes[0];
   const schoolClass = data.classes.find((cls) => cls.name === active?.name);
   const times = schoolClass ? classPeriodTimes(data, schoolClass) : [];
-  const dates = payload?.dates?.length ? payload.dates : examDates(data.exams.startDate, data.days);
+  const dates = effective?.dates?.length ? effective.dates : examDates(data.exams.startDate, data.days);
 
   return (
     <div className="grid gap-3">
@@ -86,3 +105,4 @@ export function ExamLookup({ data, payload }: { data: SchoolData; payload: ExamP
     </div>
   );
 }
+

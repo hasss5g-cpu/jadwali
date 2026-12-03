@@ -156,6 +156,8 @@ export interface SchoolData {
   options: GenerationOptions;
   /** مفتاح توليد روابط المشاركة */
   shareToken?: string;
+  /** رقم واتساب وكيل الشؤون التعليمية. */
+  supervisorWhatsapp?: string;
   source?: string;
 }
 
@@ -207,3 +209,4 @@ export interface Violation {
   kind: 'teacher-clash' | 'class-clash' | 'room-clash' | 'pe-cap' | 'pe-last' | 'off-day' | 'out-of-range';
   message: string;
 }
+

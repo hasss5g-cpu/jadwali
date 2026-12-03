@@ -1,9 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useStore } from '../store';
 import { examDates, generateExams, validateExams, type ExamKind } from '../lib/exams';
 import { DAY_NAMES, className, subjectName, teacherName } from '../lib/model';
 import { copyText, hijriNumeric, numberAr, weekdayLabel } from '../lib/utils';
-import { buildExamPayload, examLookupUrl } from '../lib/examLink';
+import { buildExamPayload, encodeExamPayload, examLookupUrl } from '../lib/examLink';
 import { Card, Empty } from '../components/ui';
 import { Icon } from '../components/Icon';
 import { ExamsSheet } from '../components/PrintSheets';
@@ -13,6 +13,21 @@ export function ExamsView() {
   const [kind, setKind] = useState<ExamKind>('periodic');
   const exams = kind === 'periodic' ? data.exams.periodic : data.exams.official;
   const dates = examDates(data.exams.startDate, data.days);
+  const [shortUrl, setShortUrl] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    if (!data.exams.periodic.length) {
+      setShortUrl('');
+      return;
+    }
+    void examLookupUrl(buildExamPayload(data, data.exams.periodic)).then((url) => {
+      if (active) setShortUrl(url);
+    });
+    return () => {
+      active = false;
+    };
+  }, [data]);
   const errors = useMemo(() => validateExams(data, exams), [data, exams]);
 
   const setStartDate = (value: string) =>
@@ -23,8 +38,40 @@ export function ExamsView() {
       toast('ولّد جدول الاختبارات الفترية أولًا.', 'warn');
       return;
     }
-    const ok = await copyText(examLookupUrl(buildExamPayload(data, data.exams.periodic)));
-    toast(ok ? 'نُسخ رابط استعلام الاختبارات — شاركه مع الطلاب.' : 'تعذّر النسخ — حدّد الرابط يدويًا.', ok ? 'ok' : 'warn');
+    const url = shortUrl || (await examLookupUrl(buildExamPayload(data, data.exams.periodic)));
+    const ok = await copyText(url);
+    toast(ok ? 'نُسخ رابط الاستعلام المختصر — شاركه مع الطلاب.' : 'تعذّر النسخ — حدّد الرابط يدويًا.', ok ? 'ok' : 'warn');
+  };
+
+  const sendGuardians = () => {
+    if (!data.exams.periodic.length) {
+      toast('ولّد جدول الاختبارات الفترية أولًا.', 'warn');
+      return;
+    }
+    const url =
+      shortUrl ||
+      `${window.location.origin}${window.location.pathname}#/exams?d=${encodeExamPayload(buildExamPayload(data, data.exams.periodic))}`;
+    const phone = data.supervisorWhatsapp ?? '0555557308';
+    const message = [
+      'السلام عليكم ورحمة الله وبركاته',
+      'أولياء أمور طلابنا الكرام،',
+      'نضع بين أيديكم رابط الاستعلام عن جدول اختبارات الفترة:',
+      url,
+      'اختاروا فصل ابنكم/ابنتكم من القائمة لعرض جدول الاختبارات.',
+      '',
+      'نصائح تربوية قبل الاختبارات:',
+      '• نظّم وقت المراجعة ووزّع المواد على أيام الأسبوع.',
+      '• احرص على نوم مبكر وكافٍ ليلة الاختبار.',
+      '• تناول إفطارًا صحيًا قبل الحضور.',
+      '• هيّئ جوًا هادئًا في المنزل وقلّل التوتر.',
+      '• تأكد من الحضور قبل بداية الاختبار بوقت كافٍ.',
+      '• تابع الجدول والتزم بالمواعيد المحددة.',
+      '',
+      'مع تمنياتنا لأبنائنا بالتوفيق والنجاح،',
+      `وكيل الشؤون التعليمية — ${phone}`,
+    ].join('\n');
+    const link = `https://wa.me/?text=${encodeURIComponent(message)}`;
+    window.open(link, '_blank', 'noopener');
   };
 
   const generate = () => {
@@ -65,6 +112,9 @@ export function ExamsView() {
             </button>
             <button className="btn btn-sm" onClick={() => void shareLookup()}>
               <Icon name="share" size={15} /> رابط الاستعلام
+            </button>
+            <button className="btn btn-sm" onClick={sendGuardians}>
+              <Icon name="share" size={15} /> رسالة أولياء الأمور
             </button>
           </>
         }
@@ -177,6 +227,8 @@ export function ExamsView() {
     </div>
   );
 }
+
+
 
 
 

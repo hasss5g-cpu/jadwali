@@ -3,7 +3,7 @@ import raw from '../src/data/school.json';
 import type { SchoolData } from '../src/types';
 import { normalizeData } from '../src/lib/model';
 import { generateExams, examDates } from '../src/lib/exams';
-import { buildExamPayload, decodeExamPayload, encodeExamPayload } from '../src/lib/examLink';
+import { buildExamPayload, decodeExamPayload, decodeExamPayloadShort, encodeExamPayload, encodeExamPayloadShort } from '../src/lib/examLink';
 
 const data = normalizeData(raw as unknown as SchoolData);
 const exams = generateExams(data, 'periodic');
@@ -21,6 +21,15 @@ describe('رابط استعلام الاختبارات', () => {
     const decoded = decodeExamPayload(encodeExamPayload(payload));
     expect(decoded).not.toBeNull();
     expect(decoded!.classes.map((cls) => cls.name)).toEqual(payload.classes.map((cls) => cls.name));
+    expect(decoded!.classes[0].exams).toEqual(payload.classes[0].exams);
+  });
+
+  it('ينتج رابطًا مضغوطًا قصيرًا', async () => {
+    const code = await encodeExamPayloadShort(payload);
+    expect(code.startsWith('g.')).toBe(true);
+    expect(code.length).toBeLessThan(1800);
+    const decoded = await decodeExamPayloadShort(code);
+    expect(decoded!.classes).toHaveLength(payload.classes.length);
     expect(decoded!.classes[0].exams).toEqual(payload.classes[0].exams);
   });
 

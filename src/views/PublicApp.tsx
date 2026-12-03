@@ -138,7 +138,7 @@ export function PublicApp() {
     const payload = code ? decodeExamPayload(code) : null;
     return (
       <Shell data={data} title="استعلام جدول الاختبارات" subtitle="اختر فصل الطالب لعرض جدول اختباراته الفترية">
-        <ExamLookup data={data} payload={payload} />
+        <ExamLookup data={data} payload={payload} code={code} />
       </Shell>
     );
   }

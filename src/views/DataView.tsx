@@ -107,6 +107,15 @@ export function DataView({ initialTab }: { initialTab?: SettingsTab }) {
             <Field label="اسم المدرسة">
               <input className="input" value={data.school} onChange={(e) => setField('school', e.target.value)} />
             </Field>
+            <Field label="رقم واتساب وكيل الشؤون التعليمية">
+              <input
+                className="input text-center font-mono"
+                inputMode="tel"
+                value={data.supervisorWhatsapp ?? '0555557308'}
+                onChange={(e) => setField('supervisorWhatsapp', e.target.value)}
+                placeholder="05xxxxxxxx"
+              />
+            </Field>
             <Field label="الفصل الدراسي">
               <input className="input" value={data.term} onChange={(e) => setField('term', e.target.value)} />
             </Field>

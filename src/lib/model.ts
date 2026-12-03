@@ -277,6 +277,7 @@ export function normalizeData(input: SchoolData): SchoolData {
     absences: input.absences ?? [],
     covers: input.covers ?? [],
     admins: input.admins ?? [],
+    supervisorWhatsapp: input.supervisorWhatsapp ?? '0555557308',
     exams: input.exams ?? { periodic: [], official: [] },
     options: { ...DEFAULT_OPTIONS, ...(input.options ?? {}) },
   };
@@ -445,6 +446,7 @@ export function validate(data: SchoolData, lessons: Lesson[] = data.lessons): Vi
 
   return [...new Map(out.map((violation) => [violation.kind + '|' + violation.message, violation])).values()];
 }
+
 
 
 
