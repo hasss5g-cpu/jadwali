@@ -93,6 +93,8 @@ export interface ExamSlot {
 export interface ExamPlan {
   periodic: ExamSlot[];
   official: ExamSlot[];
+  /** تاريخ بداية الاختبارات (ISO) — تُحسب منه تواريخ الأيام بالهجري. */
+  startDate?: string;
 }
 
 export interface GenerationOptions {

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import raw from '../src/data/school.json';
 import type { SchoolData } from '../src/types';
 import { normalizeData } from '../src/lib/model';
-import { generateExams } from '../src/lib/exams';
+import { generateExams, examDates } from '../src/lib/exams';
 import { buildExamPayload, decodeExamPayload, encodeExamPayload } from '../src/lib/examLink';
 
 const data = normalizeData(raw as unknown as SchoolData);
@@ -26,5 +26,14 @@ describe('رابط استعلام الاختبارات', () => {
 
   it('لا يفشل مع رابط غير صالح', () => {
     expect(decodeExamPayload('not-a-valid-payload')).toBeNull();
+  });
+
+  it('يحسب تواريخ الاختبارات بالهجري ويتخطى الجمعة والسبت', () => {
+    expect(examDates('2026-09-24', 3)).toEqual(['2026-09-24', '2026-09-27', '2026-09-28']);
+    const withDate = { ...data, exams: { ...data.exams, startDate: '2026-09-24' } };
+    const dated = buildExamPayload(withDate, exams);
+    expect(dated.dates).toHaveLength(data.days);
+    const decoded = decodeExamPayload(encodeExamPayload(dated));
+    expect(decoded!.dates).toEqual(dated.dates);
   });
 });

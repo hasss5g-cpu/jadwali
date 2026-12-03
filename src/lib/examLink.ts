@@ -1,9 +1,12 @@
 import type { ExamSlot, SchoolData } from '../types';
+import { examDates } from './exams';
 
 /** حمولة رابط استعلام الاختبارات: أسماء المواد والفصول واختبارات كل فصل. */
 export interface ExamPayload {
   subjects: string[];
   classes: { name: string; exams: [subjectIndex: number, day: number, period: number][] }[];
+  /** تواريخ أيام الاختبارات (ISO) بالترتيب. */
+  dates?: string[];
 }
 
 /** يبني حمولة مختصرة من جدول اختبارات فترية. */
@@ -24,7 +27,7 @@ export function buildExamPayload(data: SchoolData, exams: ExamSlot[]): ExamPaylo
       .map((exam) => [subjectIndex.get(exam.subjectId) ?? 0, exam.day, exam.period] as [number, number, number]);
     if (own.length) classes.push({ name: cls.name, exams: own });
   }
-  return { subjects, classes };
+  return { subjects, classes, dates: examDates(data.exams.startDate, data.days) };
 }
 
 function toBase64(text: string): string {
@@ -61,3 +64,4 @@ export function examLookupUrl(payload: ExamPayload): string {
   const base = `${window.location.origin}${window.location.pathname}`;
   return `${base}#/exams?d=${encodeExamPayload(payload)}`;
 }
+

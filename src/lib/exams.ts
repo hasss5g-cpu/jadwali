@@ -7,6 +7,23 @@ const NOT_EXAMINED = [/نشاط/, /بدني/];
 
 export type ExamKind = 'periodic' | 'official';
 
+/** تواريخ أيام الاختبارات بدءًا من تاريخ البداية، مع تخطي الجمعة والسبت. */
+export function examDates(startDate: string | undefined, days: number): string[] {
+  if (!startDate) return [];
+  const date = new Date(`${startDate}T12:00:00`);
+  if (Number.isNaN(date.getTime())) return [];
+  const out: string[] = [];
+  while (out.length < days) {
+    const weekday = date.getDay();
+    if (weekday !== 5 && weekday !== 6) {
+      const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+      out.push(local.toISOString().slice(0, 10));
+    }
+    date.setDate(date.getDate() + 1);
+  }
+  return out;
+}
+
 /** اختبار الفترة في نفس موعد حصة المادة الأسبوعية للفصل (لا في حصص ثابتة). */
 function generatePeriodic(data: SchoolData): ExamSlot[] {
   const perDay = 2;

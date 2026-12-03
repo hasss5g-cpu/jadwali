@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import type { SchoolData } from '../types';
 import { DAY_NAMES, classPeriodTimes } from '../lib/model';
+import { examDates } from '../lib/exams';
 import type { ExamPayload } from '../lib/examLink';
+import { hijriNumeric, weekdayLabel } from '../lib/utils';
 import { Icon } from '../components/Icon';
 
 /** صفحة استعلام عامة: يختار الطالب فصله فيرى جدول اختباراته الفترية. */
@@ -26,6 +28,7 @@ export function ExamLookup({ data, payload }: { data: SchoolData; payload: ExamP
   const active = classes.find((cls) => cls.name === className) ?? classes[0];
   const schoolClass = data.classes.find((cls) => cls.name === active?.name);
   const times = schoolClass ? classPeriodTimes(data, schoolClass) : [];
+  const dates = payload?.dates?.length ? payload.dates : examDates(data.exams.startDate, data.days);
 
   return (
     <div className="grid gap-3">
@@ -57,7 +60,7 @@ export function ExamLookup({ data, payload }: { data: SchoolData; payload: ExamP
               <thead>
                 <tr>
                   <th>المادة</th>
-                  <th>اليوم</th>
+                  <th>{dates.length ? 'التاريخ' : 'اليوم'}</th>
                   <th>الحصة</th>
                   <th>الوقت</th>
                 </tr>
@@ -66,7 +69,11 @@ export function ExamLookup({ data, payload }: { data: SchoolData; payload: ExamP
                 {active.exams.map(([subjectIndex, day, period], index) => (
                   <tr key={`${day}-${period}-${index}`}>
                     <td className="font-bold">{subjects[subjectIndex] ?? '—'}</td>
-                    <td>{DAY_NAMES[day] ?? '—'}</td>
+                    <td className="whitespace-nowrap text-[12px]">
+                      {dates[day]
+                        ? `${weekdayLabel(dates[day])} ${hijriNumeric(dates[day])}`
+                        : (DAY_NAMES[day] ?? '—')}
+                    </td>
                     <td>{period + 1}</td>
                     <td className="text-[12px] text-[var(--muted)]">{times[period] ?? '—'}</td>
                   </tr>

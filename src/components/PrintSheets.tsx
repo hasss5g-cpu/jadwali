@@ -1,6 +1,7 @@
 import type { Cover, SchoolData } from '../types';
 import { DAY_NAMES, className, classPeriodTimes, lessonTeacherId, personName, subjectName, teacherMetrics, teacherName, validate } from '../lib/model';
-import { hijri, numberAr, periodTimes, today } from '../lib/utils';
+import { examDates } from '../lib/exams';
+import { hijri, hijriNumeric, numberAr, periodTimes, today } from '../lib/utils';
 import { FitToPage, MasterTable, masterTitle, type MasterMode } from './MasterTable';
 
 export function SheetHead({ title, subtitle }: { title: string; subtitle?: string }) {
@@ -193,6 +194,7 @@ export function AssignmentsSheet({ data }: { data: SchoolData }) {
 
 export function ExamsSheet({ data, kind }: { data: SchoolData; kind: 'periodic' | 'official' }) {
   const exams = kind === 'periodic' ? data.exams.periodic : data.exams.official;
+  const dates = examDates(data.exams.startDate, data.days);
   return (
     <div>
       <SheetHead
@@ -203,8 +205,11 @@ export function ExamsSheet({ data, kind }: { data: SchoolData; kind: 'periodic' 
         <thead>
           <tr>
             <th>الفصل</th>
-            {DAY_NAMES.slice(0, data.days).map((d) => (
-              <th key={d}>{d}</th>
+            {DAY_NAMES.slice(0, data.days).map((d, index) => (
+              <th key={d}>
+                {d}
+                {dates[index] && <div style={{ fontSize: 8, color: '#64748b' }}>{hijriNumeric(dates[index])}</div>}
+              </th>
             ))}
           </tr>
         </thead>
@@ -581,6 +586,7 @@ export function AllTeachersSheet({ data }: { data: SchoolData }) {
     </>
   );
 }
+
 
 
 

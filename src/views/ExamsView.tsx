@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useStore } from '../store';
-import { generateExams, validateExams, type ExamKind } from '../lib/exams';
+import { examDates, generateExams, validateExams, type ExamKind } from '../lib/exams';
 import { DAY_NAMES, className, subjectName, teacherName } from '../lib/model';
-import { copyText, numberAr } from '../lib/utils';
+import { copyText, hijriNumeric, numberAr, weekdayLabel } from '../lib/utils';
 import { buildExamPayload, examLookupUrl } from '../lib/examLink';
 import { Card, Empty } from '../components/ui';
 import { Icon } from '../components/Icon';
@@ -12,7 +12,11 @@ export function ExamsView() {
   const { data, update, toast, print } = useStore();
   const [kind, setKind] = useState<ExamKind>('periodic');
   const exams = kind === 'periodic' ? data.exams.periodic : data.exams.official;
+  const dates = examDates(data.exams.startDate, data.days);
   const errors = useMemo(() => validateExams(data, exams), [data, exams]);
+
+  const setStartDate = (value: string) =>
+    update((prev) => ({ ...prev, exams: { ...prev.exams, startDate: value || undefined } }));
 
   const shareLookup = async () => {
     if (!data.exams.periodic.length) {
@@ -65,6 +69,23 @@ export function ExamsView() {
           </>
         }
       >
+        <div className="mb-3 flex flex-wrap items-end gap-3">
+          <label className="min-w-[220px]">
+            <span className="label">تاريخ بداية الاختبار (ميلادي — يظهر بالهجري)</span>
+            <input
+              className="input"
+              type="date"
+              value={data.exams.startDate ?? ''}
+              onChange={(e) => setStartDate(e.target.value)}
+            />
+          </label>
+          {data.exams.startDate && (
+            <p className="m-0 pb-2 text-[11.5px] text-[var(--muted)]">
+              يبدأ {weekdayLabel(data.exams.startDate)} {hijriNumeric(data.exams.startDate)} — وتُحسب التواريخ التالية تلقائيًا (تُتخطى الجمعة والسبت).
+            </p>
+          )}
+        </div>
+
         {!exams.length ? (
           <Empty
             title="لا يوجد جدول اختبارات بعد"
@@ -76,8 +97,13 @@ export function ExamsView() {
               <thead>
                 <tr>
                   <th>الفصل</th>
-                  {DAY_NAMES.slice(0, data.days).map((day) => (
-                    <th key={day}>{day}</th>
+                  {DAY_NAMES.slice(0, data.days).map((day, index) => (
+                    <th key={day}>
+                      {day}
+                      {dates[index] && (
+                        <div className="text-[10px] font-normal text-[var(--muted)]">{hijriNumeric(dates[index])}</div>
+                      )}
+                    </th>
                   ))}
                 </tr>
               </thead>
