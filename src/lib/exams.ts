@@ -1,6 +1,8 @@
 import type { ExamSlot, ID, SchoolData } from '../types';
 
 const CORE = [/لغتي/, /رياضيات/, /علوم/, /إنجليزي/, /إسلام/, /اجتماع/];
+/** مواد لا تُدرج في جدول اختبارات الفترات. */
+const NOT_EXAMINED = [/نشاط/, /بدني/];
 
 export type ExamKind = 'periodic' | 'official';
 
@@ -10,7 +12,7 @@ export type ExamKind = 'periodic' | 'official';
  */
 export function generateExams(data: SchoolData, kind: ExamKind): ExamSlot[] {
   const perDay = 2;
-  const slots = data.periods >= 2 ? [0, 1] : [0];
+  const slots = data.periods >= 3 ? [0, 1, 2] : data.periods >= 2 ? [0, 1] : [0];
   const teacherBusy = new Map<string, ID>();
   const usedClassSlot = new Set<string>();
   const classDay = new Map<string, number>();
@@ -22,12 +24,16 @@ export function generateExams(data: SchoolData, kind: ExamKind): ExamSlot[] {
     const name = subjectOf(id)?.name ?? '';
     return CORE.some((re) => re.test(name));
   };
+  const isExcluded = (id: string) => {
+    const name = subjectOf(id)?.name ?? '';
+    return NOT_EXAMINED.some((re) => re.test(name));
+  };
 
   const classes = [...data.classes].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
   for (const cls of classes) {
     const subjects = [...new Set(
       data.assignments.filter((a) => a.classId === cls.id).map((a) => a.subjectId),
-    )].filter((id) => (kind === 'official' ? isCore(id) : true));
+    )].filter((id) => !isExcluded(id) && (kind === 'official' ? isCore(id) : true));
     subjects.sort((a, b) => (subjectOf(a)?.name ?? '').localeCompare(subjectOf(b)?.name ?? '', 'ar'));
     for (const subjectId of subjects) {
       const assignment = data.assignments.find((a) => a.classId === cls.id && a.subjectId === subjectId);
@@ -91,3 +97,4 @@ export function validateExams(data: SchoolData, exams: ExamSlot[]): string[] {
   }
   return [...new Set(errors)];
 }
+

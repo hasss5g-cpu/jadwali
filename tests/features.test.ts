@@ -59,10 +59,14 @@ describe('الانتظار والغطاء', () => {
 });
 
 describe('جدول الاختبارات', () => {
-  it('يولّد فترية بلا تعارض', () => {
+  it('يولّد فترية للمواد الدراسية دون النشاط والبدنية', () => {
     const exams = generateExams(data, 'periodic');
     expect(exams.length).toBeGreaterThan(data.classes.length);
     expect(validateExams(data, exams)).toEqual([]);
+    const names = exams.map((e) => data.subjects.find((s) => s.id === e.subjectId)?.name ?? '');
+    expect(names.some((name) => /نشاط/.test(name))).toBe(false);
+    expect(names.some((name) => /بدني/.test(name))).toBe(false);
+    expect(names.some((name) => /رياضيات/.test(name))).toBe(true);
   });
 
   it('الرسمية للمواد الأساسية فقط', () => {
@@ -74,3 +78,4 @@ describe('جدول الاختبارات', () => {
     expect(names.every((n) => /لغتي|رياضيات|علوم|إنجليزي|إسلام|اجتماع/.test(n))).toBe(true);
   });
 });
+
