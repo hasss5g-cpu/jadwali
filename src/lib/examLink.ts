@@ -110,13 +110,76 @@ export function decodeExamPayload(code: string): ExamPayload | null {
   }
 }
 
+interface TinyPayload {
+  c: [classIndex: number, exams: string[]][];
+  d?: string[];
+}
+
+/** ترميز أصغر: فهارس الفصول والمواد بدل أسمائها (يُفكّ باستخدام بيانات الموقع). */
+async function encodeTiny(payload: ExamPayload, data: SchoolData): Promise<string | null> {
+  const subjectIndex = new Map(data.subjects.map((subject, index) => [subject.name, index]));
+  const classIndex = new Map(data.classes.map((cls, index) => [cls.name, index]));
+  const classes: TinyPayload['c'] = [];
+  for (const cls of payload.classes) {
+    const classAt = classIndex.get(cls.name);
+    if (classAt === undefined) return null;
+    const exams: string[] = [];
+    for (const [subject, day, period] of cls.exams) {
+      const subjectAt = subjectIndex.get(payload.subjects[subject] ?? '');
+      if (subjectAt === undefined) return null;
+      exams.push(`${subjectAt.toString(36)}${day.toString(36)}${period.toString(36)}`);
+    }
+    classes.push([classAt, exams]);
+  }
+  const gz = await gzipCode(JSON.stringify({ c: classes, d: payload.dates } satisfies TinyPayload));
+  return gz ? `t.${gz}` : null;
+}
+
+async function decodeTiny(code: string, data: SchoolData): Promise<ExamPayload | null> {
+  const json = await gunzipCode(code.slice(2));
+  if (!json) return null;
+  try {
+    const tiny = JSON.parse(json) as TinyPayload;
+    if (!Array.isArray(tiny.c)) return null;
+    const subjects: string[] = [];
+    const subjectMap = new Map<number, number>();
+    const classes: ExamPayload['classes'] = [];
+    for (const [classAt, entries] of tiny.c) {
+      const cls = data.classes[classAt];
+      if (!cls) return null;
+      const exams: [number, number, number][] = [];
+      for (const entry of entries) {
+        const subjectAt = parseInt(entry[0], 36);
+        const day = parseInt(entry[1], 36);
+        const period = parseInt(entry[2], 36);
+        const subject = data.subjects[subjectAt];
+        if (!subject) return null;
+        if (!subjectMap.has(subjectAt)) {
+          subjectMap.set(subjectAt, subjects.length);
+          subjects.push(subject.name);
+        }
+        exams.push([subjectMap.get(subjectAt)!, day, period]);
+      }
+      classes.push({ name: cls.name, exams });
+    }
+    return { subjects, classes, dates: tiny.d };
+  } catch {
+    return null;
+  }
+}
+
 /** ترميز مضغوط (gzip) للرابط المختصر، مع الرجوع للترميز العادي عند عدم الدعم. */
-export async function encodeExamPayloadShort(payload: ExamPayload): Promise<string> {
+export async function encodeExamPayloadShort(payload: ExamPayload, data?: SchoolData): Promise<string> {
+  if (data) {
+    const tiny = await encodeTiny(payload, data);
+    if (tiny) return tiny;
+  }
   const gz = await gzipCode(JSON.stringify(payload));
   return gz ? `g.${gz}` : encodeExamPayload(payload);
 }
 
-export async function decodeExamPayloadShort(code: string): Promise<ExamPayload | null> {
+export async function decodeExamPayloadShort(code: string, data?: SchoolData): Promise<ExamPayload | null> {
+  if (code.startsWith('t.')) return data ? decodeTiny(code, data) : null;
   if (code.startsWith('g.')) {
     const json = await gunzipCode(code.slice(2));
     if (!json) return null;
@@ -132,8 +195,8 @@ export async function decodeExamPayloadShort(code: string): Promise<ExamPayload 
 }
 
 /** رابط استعلام مختصر جاهز للنسخ. */
-export async function examLookupUrl(payload: ExamPayload): Promise<string> {
+export async function examLookupUrl(payload: ExamPayload, data?: SchoolData): Promise<string> {
   const base = `${window.location.origin}${window.location.pathname}`;
-  return `${base}#/exams?d=${await encodeExamPayloadShort(payload)}`;
+  return `${base}#/exams?d=${await encodeExamPayloadShort(payload, data)}`;
 }
 

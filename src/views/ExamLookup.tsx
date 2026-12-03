@@ -19,7 +19,7 @@ export function ExamLookup({ data, payload, code }: { data: SchoolData; payload:
       setDecoded(null);
       return;
     }
-    void decodeExamPayloadShort(code).then((result) => {
+    void decodeExamPayloadShort(code, data).then((result) => {
       if (active) setDecoded(result);
     });
     return () => {
@@ -48,6 +48,13 @@ export function ExamLookup({ data, payload, code }: { data: SchoolData; payload:
   const schoolClass = data.classes.find((cls) => cls.name === active?.name);
   const times = schoolClass ? classPeriodTimes(data, schoolClass) : [];
   const dates = effective?.dates?.length ? effective.dates : examDates(data.exams.startDate, data.days);
+  const byDay = new Map<number, [number, number][]>();
+  for (const [subjectIndex, day, period] of active?.exams ?? []) {
+    const list = byDay.get(day) ?? [];
+    list.push([subjectIndex, period]);
+    byDay.set(day, list);
+  }
+  const dayRows = [...byDay.entries()].sort((a, b) => a[0] - b[0]);
 
   return (
     <div className="grid gap-3">
@@ -78,23 +85,32 @@ export function ExamLookup({ data, payload, code }: { data: SchoolData; payload:
             <table className="table">
               <thead>
                 <tr>
-                  <th>المادة</th>
-                  <th>{dates.length ? 'التاريخ' : 'اليوم'}</th>
-                  <th>الحصة</th>
-                  <th>الوقت</th>
+                  <th>اليوم والتاريخ</th>
+                  <th>المادتان والحصة</th>
                 </tr>
               </thead>
               <tbody>
-                {active.exams.map(([subjectIndex, day, period], index) => (
-                  <tr key={`${day}-${period}-${index}`}>
-                    <td className="font-bold">{subjects[subjectIndex] ?? '—'}</td>
-                    <td className="whitespace-nowrap text-[12px]">
+                {dayRows.map(([day, list]) => (
+                  <tr key={day}>
+                    <td className="whitespace-nowrap align-top font-bold">
                       {dates[day]
                         ? `${weekdayLabel(dates[day])} ${hijriNumeric(dates[day])}`
                         : (DAY_NAMES[day] ?? '—')}
                     </td>
-                    <td>{period + 1}</td>
-                    <td className="text-[12px] text-[var(--muted)]">{times[period] ?? '—'}</td>
+                    <td className="align-top">
+                      <div className="grid gap-1">
+                        {[...list]
+                          .sort((a, b) => a[1] - b[1])
+                          .map(([subjectIndex, period]) => (
+                            <div key={`${subjectIndex}-${period}`} className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="font-semibold">{subjects[subjectIndex] ?? '—'}</span>
+                              <span className="text-[11px] text-[var(--muted)]">
+                                الحصة {period + 1} · {times[period] ?? '—'}
+                              </span>
+                            </div>
+                          ))}
+                      </div>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -105,4 +121,5 @@ export function ExamLookup({ data, payload, code }: { data: SchoolData; payload:
     </div>
   );
 }
+
 

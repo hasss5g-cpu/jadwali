@@ -21,7 +21,7 @@ export function ExamsView() {
       setShortUrl('');
       return;
     }
-    void examLookupUrl(buildExamPayload(data, data.exams.periodic)).then((url) => {
+    void examLookupUrl(buildExamPayload(data, data.exams.periodic), data).then((url) => {
       if (active) setShortUrl(url);
     });
     return () => {
@@ -38,7 +38,7 @@ export function ExamsView() {
       toast('ولّد جدول الاختبارات الفترية أولًا.', 'warn');
       return;
     }
-    const url = shortUrl || (await examLookupUrl(buildExamPayload(data, data.exams.periodic)));
+    const url = shortUrl || (await examLookupUrl(buildExamPayload(data, data.exams.periodic), data));
     const ok = await copyText(url);
     toast(ok ? 'نُسخ رابط الاستعلام المختصر — شاركه مع الطلاب.' : 'تعذّر النسخ — حدّد الرابط يدويًا.', ok ? 'ok' : 'warn');
   };
@@ -227,6 +227,7 @@ export function ExamsView() {
     </div>
   );
 }
+
 
 
 

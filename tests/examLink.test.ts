@@ -33,6 +33,18 @@ describe('رابط استعلام الاختبارات', () => {
     expect(decoded!.classes[0].exams).toEqual(payload.classes[0].exams);
   });
 
+  it('ينتج رابط ولي الأمر بأصغر حجم باستخدام الفهارس', async () => {
+    const code = await encodeExamPayloadShort(payload, data);
+    expect(code.startsWith('t.')).toBe(true);
+    expect(code.length).toBeLessThan(900);
+    const decoded = await decodeExamPayloadShort(code, data);
+    expect(decoded!.classes).toHaveLength(payload.classes.length);
+    const examsOf = (value: typeof payload) =>
+      value.classes[0].exams.map(([subject, day, period]) => `${value.subjects[subject]}|${day}|${period}`);
+    expect(examsOf(decoded!)).toEqual(examsOf(payload));
+    expect(decoded!.subjects).toHaveLength(payload.subjects.length);
+  });
+
   it('لا يفشل مع رابط غير صالح', () => {
     expect(decodeExamPayload('not-a-valid-payload')).toBeNull();
   });
