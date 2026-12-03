@@ -3,6 +3,7 @@ import raw from '../src/data/school.json';
 import type { SchoolData } from '../src/types';
 import { normalizeData } from '../src/lib/model';
 import { generateExams, examDates } from '../src/lib/exams';
+import { hijriSlash } from '../src/lib/utils';
 import { buildExamPayload, decodeExamPayload, decodeExamPayloadShort, encodeExamPayload, encodeExamPayloadShort, examLookupPath } from '../src/lib/examLink';
 
 const data = normalizeData(raw as unknown as SchoolData);
@@ -52,6 +53,10 @@ describe('رابط استعلام الاختبارات', () => {
     expect(examLookupPath(withoutDate)).toBe('#/exams');
   });
 
+  it('تنسيق التاريخ الهجري 1448/6/26', () => {
+    expect(hijriSlash('2026-09-27')).toBe('1448/4/16');
+  });
+
   it('لا يفشل مع رابط غير صالح', () => {
     expect(decodeExamPayload('not-a-valid-payload')).toBeNull();
   });
@@ -65,3 +70,4 @@ describe('رابط استعلام الاختبارات', () => {
     expect(decoded!.dates).toEqual(dated.dates);
   });
 });
+

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import type { SchoolData } from '../types';
-import { DAY_NAMES, classPeriodTimes } from '../lib/model';
+import { DAY_NAMES } from '../lib/model';
 import { examDates, generateExams } from '../lib/exams';
 import { decodeExamPayloadShort, type ExamPayload } from '../lib/examLink';
-import { hijriNumeric, weekdayLabel } from '../lib/utils';
+import { hijriSlash, weekdayLabel } from '../lib/utils';
 import { Icon } from '../components/Icon';
 
 /** صفحة استعلام عامة: يختار الطالب فصله فيرى جدول اختباراته الفترية. */
@@ -47,8 +47,6 @@ export function ExamLookup({ data, payload, code }: { data: SchoolData; payload:
 
   const [className, setClassName] = useState(classes[0]?.name ?? '');
   const active = classes.find((cls) => cls.name === className) ?? classes[0];
-  const schoolClass = data.classes.find((cls) => cls.name === active?.name);
-  const times = schoolClass ? classPeriodTimes(data, schoolClass) : [];
   const dates = effective?.dates?.length ? effective.dates : examDates(isDate ? code : data.exams.startDate, data.days);
   const byDay = new Map<number, [number, number][]>();
   for (const [subjectIndex, day, period] of active?.exams ?? []) {
@@ -94,10 +92,9 @@ export function ExamLookup({ data, payload, code }: { data: SchoolData; payload:
               <tbody>
                 {dayRows.map(([day, list]) => (
                   <tr key={day}>
-                    <td className="whitespace-nowrap align-top font-bold">
-                      {dates[day]
-                        ? `${weekdayLabel(dates[day])} ${hijriNumeric(dates[day])}`
-                        : (DAY_NAMES[day] ?? '—')}
+                    <td className="whitespace-nowrap align-top">
+                      <div className="font-bold">{DAY_NAMES[day] ?? weekdayLabel(dates[day] ?? '')}</div>
+                      {dates[day] && <div className="text-[12px] text-[var(--muted)]">{hijriSlash(dates[day])}</div>}
                     </td>
                     <td className="align-top">
                       <div className="grid gap-1">
@@ -106,9 +103,7 @@ export function ExamLookup({ data, payload, code }: { data: SchoolData; payload:
                           .map(([subjectIndex, period]) => (
                             <div key={`${subjectIndex}-${period}`} className="flex flex-wrap items-center justify-between gap-2">
                               <span className="font-semibold">{subjects[subjectIndex] ?? '—'}</span>
-                              <span className="text-[11px] text-[var(--muted)]">
-                                الحصة {period + 1} · {times[period] ?? '—'}
-                              </span>
+                              <span className="text-[11px] text-[var(--muted)]">الحصة {period + 1}</span>
                             </div>
                           ))}
                       </div>
@@ -123,6 +118,7 @@ export function ExamLookup({ data, payload, code }: { data: SchoolData; payload:
     </div>
   );
 }
+
 
 
 

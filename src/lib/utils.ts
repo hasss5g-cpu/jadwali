@@ -40,6 +40,14 @@ export function hijriNumeric(date: Date | string): string {
   return `${part('day')} / ${part('month')} / ${part('year')} هـ`;
 }
 
+/** تاريخ هجري بصيغة 1448/6/26 (سنة/شهر/يوم بلا هـ). */
+export function hijriSlash(date: Date | string): string {
+  const d = typeof date === 'string' ? new Date(`${date}T12:00:00`) : date;
+  const parts = HIJRI_NUMERIC.formatToParts(d);
+  const num = (type: string) => String(Number(parts.find((item) => item.type === type)?.value ?? 0));
+  return `${num('year')}/${num('month')}/${num('day')}`;
+}
+
 /** إضافة أيام إلى تاريخ ISO (YYYY-MM-DD). */
 export function addDays(date: string, days: number): string {
   const d = new Date(`${date}T12:00:00`);
@@ -97,4 +105,5 @@ export async function copyText(text: string): Promise<boolean> {
 export function numberAr(n: number): string {
   return n.toLocaleString('ar-EG');
 }
+
 
