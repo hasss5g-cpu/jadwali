@@ -69,6 +69,17 @@ describe('جدول الاختبارات', () => {
     expect(names.some((name) => /رياضيات/.test(name))).toBe(true);
   });
 
+  it('كل اختبار فترة في نفس موعد حصة المادة الأسبوعية', () => {
+    const exams = generateExams(data, 'periodic');
+    const lessonSlots = new Set(
+      data.lessons.map((lesson) => {
+        const assignment = data.assignments.find((a) => a.id === lesson.assignmentId)!;
+        return `${assignment.classId}|${assignment.subjectId}|${lesson.day}|${lesson.period}`;
+      }),
+    );
+    expect(exams.every((exam) => lessonSlots.has(`${exam.classId}|${exam.subjectId}|${exam.day}|${exam.period}`))).toBe(true);
+  });
+
   it('الرسمية للمواد الأساسية فقط', () => {
     const exams = generateExams(data, 'official');
     expect(exams.length).toBeGreaterThan(0);

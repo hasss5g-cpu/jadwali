@@ -6,11 +6,95 @@ const NOT_EXAMINED = [/نشاط/, /بدني/];
 
 export type ExamKind = 'periodic' | 'official';
 
+/** اختبار الفترة في نفس موعد حصة المادة الأسبوعية للفصل (لا في حصص ثابتة). */
+function generatePeriodic(data: SchoolData): ExamSlot[] {
+  const perDay = 2;
+  const assignmentById = new Map(data.assignments.map((a) => [a.id, a]));
+  const subjectOf = (id: ID) => data.subjects.find((s) => s.id === id);
+  const isExcluded = (id: ID) => NOT_EXAMINED.some((re) => re.test(subjectOf(id)?.name ?? ''));
+
+  const teacherBusy = new Set<string>();
+  const out: ExamSlot[] = [];
+
+  const classes = [...data.classes].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+  for (const cls of classes) {
+    const items = [...new Set(data.assignments.filter((a) => a.classId === cls.id).map((a) => a.subjectId))]
+      .filter((subjectId) => !isExcluded(subjectId))
+      .map((subjectId) => {
+        const slots: { day: number; period: number }[] = [];
+        for (const lesson of data.lessons) {
+          const assignment = assignmentById.get(lesson.assignmentId);
+          if (!assignment || assignment.classId !== cls.id || assignment.subjectId !== subjectId) continue;
+          if (!slots.some((slot) => slot.day === lesson.day && slot.period === lesson.period)) {
+            slots.push({ day: lesson.day, period: lesson.period });
+          }
+        }
+        const teacherId = data.assignments.find((a) => a.classId === cls.id && a.subjectId === subjectId)?.teacherId ?? '';
+        return { subjectId, teacherId, slots };
+      })
+      .sort((a, b) => a.slots.length - b.slots.length || (subjectOf(a.subjectId)?.name ?? '').localeCompare(subjectOf(b.subjectId)?.name ?? '', 'ar'));
+
+    const ordered = items.sort(
+      (a, b) => a.slots.length - b.slots.length || (subjectOf(a.subjectId)?.name ?? '').localeCompare(subjectOf(b.subjectId)?.name ?? '', 'ar'),
+    );
+    const assigned = new Map<ID, { day: number; period: number }>();
+    const used = new Set<string>();
+    const dayCount = new Map<number, number>();
+
+    const dfs = (index: number): boolean => {
+      if (index === ordered.length) return true;
+      const item = ordered[index];
+      const options = item.slots
+        .filter((slot) => !used.has(`${slot.day}:${slot.period}`) && (dayCount.get(slot.day) ?? 0) < perDay)
+        .sort((a, b) => (dayCount.get(a.day) ?? 0) - (dayCount.get(b.day) ?? 0) || a.day - b.day || a.period - b.period);
+      for (const slot of options) {
+        used.add(`${slot.day}:${slot.period}`);
+        dayCount.set(slot.day, (dayCount.get(slot.day) ?? 0) + 1);
+        assigned.set(item.subjectId, slot);
+        if (dfs(index + 1)) return true;
+        assigned.delete(item.subjectId);
+        used.delete(`${slot.day}:${slot.period}`);
+        dayCount.set(slot.day, (dayCount.get(slot.day) ?? 0) - 1);
+      }
+      return false;
+    };
+    dfs(0);
+
+    for (const item of ordered) {
+      let picked = assigned.get(item.subjectId) ?? null;
+      // احتياط نادر: أي موعد متاح ضمن حد اليوم وحرية المعلم.
+      if (!picked) {
+        for (let day = 0; day < data.days && !picked; day++) {
+          for (let period = 0; period < data.periods && !picked; period++) {
+            if (
+              (dayCount.get(day) ?? 0) < perDay &&
+              !used.has(`${day}:${period}`) &&
+              !teacherBusy.has(`${item.teacherId}:${day}:${period}`)
+            ) {
+              picked = { day, period };
+            }
+          }
+        }
+      }
+      if (!picked) continue;
+      if (!assigned.has(item.subjectId)) {
+        used.add(`${picked.day}:${picked.period}`);
+        dayCount.set(picked.day, (dayCount.get(picked.day) ?? 0) + 1);
+      }
+      out.push({ classId: cls.id, subjectId: item.subjectId, day: picked.day, period: picked.period });
+      teacherBusy.add(`${item.teacherId}:${picked.day}:${picked.period}`);
+    }
+  }
+
+  return out.sort((a, b) => a.day - b.day || a.period - b.period || a.classId.localeCompare(b.classId));
+}
+
 /**
  * يولّد جدول اختبارات: لكل فصل مادة واحدة لكل اختبار، بحد أقصى اختبارين في اليوم،
  * وبلا تعارض للمعلم (لا يشرف على اختبارين في الموعد نفسه).
  */
 export function generateExams(data: SchoolData, kind: ExamKind): ExamSlot[] {
+  if (kind === 'periodic') return generatePeriodic(data);
   const perDay = 2;
   const slots = data.periods >= 3 ? [0, 1, 2] : data.periods >= 2 ? [0, 1] : [0];
   const teacherBusy = new Map<string, ID>();
