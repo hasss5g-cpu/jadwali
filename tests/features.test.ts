@@ -68,6 +68,21 @@ describe('جدول الاختبارات', () => {
     expect(exams).toHaveLength(233);
   });
 
+  it('الرياضيات في يوم مستقل بلا أي اختبار آخر', () => {
+    const exams = generateExams(data, 'periodic');
+    const math = data.subjects.find((subject) => /رياضيات/.test(subject.name))!;
+    const perClassDay = new Map<string, number>();
+    for (const exam of exams) {
+      const key = `${exam.classId}:${exam.day}`;
+      perClassDay.set(key, (perClassDay.get(key) ?? 0) + 1);
+    }
+    const mathExams = exams.filter((exam) => exam.subjectId === math.id);
+    expect(mathExams.length).toBeGreaterThan(0);
+    for (const exam of mathExams) {
+      expect(perClassDay.get(`${exam.classId}:${exam.day}`)).toBe(1);
+    }
+  });
+
   it('خيار استبعاد التربية الفنية', () => {
     const withArt = generateExams(data, 'periodic');
     const noArt = generateExams({ ...data, exams: { ...data.exams, excludeArt: true } }, 'periodic');

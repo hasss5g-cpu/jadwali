@@ -27,7 +27,6 @@ export function examDates(startDate: string | undefined, days: number): string[]
 
 /** اختبار الفترة في نفس موعد حصة المادة الأسبوعية للفصل (لا في حصص ثابتة). */
 function generatePeriodic(data: SchoolData): ExamSlot[] {
-  const perDay = 2;
   const assignmentById = new Map(data.assignments.map((a) => [a.id, a]));
   const subjectOf = (id: ID) => data.subjects.find((s) => s.id === id);
   const isActivity = (id: ID) => /نشاط/.test(subjectOf(id)?.name ?? '');
@@ -57,7 +56,8 @@ function generatePeriodic(data: SchoolData): ExamSlot[] {
         }
         const teacherId = data.assignments.find((a) => a.classId === cls.id && a.subjectId === subjectId)?.teacherId ?? '';
         const heavy = HEAVY.some((re) => re.test(subjectOf(subjectId)?.name ?? ''));
-        return { subjectId, teacherId, slots, heavy };
+        const math = /رياضيات/.test(subjectOf(subjectId)?.name ?? '');
+        return { subjectId, teacherId, slots, heavy, math };
       })
       .sort((a, b) => a.slots.length - b.slots.length || (subjectOf(a.subjectId)?.name ?? '').localeCompare(subjectOf(b.subjectId)?.name ?? '', 'ar'));
 
@@ -68,6 +68,8 @@ function generatePeriodic(data: SchoolData): ExamSlot[] {
     const used = new Set<string>();
     const dayCount = new Map<number, number>();
     const dayHeavy = new Map<number, number>();
+    const mathDays = new Set<number>();
+    const perDay = ordered.length > 9 ? 3 : 2;
 
     const dfs = (index: number): boolean => {
       if (index === ordered.length) return true;
@@ -76,7 +78,10 @@ function generatePeriodic(data: SchoolData): ExamSlot[] {
         .filter(
           (slot) =>
             !used.has(`${slot.day}:${slot.period}`) &&
-            (dayCount.get(slot.day) ?? 0) < perDay &&
+            !mathDays.has(slot.day) &&
+            (item.math
+              ? (dayCount.get(slot.day) ?? 0) === 0
+              : (dayCount.get(slot.day) ?? 0) < perDay) &&
             (!item.heavy || (dayHeavy.get(slot.day) ?? 0) === 0),
         )
         .sort((a, b) => (dayCount.get(a.day) ?? 0) - (dayCount.get(b.day) ?? 0) || a.day - b.day || a.period - b.period);
@@ -84,12 +89,14 @@ function generatePeriodic(data: SchoolData): ExamSlot[] {
         used.add(`${slot.day}:${slot.period}`);
         dayCount.set(slot.day, (dayCount.get(slot.day) ?? 0) + 1);
         if (item.heavy) dayHeavy.set(slot.day, (dayHeavy.get(slot.day) ?? 0) + 1);
+        if (item.math) mathDays.add(slot.day);
         assigned.set(item.subjectId, slot);
         if (dfs(index + 1)) return true;
         assigned.delete(item.subjectId);
         used.delete(`${slot.day}:${slot.period}`);
         dayCount.set(slot.day, (dayCount.get(slot.day) ?? 0) - 1);
         if (item.heavy) dayHeavy.set(slot.day, (dayHeavy.get(slot.day) ?? 0) - 1);
+        if (item.math) mathDays.delete(slot.day);
       }
       return false;
     };
@@ -102,7 +109,8 @@ function generatePeriodic(data: SchoolData): ExamSlot[] {
         for (let day = 0; day < data.days && !picked; day++) {
           for (let period = 0; period < data.periods && !picked; period++) {
             if (
-              (dayCount.get(day) ?? 0) < perDay &&
+              !mathDays.has(day) &&
+              (item.math ? (dayCount.get(day) ?? 0) === 0 : (dayCount.get(day) ?? 0) < perDay) &&
               !used.has(`${day}:${period}`) &&
               (!item.heavy || (dayHeavy.get(day) ?? 0) === 0) &&
               !teacherBusy.has(`${item.teacherId}:${day}:${period}`)
@@ -117,6 +125,7 @@ function generatePeriodic(data: SchoolData): ExamSlot[] {
         used.add(`${picked.day}:${picked.period}`);
         dayCount.set(picked.day, (dayCount.get(picked.day) ?? 0) + 1);
         if (item.heavy) dayHeavy.set(picked.day, (dayHeavy.get(picked.day) ?? 0) + 1);
+        if (item.math) mathDays.add(picked.day);
       }
       out.push({ classId: cls.id, subjectId: item.subjectId, day: picked.day, period: picked.period });
       teacherBusy.add(`${item.teacherId}:${picked.day}:${picked.period}`);
@@ -214,10 +223,11 @@ export function validateExams(data: SchoolData, exams: ExamSlot[]): string[] {
     const dk = `${exam.classId}:${exam.day}`;
     const n = (classDay.get(dk) ?? 0) + 1;
     classDay.set(dk, n);
-    if (n > 2) errors.push(`أكثر من اختبارين في يوم واحد للفصل ${exam.classId}`);
+    if (n > 3) errors.push(`أكثر من ثلاثة اختبارات في يوم واحد للفصل ${exam.classId}`);
   }
   return [...new Set(errors)];
 }
+
 
 
 
