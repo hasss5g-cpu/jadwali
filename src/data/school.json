@@ -7974,5 +7974,1415 @@
   },
   "absences": [],
   "covers": [],
-  "days": 5
+  "days": 5,
+  "exams": {
+    "periodic": [
+      {
+        "classId": "c1-4",
+        "subjectId": "s6",
+        "day": 0,
+        "period": 0
+      },
+      {
+        "classId": "c1-7",
+        "subjectId": "s9",
+        "day": 0,
+        "period": 0
+      },
+      {
+        "classId": "c1-8",
+        "subjectId": "s1",
+        "day": 0,
+        "period": 0
+      },
+      {
+        "classId": "c2-2",
+        "subjectId": "s0",
+        "day": 0,
+        "period": 0
+      },
+      {
+        "classId": "c2-7",
+        "subjectId": "s0",
+        "day": 0,
+        "period": 0
+      },
+      {
+        "classId": "c2-9",
+        "subjectId": "s6",
+        "day": 0,
+        "period": 0
+      },
+      {
+        "classId": "c3-1",
+        "subjectId": "s10",
+        "day": 0,
+        "period": 0
+      },
+      {
+        "classId": "c3-2",
+        "subjectId": "s8",
+        "day": 0,
+        "period": 0
+      },
+      {
+        "classId": "c3-4",
+        "subjectId": "s5",
+        "day": 0,
+        "period": 0
+      },
+      {
+        "classId": "c3-6",
+        "subjectId": "s1",
+        "day": 0,
+        "period": 0
+      },
+      {
+        "classId": "c3-7",
+        "subjectId": "s4",
+        "day": 0,
+        "period": 0
+      },
+      {
+        "classId": "c1-6",
+        "subjectId": "s9",
+        "day": 0,
+        "period": 1
+      },
+      {
+        "classId": "c2-6",
+        "subjectId": "s0",
+        "day": 0,
+        "period": 1
+      },
+      {
+        "classId": "c3-1",
+        "subjectId": "s4",
+        "day": 0,
+        "period": 1
+      },
+      {
+        "classId": "c3-4",
+        "subjectId": "s1",
+        "day": 0,
+        "period": 1
+      },
+      {
+        "classId": "c3-7",
+        "subjectId": "s8",
+        "day": 0,
+        "period": 1
+      },
+      {
+        "classId": "c1-5",
+        "subjectId": "s9",
+        "day": 0,
+        "period": 2
+      },
+      {
+        "classId": "c1-7",
+        "subjectId": "s1",
+        "day": 0,
+        "period": 2
+      },
+      {
+        "classId": "c2-7",
+        "subjectId": "s10",
+        "day": 0,
+        "period": 2
+      },
+      {
+        "classId": "c2-8",
+        "subjectId": "s1",
+        "day": 0,
+        "period": 2
+      },
+      {
+        "classId": "c2-9",
+        "subjectId": "s0",
+        "day": 0,
+        "period": 2
+      },
+      {
+        "classId": "c3-2",
+        "subjectId": "s4",
+        "day": 0,
+        "period": 2
+      },
+      {
+        "classId": "c3-3",
+        "subjectId": "s1",
+        "day": 0,
+        "period": 2
+      },
+      {
+        "classId": "c3-5",
+        "subjectId": "s5",
+        "day": 0,
+        "period": 2
+      },
+      {
+        "classId": "c3-6",
+        "subjectId": "s4",
+        "day": 0,
+        "period": 2
+      },
+      {
+        "classId": "c1-1",
+        "subjectId": "s0",
+        "day": 0,
+        "period": 3
+      },
+      {
+        "classId": "c1-3",
+        "subjectId": "s10",
+        "day": 0,
+        "period": 3
+      },
+      {
+        "classId": "c1-6",
+        "subjectId": "s5",
+        "day": 0,
+        "period": 3
+      },
+      {
+        "classId": "c2-1",
+        "subjectId": "s0",
+        "day": 0,
+        "period": 3
+      },
+      {
+        "classId": "c2-2",
+        "subjectId": "s5",
+        "day": 0,
+        "period": 3
+      },
+      {
+        "classId": "c2-3",
+        "subjectId": "s0",
+        "day": 0,
+        "period": 3
+      },
+      {
+        "classId": "c2-6",
+        "subjectId": "s1",
+        "day": 0,
+        "period": 3
+      },
+      {
+        "classId": "c3-1",
+        "subjectId": "s0",
+        "day": 0,
+        "period": 3
+      },
+      {
+        "classId": "c3-5",
+        "subjectId": "s10",
+        "day": 0,
+        "period": 3
+      },
+      {
+        "classId": "c3-8",
+        "subjectId": "s9",
+        "day": 0,
+        "period": 3
+      },
+      {
+        "classId": "c1-2",
+        "subjectId": "s6",
+        "day": 0,
+        "period": 4
+      },
+      {
+        "classId": "c1-4",
+        "subjectId": "s9",
+        "day": 0,
+        "period": 4
+      },
+      {
+        "classId": "c1-5",
+        "subjectId": "s4",
+        "day": 0,
+        "period": 4
+      },
+      {
+        "classId": "c1-8",
+        "subjectId": "s5",
+        "day": 0,
+        "period": 4
+      },
+      {
+        "classId": "c2-4",
+        "subjectId": "s7",
+        "day": 0,
+        "period": 4
+      },
+      {
+        "classId": "c2-5",
+        "subjectId": "s5",
+        "day": 0,
+        "period": 4
+      },
+      {
+        "classId": "c3-2",
+        "subjectId": "s0",
+        "day": 0,
+        "period": 4
+      },
+      {
+        "classId": "c3-7",
+        "subjectId": "s9",
+        "day": 0,
+        "period": 4
+      },
+      {
+        "classId": "c3-8",
+        "subjectId": "s2",
+        "day": 0,
+        "period": 4
+      },
+      {
+        "classId": "c1-1",
+        "subjectId": "s10",
+        "day": 0,
+        "period": 5
+      },
+      {
+        "classId": "c1-3",
+        "subjectId": "s9",
+        "day": 0,
+        "period": 5
+      },
+      {
+        "classId": "c2-1",
+        "subjectId": "s10",
+        "day": 0,
+        "period": 5
+      },
+      {
+        "classId": "c2-3",
+        "subjectId": "s6",
+        "day": 0,
+        "period": 5
+      },
+      {
+        "classId": "c2-8",
+        "subjectId": "s9",
+        "day": 0,
+        "period": 5
+      },
+      {
+        "classId": "c1-2",
+        "subjectId": "s9",
+        "day": 0,
+        "period": 6
+      },
+      {
+        "classId": "c2-5",
+        "subjectId": "s9",
+        "day": 0,
+        "period": 6
+      },
+      {
+        "classId": "c3-3",
+        "subjectId": "s6",
+        "day": 0,
+        "period": 6
+      },
+      {
+        "classId": "c3-4",
+        "subjectId": "s4",
+        "day": 0,
+        "period": 6
+      },
+      {
+        "classId": "c3-6",
+        "subjectId": "s9",
+        "day": 0,
+        "period": 6
+      },
+      {
+        "classId": "c1-2",
+        "subjectId": "s0",
+        "day": 1,
+        "period": 0
+      },
+      {
+        "classId": "c1-3",
+        "subjectId": "s4",
+        "day": 1,
+        "period": 0
+      },
+      {
+        "classId": "c2-4",
+        "subjectId": "s6",
+        "day": 1,
+        "period": 0
+      },
+      {
+        "classId": "c2-5",
+        "subjectId": "s10",
+        "day": 1,
+        "period": 0
+      },
+      {
+        "classId": "c2-7",
+        "subjectId": "s4",
+        "day": 1,
+        "period": 0
+      },
+      {
+        "classId": "c2-9",
+        "subjectId": "s1",
+        "day": 1,
+        "period": 0
+      },
+      {
+        "classId": "c3-5",
+        "subjectId": "s4",
+        "day": 1,
+        "period": 0
+      },
+      {
+        "classId": "c3-8",
+        "subjectId": "s10",
+        "day": 1,
+        "period": 0
+      },
+      {
+        "classId": "c1-6",
+        "subjectId": "s4",
+        "day": 1,
+        "period": 1
+      },
+      {
+        "classId": "c1-7",
+        "subjectId": "s5",
+        "day": 1,
+        "period": 1
+      },
+      {
+        "classId": "c3-3",
+        "subjectId": "s2",
+        "day": 1,
+        "period": 1
+      },
+      {
+        "classId": "c3-7",
+        "subjectId": "s10",
+        "day": 1,
+        "period": 1
+      },
+      {
+        "classId": "c1-5",
+        "subjectId": "s1",
+        "day": 1,
+        "period": 2
+      },
+      {
+        "classId": "c1-7",
+        "subjectId": "s0",
+        "day": 1,
+        "period": 2
+      },
+      {
+        "classId": "c1-8",
+        "subjectId": "s0",
+        "day": 1,
+        "period": 2
+      },
+      {
+        "classId": "c2-1",
+        "subjectId": "s1",
+        "day": 1,
+        "period": 2
+      },
+      {
+        "classId": "c2-2",
+        "subjectId": "s6",
+        "day": 1,
+        "period": 2
+      },
+      {
+        "classId": "c2-3",
+        "subjectId": "s9",
+        "day": 1,
+        "period": 2
+      },
+      {
+        "classId": "c3-2",
+        "subjectId": "s7",
+        "day": 1,
+        "period": 2
+      },
+      {
+        "classId": "c3-4",
+        "subjectId": "s7",
+        "day": 1,
+        "period": 2
+      },
+      {
+        "classId": "c3-6",
+        "subjectId": "s8",
+        "day": 1,
+        "period": 2
+      },
+      {
+        "classId": "c1-4",
+        "subjectId": "s10",
+        "day": 1,
+        "period": 3
+      },
+      {
+        "classId": "c2-5",
+        "subjectId": "s4",
+        "day": 1,
+        "period": 3
+      },
+      {
+        "classId": "c2-6",
+        "subjectId": "s7",
+        "day": 1,
+        "period": 3
+      },
+      {
+        "classId": "c2-8",
+        "subjectId": "s5",
+        "day": 1,
+        "period": 3
+      },
+      {
+        "classId": "c3-1",
+        "subjectId": "s9",
+        "day": 1,
+        "period": 3
+      },
+      {
+        "classId": "c1-3",
+        "subjectId": "s6",
+        "day": 1,
+        "period": 4
+      },
+      {
+        "classId": "c1-6",
+        "subjectId": "s1",
+        "day": 1,
+        "period": 4
+      },
+      {
+        "classId": "c1-8",
+        "subjectId": "s2",
+        "day": 1,
+        "period": 4
+      },
+      {
+        "classId": "c2-2",
+        "subjectId": "s9",
+        "day": 1,
+        "period": 4
+      },
+      {
+        "classId": "c2-8",
+        "subjectId": "s0",
+        "day": 1,
+        "period": 4
+      },
+      {
+        "classId": "c2-9",
+        "subjectId": "s9",
+        "day": 1,
+        "period": 4
+      },
+      {
+        "classId": "c3-3",
+        "subjectId": "s8",
+        "day": 1,
+        "period": 4
+      },
+      {
+        "classId": "c3-5",
+        "subjectId": "s6",
+        "day": 1,
+        "period": 4
+      },
+      {
+        "classId": "c3-8",
+        "subjectId": "s8",
+        "day": 1,
+        "period": 4
+      },
+      {
+        "classId": "c1-1",
+        "subjectId": "s4",
+        "day": 1,
+        "period": 5
+      },
+      {
+        "classId": "c1-2",
+        "subjectId": "s10",
+        "day": 1,
+        "period": 5
+      },
+      {
+        "classId": "c1-4",
+        "subjectId": "s0",
+        "day": 1,
+        "period": 5
+      },
+      {
+        "classId": "c2-3",
+        "subjectId": "s10",
+        "day": 1,
+        "period": 5
+      },
+      {
+        "classId": "c2-4",
+        "subjectId": "s9",
+        "day": 1,
+        "period": 5
+      },
+      {
+        "classId": "c3-1",
+        "subjectId": "s6",
+        "day": 1,
+        "period": 5
+      },
+      {
+        "classId": "c3-3",
+        "subjectId": "s9",
+        "day": 1,
+        "period": 5
+      },
+      {
+        "classId": "c3-7",
+        "subjectId": "s1",
+        "day": 1,
+        "period": 5
+      },
+      {
+        "classId": "c1-1",
+        "subjectId": "s9",
+        "day": 1,
+        "period": 6
+      },
+      {
+        "classId": "c1-5",
+        "subjectId": "s0",
+        "day": 1,
+        "period": 6
+      },
+      {
+        "classId": "c2-1",
+        "subjectId": "s9",
+        "day": 1,
+        "period": 6
+      },
+      {
+        "classId": "c2-7",
+        "subjectId": "s5",
+        "day": 1,
+        "period": 6
+      },
+      {
+        "classId": "c3-5",
+        "subjectId": "s9",
+        "day": 1,
+        "period": 6
+      },
+      {
+        "classId": "c3-6",
+        "subjectId": "s5",
+        "day": 1,
+        "period": 6
+      },
+      {
+        "classId": "c3-8",
+        "subjectId": "s0",
+        "day": 1,
+        "period": 6
+      },
+      {
+        "classId": "c1-1",
+        "subjectId": "s5",
+        "day": 2,
+        "period": 0
+      },
+      {
+        "classId": "c1-4",
+        "subjectId": "s1",
+        "day": 2,
+        "period": 0
+      },
+      {
+        "classId": "c2-8",
+        "subjectId": "s6",
+        "day": 2,
+        "period": 0
+      },
+      {
+        "classId": "c2-9",
+        "subjectId": "s4",
+        "day": 2,
+        "period": 0
+      },
+      {
+        "classId": "c3-4",
+        "subjectId": "s9",
+        "day": 2,
+        "period": 0
+      },
+      {
+        "classId": "c3-5",
+        "subjectId": "s0",
+        "day": 2,
+        "period": 0
+      },
+      {
+        "classId": "c3-6",
+        "subjectId": "s10",
+        "day": 2,
+        "period": 0
+      },
+      {
+        "classId": "c3-7",
+        "subjectId": "s7",
+        "day": 2,
+        "period": 0
+      },
+      {
+        "classId": "c1-2",
+        "subjectId": "s5",
+        "day": 2,
+        "period": 1
+      },
+      {
+        "classId": "c1-3",
+        "subjectId": "s2",
+        "day": 2,
+        "period": 1
+      },
+      {
+        "classId": "c1-4",
+        "subjectId": "s4",
+        "day": 2,
+        "period": 1
+      },
+      {
+        "classId": "c1-7",
+        "subjectId": "s10",
+        "day": 2,
+        "period": 1
+      },
+      {
+        "classId": "c2-8",
+        "subjectId": "s2",
+        "day": 2,
+        "period": 1
+      },
+      {
+        "classId": "c3-3",
+        "subjectId": "s0",
+        "day": 2,
+        "period": 1
+      },
+      {
+        "classId": "c3-4",
+        "subjectId": "s8",
+        "day": 2,
+        "period": 1
+      },
+      {
+        "classId": "c1-8",
+        "subjectId": "s7",
+        "day": 2,
+        "period": 2
+      },
+      {
+        "classId": "c2-1",
+        "subjectId": "s4",
+        "day": 2,
+        "period": 2
+      },
+      {
+        "classId": "c2-4",
+        "subjectId": "s1",
+        "day": 2,
+        "period": 2
+      },
+      {
+        "classId": "c2-6",
+        "subjectId": "s5",
+        "day": 2,
+        "period": 2
+      },
+      {
+        "classId": "c3-6",
+        "subjectId": "s0",
+        "day": 2,
+        "period": 2
+      },
+      {
+        "classId": "c3-8",
+        "subjectId": "s7",
+        "day": 2,
+        "period": 2
+      },
+      {
+        "classId": "c1-1",
+        "subjectId": "s2",
+        "day": 2,
+        "period": 3
+      },
+      {
+        "classId": "c1-5",
+        "subjectId": "s5",
+        "day": 2,
+        "period": 3
+      },
+      {
+        "classId": "c1-6",
+        "subjectId": "s7",
+        "day": 2,
+        "period": 3
+      },
+      {
+        "classId": "c2-2",
+        "subjectId": "s10",
+        "day": 2,
+        "period": 3
+      },
+      {
+        "classId": "c2-5",
+        "subjectId": "s0",
+        "day": 2,
+        "period": 3
+      },
+      {
+        "classId": "c3-2",
+        "subjectId": "s2",
+        "day": 2,
+        "period": 3
+      },
+      {
+        "classId": "c2-3",
+        "subjectId": "s5",
+        "day": 2,
+        "period": 4
+      },
+      {
+        "classId": "c2-5",
+        "subjectId": "s1",
+        "day": 2,
+        "period": 4
+      },
+      {
+        "classId": "c2-6",
+        "subjectId": "s9",
+        "day": 2,
+        "period": 4
+      },
+      {
+        "classId": "c2-9",
+        "subjectId": "s5",
+        "day": 2,
+        "period": 4
+      },
+      {
+        "classId": "c3-1",
+        "subjectId": "s1",
+        "day": 2,
+        "period": 4
+      },
+      {
+        "classId": "c3-2",
+        "subjectId": "s5",
+        "day": 2,
+        "period": 4
+      },
+      {
+        "classId": "c1-2",
+        "subjectId": "s2",
+        "day": 2,
+        "period": 5
+      },
+      {
+        "classId": "c1-3",
+        "subjectId": "s1",
+        "day": 2,
+        "period": 5
+      },
+      {
+        "classId": "c1-5",
+        "subjectId": "s2",
+        "day": 2,
+        "period": 5
+      },
+      {
+        "classId": "c2-1",
+        "subjectId": "s6",
+        "day": 2,
+        "period": 5
+      },
+      {
+        "classId": "c2-2",
+        "subjectId": "s2",
+        "day": 2,
+        "period": 5
+      },
+      {
+        "classId": "c2-4",
+        "subjectId": "s0",
+        "day": 2,
+        "period": 5
+      },
+      {
+        "classId": "c3-3",
+        "subjectId": "s5",
+        "day": 2,
+        "period": 5
+      },
+      {
+        "classId": "c1-7",
+        "subjectId": "s4",
+        "day": 2,
+        "period": 6
+      },
+      {
+        "classId": "c2-3",
+        "subjectId": "s4",
+        "day": 2,
+        "period": 6
+      },
+      {
+        "classId": "c2-7",
+        "subjectId": "s7",
+        "day": 2,
+        "period": 6
+      },
+      {
+        "classId": "c3-1",
+        "subjectId": "s5",
+        "day": 2,
+        "period": 6
+      },
+      {
+        "classId": "c3-5",
+        "subjectId": "s1",
+        "day": 2,
+        "period": 6
+      },
+      {
+        "classId": "c1-1",
+        "subjectId": "s1",
+        "day": 3,
+        "period": 0
+      },
+      {
+        "classId": "c2-2",
+        "subjectId": "s7",
+        "day": 3,
+        "period": 0
+      },
+      {
+        "classId": "c2-4",
+        "subjectId": "s5",
+        "day": 3,
+        "period": 0
+      },
+      {
+        "classId": "c2-7",
+        "subjectId": "s6",
+        "day": 3,
+        "period": 0
+      },
+      {
+        "classId": "c2-8",
+        "subjectId": "s10",
+        "day": 3,
+        "period": 0
+      },
+      {
+        "classId": "c2-9",
+        "subjectId": "s7",
+        "day": 3,
+        "period": 0
+      },
+      {
+        "classId": "c3-3",
+        "subjectId": "s10",
+        "day": 3,
+        "period": 0
+      },
+      {
+        "classId": "c3-4",
+        "subjectId": "s6",
+        "day": 3,
+        "period": 0
+      },
+      {
+        "classId": "c3-5",
+        "subjectId": "s7",
+        "day": 3,
+        "period": 0
+      },
+      {
+        "classId": "c1-3",
+        "subjectId": "s7",
+        "day": 3,
+        "period": 1
+      },
+      {
+        "classId": "c1-8",
+        "subjectId": "s10",
+        "day": 3,
+        "period": 1
+      },
+      {
+        "classId": "c2-1",
+        "subjectId": "s7",
+        "day": 3,
+        "period": 1
+      },
+      {
+        "classId": "c2-4",
+        "subjectId": "s2",
+        "day": 3,
+        "period": 1
+      },
+      {
+        "classId": "c2-5",
+        "subjectId": "s6",
+        "day": 3,
+        "period": 1
+      },
+      {
+        "classId": "c2-6",
+        "subjectId": "s10",
+        "day": 3,
+        "period": 1
+      },
+      {
+        "classId": "c2-7",
+        "subjectId": "s9",
+        "day": 3,
+        "period": 1
+      },
+      {
+        "classId": "c3-2",
+        "subjectId": "s6",
+        "day": 3,
+        "period": 1
+      },
+      {
+        "classId": "c3-4",
+        "subjectId": "s0",
+        "day": 3,
+        "period": 1
+      },
+      {
+        "classId": "c3-8",
+        "subjectId": "s1",
+        "day": 3,
+        "period": 1
+      },
+      {
+        "classId": "c1-5",
+        "subjectId": "s6",
+        "day": 3,
+        "period": 2
+      },
+      {
+        "classId": "c3-2",
+        "subjectId": "s1",
+        "day": 3,
+        "period": 2
+      },
+      {
+        "classId": "c3-6",
+        "subjectId": "s6",
+        "day": 3,
+        "period": 2
+      },
+      {
+        "classId": "c3-7",
+        "subjectId": "s0",
+        "day": 3,
+        "period": 2
+      },
+      {
+        "classId": "c1-1",
+        "subjectId": "s6",
+        "day": 3,
+        "period": 3
+      },
+      {
+        "classId": "c1-4",
+        "subjectId": "s7",
+        "day": 3,
+        "period": 3
+      },
+      {
+        "classId": "c1-7",
+        "subjectId": "s7",
+        "day": 3,
+        "period": 3
+      },
+      {
+        "classId": "c2-8",
+        "subjectId": "s4",
+        "day": 3,
+        "period": 3
+      },
+      {
+        "classId": "c3-1",
+        "subjectId": "s7",
+        "day": 3,
+        "period": 3
+      },
+      {
+        "classId": "c3-3",
+        "subjectId": "s4",
+        "day": 3,
+        "period": 3
+      },
+      {
+        "classId": "c1-2",
+        "subjectId": "s7",
+        "day": 3,
+        "period": 4
+      },
+      {
+        "classId": "c1-6",
+        "subjectId": "s2",
+        "day": 3,
+        "period": 4
+      },
+      {
+        "classId": "c1-5",
+        "subjectId": "s10",
+        "day": 3,
+        "period": 5
+      },
+      {
+        "classId": "c1-8",
+        "subjectId": "s9",
+        "day": 3,
+        "period": 5
+      },
+      {
+        "classId": "c2-3",
+        "subjectId": "s1",
+        "day": 3,
+        "period": 5
+      },
+      {
+        "classId": "c2-5",
+        "subjectId": "s2",
+        "day": 3,
+        "period": 5
+      },
+      {
+        "classId": "c2-6",
+        "subjectId": "s4",
+        "day": 3,
+        "period": 5
+      },
+      {
+        "classId": "c3-8",
+        "subjectId": "s5",
+        "day": 3,
+        "period": 5
+      },
+      {
+        "classId": "c1-6",
+        "subjectId": "s6",
+        "day": 3,
+        "period": 6
+      },
+      {
+        "classId": "c2-3",
+        "subjectId": "s2",
+        "day": 3,
+        "period": 6
+      },
+      {
+        "classId": "c3-6",
+        "subjectId": "s2",
+        "day": 3,
+        "period": 6
+      },
+      {
+        "classId": "c3-7",
+        "subjectId": "s5",
+        "day": 3,
+        "period": 6
+      },
+      {
+        "classId": "c1-5",
+        "subjectId": "s7",
+        "day": 4,
+        "period": 0
+      },
+      {
+        "classId": "c1-7",
+        "subjectId": "s6",
+        "day": 4,
+        "period": 0
+      },
+      {
+        "classId": "c2-3",
+        "subjectId": "s7",
+        "day": 4,
+        "period": 0
+      },
+      {
+        "classId": "c2-4",
+        "subjectId": "s10",
+        "day": 4,
+        "period": 0
+      },
+      {
+        "classId": "c2-6",
+        "subjectId": "s2",
+        "day": 4,
+        "period": 0
+      },
+      {
+        "classId": "c2-9",
+        "subjectId": "s2",
+        "day": 4,
+        "period": 0
+      },
+      {
+        "classId": "c1-2",
+        "subjectId": "s1",
+        "day": 4,
+        "period": 1
+      },
+      {
+        "classId": "c1-4",
+        "subjectId": "s5",
+        "day": 4,
+        "period": 1
+      },
+      {
+        "classId": "c3-2",
+        "subjectId": "s9",
+        "day": 4,
+        "period": 1
+      },
+      {
+        "classId": "c3-3",
+        "subjectId": "s7",
+        "day": 4,
+        "period": 1
+      },
+      {
+        "classId": "c3-5",
+        "subjectId": "s8",
+        "day": 4,
+        "period": 1
+      },
+      {
+        "classId": "c3-6",
+        "subjectId": "s7",
+        "day": 4,
+        "period": 1
+      },
+      {
+        "classId": "c3-8",
+        "subjectId": "s4",
+        "day": 4,
+        "period": 1
+      },
+      {
+        "classId": "c1-3",
+        "subjectId": "s0",
+        "day": 4,
+        "period": 2
+      },
+      {
+        "classId": "c1-6",
+        "subjectId": "s0",
+        "day": 4,
+        "period": 2
+      },
+      {
+        "classId": "c1-7",
+        "subjectId": "s2",
+        "day": 4,
+        "period": 2
+      },
+      {
+        "classId": "c1-8",
+        "subjectId": "s4",
+        "day": 4,
+        "period": 2
+      },
+      {
+        "classId": "c2-2",
+        "subjectId": "s4",
+        "day": 4,
+        "period": 2
+      },
+      {
+        "classId": "c2-5",
+        "subjectId": "s7",
+        "day": 4,
+        "period": 2
+      },
+      {
+        "classId": "c2-6",
+        "subjectId": "s6",
+        "day": 4,
+        "period": 2
+      },
+      {
+        "classId": "c2-9",
+        "subjectId": "s10",
+        "day": 4,
+        "period": 2
+      },
+      {
+        "classId": "c1-1",
+        "subjectId": "s7",
+        "day": 4,
+        "period": 3
+      },
+      {
+        "classId": "c1-2",
+        "subjectId": "s4",
+        "day": 4,
+        "period": 3
+      },
+      {
+        "classId": "c1-4",
+        "subjectId": "s2",
+        "day": 4,
+        "period": 3
+      },
+      {
+        "classId": "c1-6",
+        "subjectId": "s10",
+        "day": 4,
+        "period": 3
+      },
+      {
+        "classId": "c2-7",
+        "subjectId": "s2",
+        "day": 4,
+        "period": 3
+      },
+      {
+        "classId": "c2-8",
+        "subjectId": "s7",
+        "day": 4,
+        "period": 3
+      },
+      {
+        "classId": "c3-2",
+        "subjectId": "s10",
+        "day": 4,
+        "period": 3
+      },
+      {
+        "classId": "c3-4",
+        "subjectId": "s2",
+        "day": 4,
+        "period": 3
+      },
+      {
+        "classId": "c1-8",
+        "subjectId": "s6",
+        "day": 4,
+        "period": 4
+      },
+      {
+        "classId": "c2-1",
+        "subjectId": "s2",
+        "day": 4,
+        "period": 4
+      },
+      {
+        "classId": "c2-2",
+        "subjectId": "s1",
+        "day": 4,
+        "period": 4
+      },
+      {
+        "classId": "c3-1",
+        "subjectId": "s8",
+        "day": 4,
+        "period": 4
+      },
+      {
+        "classId": "c1-3",
+        "subjectId": "s5",
+        "day": 4,
+        "period": 5
+      },
+      {
+        "classId": "c2-4",
+        "subjectId": "s4",
+        "day": 4,
+        "period": 5
+      },
+      {
+        "classId": "c2-7",
+        "subjectId": "s1",
+        "day": 4,
+        "period": 5
+      },
+      {
+        "classId": "c3-4",
+        "subjectId": "s10",
+        "day": 4,
+        "period": 5
+      },
+      {
+        "classId": "c3-5",
+        "subjectId": "s2",
+        "day": 4,
+        "period": 5
+      },
+      {
+        "classId": "c3-7",
+        "subjectId": "s2",
+        "day": 4,
+        "period": 5
+      },
+      {
+        "classId": "c3-8",
+        "subjectId": "s6",
+        "day": 4,
+        "period": 5
+      },
+      {
+        "classId": "c2-1",
+        "subjectId": "s5",
+        "day": 4,
+        "period": 6
+      },
+      {
+        "classId": "c3-1",
+        "subjectId": "s2",
+        "day": 4,
+        "period": 6
+      },
+      {
+        "classId": "c3-7",
+        "subjectId": "s6",
+        "day": 4,
+        "period": 6
+      }
+    ],
+    "official": [],
+    "pins": [
+      {
+        "classId": "c1-8",
+        "subjectId": "s0",
+        "day": 1
+      }
+    ]
+  }
 }

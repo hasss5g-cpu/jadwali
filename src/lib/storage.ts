@@ -2,7 +2,7 @@ import raw from '../data/school.json';
 import type { SchoolData } from '../types';
 import { normalizeData } from './model';
 
-const KEY = 'jadwali:data:v3';
+const KEY = 'jadwali:data:v4';
 
 export const seedData: SchoolData = normalizeData({
   ...(raw as unknown as SchoolData),
@@ -31,5 +31,6 @@ export function saveData(data: SchoolData): void {
 export function clearData(): void {
   localStorage.removeItem(KEY);
 }
+
 
 

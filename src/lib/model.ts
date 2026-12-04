@@ -284,6 +284,7 @@ export function normalizeData(input: SchoolData): SchoolData {
       startDate: input.exams?.startDate,
       excludeArt: input.exams?.excludeArt ?? false,
       excludePe: input.exams?.excludePe ?? true,
+      pins: input.exams?.pins ?? [],
     },
     options: { ...DEFAULT_OPTIONS, ...(input.options ?? {}) },
   };

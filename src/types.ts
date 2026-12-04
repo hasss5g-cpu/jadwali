@@ -90,6 +90,13 @@ export interface ExamSlot {
   period: number;
 }
 
+/** تثبيت اختبار مادة في يوم محدد (أولوية على التوزيع التلقائي). */
+export interface ExamPin {
+  classId: ID;
+  subjectId: ID;
+  day: number;
+}
+
 export interface ExamPlan {
   periodic: ExamSlot[];
   official: ExamSlot[];
@@ -99,6 +106,8 @@ export interface ExamPlan {
   excludeArt?: boolean;
   /** استبعاد التربية البدنية من الاختبارات الفترية (افتراضيًا مستبعدة). */
   excludePe?: boolean;
+  /** تثبيتات يدوية لاختبارات معينة. */
+  pins?: ExamPin[];
 }
 
 export interface GenerationOptions {

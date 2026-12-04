@@ -57,12 +57,17 @@ function generatePeriodic(data: SchoolData): ExamSlot[] {
         const teacherId = data.assignments.find((a) => a.classId === cls.id && a.subjectId === subjectId)?.teacherId ?? '';
         const heavy = HEAVY.some((re) => re.test(subjectOf(subjectId)?.name ?? ''));
         const math = /رياضيات/.test(subjectOf(subjectId)?.name ?? '');
-        return { subjectId, teacherId, slots, heavy, math };
+        const pin = data.exams.pins?.find((item) => item.classId === cls.id && item.subjectId === subjectId);
+        const pinDay = pin && slots.some((slot) => slot.day === pin.day) ? pin.day : undefined;
+        return { subjectId, teacherId, slots, heavy, math, pinDay };
       })
       .sort((a, b) => a.slots.length - b.slots.length || (subjectOf(a.subjectId)?.name ?? '').localeCompare(subjectOf(b.subjectId)?.name ?? '', 'ar'));
 
     const ordered = items.sort(
-      (a, b) => a.slots.length - b.slots.length || (subjectOf(a.subjectId)?.name ?? '').localeCompare(subjectOf(b.subjectId)?.name ?? '', 'ar'),
+      (a, b) =>
+        (a.pinDay === undefined ? 1 : 0) - (b.pinDay === undefined ? 1 : 0) ||
+        a.slots.length - b.slots.length ||
+        (subjectOf(a.subjectId)?.name ?? '').localeCompare(subjectOf(b.subjectId)?.name ?? '', 'ar'),
     );
     const assigned = new Map<ID, { day: number; period: number }>();
     const used = new Set<string>();
@@ -78,6 +83,7 @@ function generatePeriodic(data: SchoolData): ExamSlot[] {
         .filter(
           (slot) =>
             !used.has(`${slot.day}:${slot.period}`) &&
+            (item.pinDay === undefined || slot.day === item.pinDay) &&
             !mathDays.has(slot.day) &&
             (item.math
               ? (dayCount.get(slot.day) ?? 0) === 0

@@ -68,6 +68,17 @@ describe('جدول الاختبارات', () => {
     expect(exams).toHaveLength(233);
   });
 
+  it('الإنجليزية للأول متوسط 8 يوم الاثنين والرياضيات في يوم آخر مستقل', () => {
+    const exams = generateExams(data, 'periodic');
+    const english = data.subjects.find((subject) => /إنجليز/.test(subject.name))!;
+    const math = data.subjects.find((subject) => /رياضيات/.test(subject.name))!;
+    const englishExam = exams.find((exam) => exam.classId === 'c1-8' && exam.subjectId === english.id);
+    const mathExam = exams.find((exam) => exam.classId === 'c1-8' && exam.subjectId === math.id);
+    expect(englishExam?.day).toBe(1);
+    expect(mathExam?.day).not.toBe(1);
+    expect(exams.filter((exam) => exam.classId === 'c1-8' && exam.day === mathExam!.day)).toHaveLength(1);
+  });
+
   it('الرياضيات في يوم مستقل بلا أي اختبار آخر', () => {
     const exams = generateExams(data, 'periodic');
     const math = data.subjects.find((subject) => /رياضيات/.test(subject.name))!;

@@ -1,0 +1,11 @@
+import { chromium } from "playwright";
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1200, height: 900 }, locale: "ar-SA" });
+await page.goto("http://localhost:4173/#/exams?d=2026-09-27", { waitUntil: "networkidle" });
+await page.waitForTimeout(900);
+const opts = await page.locator("select option").evaluateAll((os) => os.map((o) => o.value));
+await page.locator("select").selectOption(opts.find((o) => o.includes("/ 8")));
+await page.waitForTimeout(500);
+const rows = await page.evaluate(() => [...document.querySelectorAll("table tbody tr")].map((tr) => ({ day: tr.children[0]?.textContent?.replace(/\s+/g, " ").trim(), exams: tr.children[1]?.textContent?.replace(/\s+/g, " ").trim() })));
+console.log(JSON.stringify(rows, null, 1));
+await browser.close();
