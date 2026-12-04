@@ -95,6 +95,10 @@ export interface ExamPlan {
   official: ExamSlot[];
   /** تاريخ بداية الاختبارات (ISO) — تُحسب منه تواريخ الأيام بالهجري. */
   startDate?: string;
+  /** استبعاد التربية الفنية من الاختبارات الفترية. */
+  excludeArt?: boolean;
+  /** استبعاد التربية البدنية من الاختبارات الفترية (افتراضيًا مستبعدة). */
+  excludePe?: boolean;
 }
 
 export interface GenerationOptions {
@@ -209,4 +213,5 @@ export interface Violation {
   kind: 'teacher-clash' | 'class-clash' | 'room-clash' | 'pe-cap' | 'pe-last' | 'off-day' | 'out-of-range';
   message: string;
 }
+
 

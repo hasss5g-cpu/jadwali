@@ -68,6 +68,15 @@ describe('جدول الاختبارات', () => {
     expect(exams).toHaveLength(233);
   });
 
+  it('خيار استبعاد التربية الفنية', () => {
+    const withArt = generateExams(data, 'periodic');
+    const noArt = generateExams({ ...data, exams: { ...data.exams, excludeArt: true } }, 'periodic');
+    const nameOf = (id: string) => data.subjects.find((s) => s.id === id)?.name ?? '';
+    expect(withArt.some((exam) => /فني/.test(nameOf(exam.subjectId)))).toBe(true);
+    expect(noArt.some((exam) => /فني/.test(nameOf(exam.subjectId)))).toBe(false);
+    expect(noArt.length).toBeLessThan(withArt.length);
+  });
+
   it('كل اختبار فترة في نفس موعد حصة المادة الأسبوعية', () => {
     const exams = generateExams(data, 'periodic');
     const lessonSlots = new Set(

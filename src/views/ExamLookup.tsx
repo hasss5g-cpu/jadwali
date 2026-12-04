@@ -7,7 +7,19 @@ import { hijriSlash, weekdayLabel } from '../lib/utils';
 import { Icon } from '../components/Icon';
 
 /** صفحة استعلام عامة: يختار الطالب فصله فيرى جدول اختباراته الفترية. */
-export function ExamLookup({ data, payload, code }: { data: SchoolData; payload: ExamPayload | null; code?: string }) {
+export function ExamLookup({
+  data,
+  payload,
+  code,
+  excludeArt = false,
+  includePe = false,
+}: {
+  data: SchoolData;
+  payload: ExamPayload | null;
+  code?: string;
+  excludeArt?: boolean;
+  includePe?: boolean;
+}) {
   const isDate = /^\d{4}-\d{2}-\d{2}$/.test(code ?? '');
   const [decoded, setDecoded] = useState<ExamPayload | null>(payload);
   useEffect(() => {
@@ -28,7 +40,11 @@ export function ExamLookup({ data, payload, code }: { data: SchoolData; payload:
     };
   }, [payload, code, isDate]);
   const effective = decoded ?? payload;
-  const examSource = isDate || !data.exams.periodic.length ? generateExams(data, 'periodic') : data.exams.periodic;
+  const examData = {
+    ...data,
+    exams: { ...data.exams, excludeArt: data.exams.excludeArt || excludeArt, excludePe: includePe ? false : true },
+  };
+  const examSource = isDate || !data.exams.periodic.length ? generateExams(examData, 'periodic') : data.exams.periodic;
   const subjects = effective?.subjects ?? data.subjects.map((subject) => subject.name);
   const classes =
     effective?.classes ??
@@ -144,6 +160,7 @@ export function ExamLookup({ data, payload, code }: { data: SchoolData; payload:
     </div>
   );
 }
+
 
 
 

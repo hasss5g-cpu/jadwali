@@ -39,7 +39,13 @@ function generatePeriodic(data: SchoolData): ExamSlot[] {
   const classes = [...data.classes].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
   for (const cls of classes) {
     const items = [...new Set(data.assignments.filter((a) => a.classId === cls.id).map((a) => a.subjectId))]
-      .filter((subjectId) => !isActivity(subjectId) && !isPhysical(subjectId))
+      .filter((subjectId) => {
+        const name = subjectOf(subjectId)?.name ?? '';
+        if (isActivity(subjectId)) return false;
+        if (isPhysical(subjectId)) return data.exams.excludePe === false;
+        if (/فني/.test(name) && data.exams.excludeArt) return false;
+        return true;
+      })
       .map((subjectId) => {
         const slots: { day: number; period: number }[] = [];
         for (const lesson of data.lessons) {
@@ -212,6 +218,7 @@ export function validateExams(data: SchoolData, exams: ExamSlot[]): string[] {
   }
   return [...new Set(errors)];
 }
+
 
 
 

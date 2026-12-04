@@ -134,11 +134,18 @@ export function PublicApp() {
   }
 
   if (route.startsWith('exams')) {
-    const code = new URLSearchParams(route.split('?')[1] ?? '').get('d') ?? '';
+    const search = new URLSearchParams(route.split('?')[1] ?? '');
+    const code = search.get('d') ?? '';
     const payload = code ? decodeExamPayload(code) : null;
     return (
       <Shell data={data} title="استعلام جدول الاختبارات" subtitle="اختر فصل الطالب لعرض جدول اختباراته الفترية">
-        <ExamLookup data={data} payload={payload} code={code} />
+        <ExamLookup
+          data={data}
+          payload={payload}
+          code={code}
+          excludeArt={search.get('a') === '1'}
+          includePe={search.get('p') === '1'}
+        />
       </Shell>
     );
   }
@@ -235,6 +242,7 @@ export function PublicApp() {
     </Shell>
   );
 }
+
 
 
 

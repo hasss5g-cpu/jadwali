@@ -18,6 +18,16 @@ export function ExamsView() {
   const setStartDate = (value: string) =>
     update((prev) => ({ ...prev, exams: { ...prev.exams, startDate: value || undefined } }));
 
+  const setExcludeArt = (value: boolean) => {
+    update((prev) => ({ ...prev, exams: { ...prev.exams, excludeArt: value } }));
+    toast(value ? 'سيُستبعد منهج الفنية عند التوليد.' : 'ستُعاد الفنية عند التوليد.', 'ok');
+  };
+
+  const excludePe = () => {
+    update((prev) => ({ ...prev, exams: { ...prev.exams, excludePe: true } }));
+    toast('التربية البدنية مستبعدة من الاختبارات الفترية.', 'ok');
+  };
+
   const shareLookup = async () => {
     if (!data.exams.periodic.length) {
       toast('ولّد جدول الاختبارات الفترية أولًا.', 'warn');
@@ -110,6 +120,19 @@ export function ExamsView() {
               onChange={(e) => setStartDate(e.target.value)}
             />
           </label>
+          <label className="flex items-center gap-2 pb-2 text-[12.5px] font-semibold">
+            <input
+              type="checkbox"
+              className="size-4 accent-[var(--brand)]"
+              checked={data.exams.excludeArt ?? false}
+              onChange={(e) => setExcludeArt(e.target.checked)}
+            />
+            استبعاد التربية الفنية
+          </label>
+          <button className="btn btn-sm" onClick={excludePe}>
+            استبعاد البدنية
+          </button>
+          {data.exams.excludePe !== false && <span className="badge mb-1">البدنية مستبعدة</span>}
           {data.exams.startDate && (
             <p className="m-0 pb-2 text-[11.5px] text-[var(--muted)]">
               يبدأ {weekdayLabel(data.exams.startDate)} {hijriNumeric(data.exams.startDate)} — وتُحسب التواريخ التالية تلقائيًا (تُتخطى الجمعة والسبت).

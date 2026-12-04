@@ -278,7 +278,13 @@ export function normalizeData(input: SchoolData): SchoolData {
     covers: input.covers ?? [],
     admins: input.admins ?? [],
     supervisorWhatsapp: input.supervisorWhatsapp ?? '0555557308',
-    exams: input.exams ?? { periodic: [], official: [] },
+    exams: {
+      periodic: input.exams?.periodic ?? [],
+      official: input.exams?.official ?? [],
+      startDate: input.exams?.startDate,
+      excludeArt: input.exams?.excludeArt ?? false,
+      excludePe: input.exams?.excludePe ?? true,
+    },
     options: { ...DEFAULT_OPTIONS, ...(input.options ?? {}) },
   };
 }

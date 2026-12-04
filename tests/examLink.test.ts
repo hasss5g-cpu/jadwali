@@ -49,6 +49,9 @@ describe('رابط استعلام الاختبارات', () => {
   it('مسار ولي الأمر قصير جدًا', () => {
     const withDate = { ...data, exams: { ...data.exams, startDate: '2026-09-27' } };
     expect(examLookupPath(withDate)).toBe('#/exams?d=2026-09-27');
+    expect(examLookupPath({ ...withDate, exams: { ...withDate.exams, excludeArt: true } })).toBe(
+      '#/exams?d=2026-09-27&a=1',
+    );
     const withoutDate = { ...withDate, exams: { ...withDate.exams, startDate: undefined } };
     expect(examLookupPath(withoutDate)).toBe('#/exams');
   });
