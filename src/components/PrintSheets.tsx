@@ -194,16 +194,17 @@ export function AssignmentsSheet({ data }: { data: SchoolData }) {
 
 export function ExamsSheet({ data, kind }: { data: SchoolData; kind: 'periodic' | 'official' }) {
   const exams = kind === 'periodic' ? data.exams.periodic : data.exams.official;
-  const dates = examDates(data.exams.startDate, data.days);
+  const dates = examDates(data.exams.startDate, data.days, data.exams.startDay ?? 0);
+  const firstDate = dates.find(Boolean);
   return (
     <div>
       {kind === 'periodic' ? (
         <header style={{ textAlign: 'center', marginBottom: 10 }}>
           <h1 style={{ margin: 0, fontSize: 18 }}>جدول الاختبارات للفترة الثانية</h1>
           <p style={{ margin: '2px 0 0', fontSize: 11, color: '#475569' }}>{data.school} · {data.term}</p>
-          {dates[0] && (
+          {firstDate && (
             <p style={{ margin: '2px 0 0', fontSize: 10, color: '#64748b' }}>
-              يبدأ الاختبار {weekdayLabel(dates[0])} {hijri(dates[0])}
+              يبدأ الاختبار {weekdayLabel(firstDate)} {hijri(firstDate)}
             </p>
           )}
         </header>
@@ -595,6 +596,8 @@ export function AllTeachersSheet({ data }: { data: SchoolData }) {
     </>
   );
 }
+
+
 
 
 

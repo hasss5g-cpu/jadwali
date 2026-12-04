@@ -108,6 +108,8 @@ export interface ExamPlan {
   excludePe?: boolean;
   /** تثبيتات يدوية لاختبارات معينة. */
   pins?: ExamPin[];
+  /** أول يوم اختبار (0=الأحد ... 4=الخميس). */
+  startDay?: number;
 }
 
 export interface GenerationOptions {
@@ -222,5 +224,6 @@ export interface Violation {
   kind: 'teacher-clash' | 'class-clash' | 'room-clash' | 'pe-cap' | 'pe-last' | 'off-day' | 'out-of-range';
   message: string;
 }
+
 
 

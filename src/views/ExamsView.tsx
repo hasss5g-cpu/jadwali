@@ -12,7 +12,7 @@ export function ExamsView() {
   const { data, update, toast, print } = useStore();
   const [kind, setKind] = useState<ExamKind>('periodic');
   const exams = kind === 'periodic' ? data.exams.periodic : data.exams.official;
-  const dates = examDates(data.exams.startDate, data.days);
+  const dates = examDates(data.exams.startDate, data.days, data.exams.startDay ?? 0);
   const errors = useMemo(() => validateExams(data, exams), [data, exams]);
 
   const setStartDate = (value: string) =>
@@ -231,6 +231,7 @@ export function ExamsView() {
     </div>
   );
 }
+
 
 
 

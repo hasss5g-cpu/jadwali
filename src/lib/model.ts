@@ -285,6 +285,7 @@ export function normalizeData(input: SchoolData): SchoolData {
       excludeArt: input.exams?.excludeArt ?? false,
       excludePe: input.exams?.excludePe ?? true,
       pins: input.exams?.pins ?? [],
+      startDay: input.exams?.startDay ?? 0,
     },
     options: { ...DEFAULT_OPTIONS, ...(input.options ?? {}) },
   };
@@ -453,6 +454,7 @@ export function validate(data: SchoolData, lessons: Lesson[] = data.lessons): Vi
 
   return [...new Map(out.map((violation) => [violation.kind + '|' + violation.message, violation])).values()];
 }
+
 
 
 

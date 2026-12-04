@@ -59,13 +59,15 @@ describe('الانتظار والغطاء', () => {
 });
 
 describe('جدول الاختبارات', () => {
-  it('يولّد فترية بلا نشاط ولا تربية بدنية', () => {
+  it('يولّد فترية بالمواد الأربع فقط بدءًا من الاثنين', () => {
     const exams = generateExams(data, 'periodic');
     expect(validateExams(data, exams)).toEqual([]);
     const nameOf = (id: string) => data.subjects.find((s) => s.id === id)?.name ?? '';
-    expect(exams.some((e) => /نشاط/.test(nameOf(e.subjectId)))).toBe(false);
-    expect(exams.some((e) => /بدني/.test(nameOf(e.subjectId)))).toBe(false);
-    expect(exams).toHaveLength(233);
+    const allowed = [/رياضيات/, /علوم/, /إنجليز/, /لغتي/];
+    expect(exams.every((e) => allowed.some((re) => re.test(nameOf(e.subjectId))))).toBe(true);
+    expect(exams.some((e) => /نشاط|بدني/.test(nameOf(e.subjectId)))).toBe(false);
+    expect(exams.every((e) => e.day >= 1)).toBe(true);
+    expect(exams).toHaveLength(100);
   });
 
   it('الإنجليزية للأول متوسط 8 يوم الاثنين والرياضيات في يوم آخر', () => {
@@ -97,19 +99,7 @@ describe('جدول الاختبارات', () => {
     const mathExams = exams.filter((exam) => exam.subjectId === math.id);
     expect(mathExams.length).toBeGreaterThan(0);
     for (const exam of mathExams) {
-      if (!['c2-1', 'c2-8', 'c2-9'].includes(exam.classId) && (subjectCount.get(exam.classId)?.size ?? 0) <= 9) {
-        expect(perClassDay.get(`${exam.classId}:${exam.day}`)).toBe(1);
-      }
-    }
-  });
-
-  it('أحد الإنجليزية للثاني 1 و8 و9', () => {
-    const exams = data.exams.periodic;
-    const english = data.subjects.find((subject) => /إنجليز/.test(subject.name))!;
-    for (const classId of ['c2-1', 'c2-8', 'c2-9']) {
-      const sunday = exams.filter((exam) => exam.classId === classId && exam.day === 0);
-      expect(sunday).toHaveLength(1);
-      expect(sunday[0].subjectId).toBe(english.id);
+      expect(perClassDay.get(`${exam.classId}:${exam.day}`)).toBe(1);
     }
   });
 
@@ -122,16 +112,8 @@ describe('جدول الاختبارات', () => {
       counts.set(key, (counts.get(key) ?? 0) + 1);
     }
     expect(Math.max(...counts.values())).toBeLessThanOrEqual(2);
-    expect(exams).toHaveLength(233);
-  });
-
-  it('خيار استبعاد التربية الفنية', () => {
-    const withArt = generateExams(data, 'periodic');
-    const noArt = generateExams({ ...data, exams: { ...data.exams, excludeArt: true } }, 'periodic');
-    const nameOf = (id: string) => data.subjects.find((s) => s.id === id)?.name ?? '';
-    expect(withArt.some((exam) => /فني/.test(nameOf(exam.subjectId)))).toBe(true);
-    expect(noArt.some((exam) => /فني/.test(nameOf(exam.subjectId)))).toBe(false);
-    expect(noArt.length).toBeLessThan(withArt.length);
+    expect(exams.every((exam) => exam.day >= 1)).toBe(true);
+    expect(exams).toHaveLength(100);
   });
 
   it('كل اختبار فترة في نفس موعد حصة المادة الأسبوعية', () => {
@@ -164,7 +146,7 @@ describe('جدول الاختبارات', () => {
       heavyPerDay.set(key, (heavyPerDay.get(key) ?? 0) + 1);
     }
     expect([...heavyPerDay.values()].every((count) => count <= 1)).toBe(true);
-    expect(exams).toHaveLength(233);
+    expect(exams).toHaveLength(100);
   });
 
   it('الرسمية للمواد الأساسية فقط', () => {

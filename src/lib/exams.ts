@@ -1,6 +1,8 @@
 import type { ExamSlot, ID, SchoolData } from '../types';
 
 const CORE = [/لغتي/, /رياضيات/, /علوم/, /إنجليزي/, /إسلام/, /اجتماع/];
+/** مواد الاختبار الفتري المعتمدة حاليًا فقط. */
+const PERIODIC_SUBJECTS = [/رياضيات/, /علوم/, /إنجليز/, /لغتي/];
 /** مواد «علمية/صعبة»: لا يجتمع اثنان منها في يوم واحد. */
 const HEAVY = [/رياضيات/, /علوم/, /إنجليز/];
 /** مواد لا تُدرج في جدول اختبارات الفترات. */
@@ -9,11 +11,11 @@ const NOT_EXAMINED = [/نشاط/, /بدني/];
 export type ExamKind = 'periodic' | 'official';
 
 /** تواريخ أيام الاختبارات بدءًا من تاريخ البداية، مع تخطي الجمعة والسبت. */
-export function examDates(startDate: string | undefined, days: number): string[] {
+export function examDates(startDate: string | undefined, days: number, startDay = 0): string[] {
   if (!startDate) return [];
   const date = new Date(`${startDate}T12:00:00`);
   if (Number.isNaN(date.getTime())) return [];
-  const out: string[] = [];
+  const out: string[] = Array.from({ length: startDay }, () => '');
   while (out.length < days) {
     const weekday = date.getDay();
     if (weekday !== 5 && weekday !== 6) {
@@ -27,6 +29,7 @@ export function examDates(startDate: string | undefined, days: number): string[]
 
 /** اختبار الفترة في نفس موعد حصة المادة الأسبوعية للفصل (لا في حصص ثابتة). */
 function generatePeriodic(data: SchoolData): ExamSlot[] {
+  const firstDay = data.exams.startDay ?? 0;
   const assignmentById = new Map(data.assignments.map((a) => [a.id, a]));
   const subjectOf = (id: ID) => data.subjects.find((s) => s.id === id);
   const isActivity = (id: ID) => /نشاط/.test(subjectOf(id)?.name ?? '');
@@ -40,8 +43,8 @@ function generatePeriodic(data: SchoolData): ExamSlot[] {
     const items = [...new Set(data.assignments.filter((a) => a.classId === cls.id).map((a) => a.subjectId))]
       .filter((subjectId) => {
         const name = subjectOf(subjectId)?.name ?? '';
-        if (isActivity(subjectId)) return false;
-        if (isPhysical(subjectId)) return data.exams.excludePe === false;
+        if (isActivity(subjectId) || isPhysical(subjectId)) return false;
+        if (!PERIODIC_SUBJECTS.some((re) => re.test(name))) return false;
         if (/فني/.test(name) && data.exams.excludeArt) return false;
         return true;
       })
@@ -50,6 +53,7 @@ function generatePeriodic(data: SchoolData): ExamSlot[] {
         for (const lesson of data.lessons) {
           const assignment = assignmentById.get(lesson.assignmentId);
           if (!assignment || assignment.classId !== cls.id || assignment.subjectId !== subjectId) continue;
+          if (lesson.day < firstDay) continue;
           if (!slots.some((slot) => slot.day === lesson.day && slot.period === lesson.period)) {
             slots.push({ day: lesson.day, period: lesson.period });
           }
@@ -92,6 +96,7 @@ function generatePeriodic(data: SchoolData): ExamSlot[] {
         const item = ordered[index];
         const options = item.slots
           .filter((slot) => {
+            if (slot.day < firstDay) return false;
             if (used.has(`${slot.day}:${slot.period}`)) return false;
             if (item.pinDay !== undefined && slot.day !== item.pinDay) return false;
             if (reserved && mathDays.has(slot.day)) return false;
@@ -133,7 +138,7 @@ function generatePeriodic(data: SchoolData): ExamSlot[] {
       let picked = assigned.get(item.subjectId) ?? null;
       // احتياط نادر: أي موعد متاح ضمن حد اليوم وحرية المعلم.
       if (!picked) {
-        for (let day = 0; day < data.days && !picked; day++) {
+        for (let day = firstDay; day < data.days && !picked; day++) {
           for (let period = 0; period < data.periods && !picked; period++) {
             if (
               (dayCount.get(day) ?? 0) < perDay &&
@@ -255,6 +260,7 @@ export function validateExams(data: SchoolData, exams: ExamSlot[]): string[] {
   }
   return [...new Set(errors)];
 }
+
 
 
 

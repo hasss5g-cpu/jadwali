@@ -27,7 +27,7 @@ export function buildExamPayload(data: SchoolData, exams: ExamSlot[]): ExamPaylo
       .map((exam) => [subjectIndex.get(exam.subjectId) ?? 0, exam.day, exam.period] as [number, number, number]);
     if (own.length) classes.push({ name: cls.name, exams: own });
   }
-  return { subjects, classes, dates: examDates(data.exams.startDate, data.days) };
+  return { subjects, classes, dates: examDates(data.exams.startDate, data.days, data.exams.startDay ?? 0) };
 }
 
 function toBase64(text: string): string {
@@ -200,6 +200,7 @@ export function examLookupPath(data: SchoolData): string {
   if (data.exams.startDate) params.set('d', data.exams.startDate);
   if (data.exams.excludeArt) params.set('a', '1');
   if (data.exams.excludePe === false) params.set('p', '1');
+  if (data.exams.startDate && (data.exams.startDay ?? 0) > 0) params.set('s', String(data.exams.startDay));
   const query = params.toString();
   return `#/exams${query ? `?${query}` : ''}`;
 }
@@ -207,4 +208,6 @@ export function examLookupPath(data: SchoolData): string {
 export function examLookupUrl(data: SchoolData): string {
   return `${window.location.origin}${window.location.pathname}${examLookupPath(data)}`;
 }
+
+
 

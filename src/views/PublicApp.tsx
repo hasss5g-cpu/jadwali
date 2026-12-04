@@ -145,6 +145,7 @@ export function PublicApp() {
           code={code}
           excludeArt={search.get('a') === '1'}
           includePe={search.get('p') === '1'}
+          startDay={search.get('s') ? Number(search.get('s')) : undefined}
         />
       </Shell>
     );
@@ -242,6 +243,7 @@ export function PublicApp() {
     </Shell>
   );
 }
+
 
 
 

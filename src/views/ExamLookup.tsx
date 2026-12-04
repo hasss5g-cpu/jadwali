@@ -13,13 +13,16 @@ export function ExamLookup({
   code,
   excludeArt = false,
   includePe = false,
+  startDay: startDayProp,
 }: {
   data: SchoolData;
   payload: ExamPayload | null;
   code?: string;
   excludeArt?: boolean;
   includePe?: boolean;
+  startDay?: number;
 }) {
+  const startDay = startDayProp ?? data.exams.startDay ?? 0;
   const isDate = /^\d{4}-\d{2}-\d{2}$/.test(code ?? '');
   const [decoded, setDecoded] = useState<ExamPayload | null>(payload);
   useEffect(() => {
@@ -84,7 +87,7 @@ export function ExamLookup({
     window.requestAnimationFrame(() => tableRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   };
   const active = classes.find((cls) => cls.name === className) ?? classes[0];
-  const dates = effective?.dates?.length ? effective.dates : examDates(isDate ? code : data.exams.startDate, data.days);
+  const dates = effective?.dates?.length ? effective.dates : examDates(isDate ? code : data.exams.startDate, data.days, startDay);
   const byDay = new Map<number, [number, number][]>();
   for (const [subjectIndex, day, period] of active?.exams ?? []) {
     const list = byDay.get(day) ?? [];
@@ -160,6 +163,7 @@ export function ExamLookup({
     </div>
   );
 }
+
 
 
 
