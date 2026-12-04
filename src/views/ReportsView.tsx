@@ -215,7 +215,7 @@ export function ReportsView() {
             (examKind === 'periodic' ? data.exams.periodic : data.exams.official).length === 0
           }
           onPrint={() =>
-            pad(examKind === 'periodic' ? 'جدول الاختبارات الفترية' : 'جدول الاختبارات الرسمية', <ExamsSheet data={data} kind={examKind} />)
+            pad(examKind === 'periodic' ? 'جدول الاختبارات للفترة الثانية' : 'جدول الاختبارات الرسمية', <ExamsSheet data={data} kind={examKind} />)
           }
         />
 
@@ -263,3 +263,4 @@ export function ReportsView() {
     </div>
   );
 }
+

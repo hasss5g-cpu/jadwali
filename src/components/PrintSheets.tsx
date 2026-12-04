@@ -1,7 +1,7 @@
 import type { Cover, SchoolData } from '../types';
 import { DAY_NAMES, className, classPeriodTimes, lessonTeacherId, personName, subjectName, teacherMetrics, teacherName, validate } from '../lib/model';
 import { examDates } from '../lib/exams';
-import { hijri, hijriNumeric, numberAr, periodTimes, today } from '../lib/utils';
+import { hijri, hijriNumeric, numberAr, periodTimes, today, weekdayLabel } from '../lib/utils';
 import { FitToPage, MasterTable, masterTitle, type MasterMode } from './MasterTable';
 
 export function SheetHead({ title, subtitle }: { title: string; subtitle?: string }) {
@@ -197,10 +197,19 @@ export function ExamsSheet({ data, kind }: { data: SchoolData; kind: 'periodic' 
   const dates = examDates(data.exams.startDate, data.days);
   return (
     <div>
-      <SheetHead
-        title={kind === 'periodic' ? 'جدول الاختبارات الفترية' : 'جدول الاختبارات الرسمية'}
-        subtitle={`${data.school} · ${data.term}`}
-      />
+      {kind === 'periodic' ? (
+        <header style={{ textAlign: 'center', marginBottom: 10 }}>
+          <h1 style={{ margin: 0, fontSize: 18 }}>جدول الاختبارات للفترة الثانية</h1>
+          <p style={{ margin: '2px 0 0', fontSize: 11, color: '#475569' }}>{data.school} · {data.term}</p>
+          {dates[0] && (
+            <p style={{ margin: '2px 0 0', fontSize: 10, color: '#64748b' }}>
+              يبدأ الاختبار {weekdayLabel(dates[0])} {hijri(dates[0])}
+            </p>
+          )}
+        </header>
+      ) : (
+        <SheetHead title="جدول الاختبارات الرسمية" subtitle={`${data.school} · ${data.term}`} />
+      )}
       <table>
         <thead>
           <tr>

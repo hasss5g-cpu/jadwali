@@ -91,7 +91,7 @@ export function ExamsView() {
               className="btn btn-sm"
               disabled={!exams.length}
               onClick={() =>
-                print(kind === 'periodic' ? 'جدول الاختبارات الفترية' : 'جدول الاختبارات الرسمية', <ExamsSheet data={data} kind={kind} />, {
+                print(kind === 'periodic' ? 'جدول الاختبارات للفترة الثانية' : 'جدول الاختبارات الرسمية', <ExamsSheet data={data} kind={kind} />, {
                   orientation: 'portrait',
                   size: 'A4',
                   compact: true,
@@ -231,6 +231,7 @@ export function ExamsView() {
     </div>
   );
 }
+
 
 
 
