@@ -153,9 +153,11 @@ export function PrintOverlay() {
         data-size={size}
         data-compact={options.compact ? 'true' : 'false'}
         data-edge={options.edge ? 'true' : 'false'}
+        data-tight={options.tight ? 'true' : 'false'}
       >
         {printDoc.content}
       </div>
     </div>
   );
 }
+

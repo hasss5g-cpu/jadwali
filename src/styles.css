@@ -709,6 +709,11 @@ body {
     margin: 10mm;
   }
 
+  @page p-a4-tight {
+    size: A4 portrait;
+    margin: 4mm 6mm 6mm 6mm;
+  }
+
   @page l-a4 {
     size: A4 landscape;
     margin: 8mm;
@@ -739,6 +744,18 @@ body {
 
   .print-sheet[data-orientation='portrait'][data-size='A4'] {
     page: p-a4;
+  }
+
+  .print-sheet[data-tight='true'][data-orientation='portrait'][data-size='A4'] {
+    page: p-a4-tight;
+  }
+
+  .print-sheet[data-tight='true'] header {
+    margin-bottom: 4px !important;
+  }
+
+  .print-sheet[data-tight='true'] h1 {
+    font-size: 15px !important;
   }
 
   .print-sheet[data-orientation='landscape'][data-size='A4'] {
@@ -783,6 +800,7 @@ body {
     font-size: 11px;
   }
 }
+
 
 
 

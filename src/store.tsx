@@ -21,6 +21,8 @@ export interface PrintOptions {
   orientation?: 'portrait' | 'landscape';
   size?: 'A4' | 'A3';
   compact?: boolean;
+  /** هامش علوي ضيق جدًا (لجدول في صفحة واحدة). */
+  tight?: boolean;
   /** بلا هوامش داخلية (لجداول تملأ الصفحة بالكامل). */
   edge?: boolean;
 }
@@ -154,3 +156,4 @@ export function useSchool() {
   const { data } = useStore();
   return data;
 }
+

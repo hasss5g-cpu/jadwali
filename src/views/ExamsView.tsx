@@ -80,7 +80,14 @@ export function ExamsView() {
             <button
               className="btn btn-sm"
               disabled={!exams.length}
-              onClick={() => print(kind === 'periodic' ? 'جدول الاختبارات الفترية' : 'جدول الاختبارات الرسمية', <ExamsSheet data={data} kind={kind} />)}
+              onClick={() =>
+                print(kind === 'periodic' ? 'جدول الاختبارات الفترية' : 'جدول الاختبارات الرسمية', <ExamsSheet data={data} kind={kind} />, {
+                  orientation: 'portrait',
+                  size: 'A4',
+                  compact: true,
+                  tight: true,
+                })
+              }
             >
               <Icon name="printer" size={15} /> طباعة
             </button>
