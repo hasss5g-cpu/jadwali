@@ -1,5 +1,4 @@
 import type { ExamSlot, ID, SchoolData } from '../types';
-import { gradeOf } from './model';
 
 const CORE = [/لغتي/, /رياضيات/, /علوم/, /إنجليزي/, /إسلام/, /اجتماع/];
 /** مواد «علمية/صعبة»: لا يجتمع اثنان منها في يوم واحد. */
@@ -39,9 +38,8 @@ function generatePeriodic(data: SchoolData): ExamSlot[] {
 
   const classes = [...data.classes].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
   for (const cls of classes) {
-    const grade = gradeOf(cls.name) ?? 1;
     const items = [...new Set(data.assignments.filter((a) => a.classId === cls.id).map((a) => a.subjectId))]
-      .filter((subjectId) => !isActivity(subjectId) && (!isPhysical(subjectId) || grade !== 3))
+      .filter((subjectId) => !isActivity(subjectId) && !isPhysical(subjectId))
       .map((subjectId) => {
         const slots: { day: number; period: number }[] = [];
         for (const lesson of data.lessons) {
@@ -214,5 +212,7 @@ export function validateExams(data: SchoolData, exams: ExamSlot[]): string[] {
   }
   return [...new Set(errors)];
 }
+
+
 
 

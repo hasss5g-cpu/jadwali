@@ -59,19 +59,13 @@ describe('الانتظار والغطاء', () => {
 });
 
 describe('جدول الاختبارات', () => {
-  it('يولّد فترية: بلا نشاط، والبدنية للأول والثاني فقط', () => {
+  it('يولّد فترية بلا نشاط ولا تربية بدنية', () => {
     const exams = generateExams(data, 'periodic');
     expect(validateExams(data, exams)).toEqual([]);
     const nameOf = (id: string) => data.subjects.find((s) => s.id === id)?.name ?? '';
     expect(exams.some((e) => /نشاط/.test(nameOf(e.subjectId)))).toBe(false);
-    const pe = data.subjects.find((s) => /بدني/.test(s.name))!;
-    const peExams = exams.filter((e) => e.subjectId === pe.id);
-    expect(peExams.length).toBeGreaterThan(0);
-    for (const exam of peExams) {
-      const cls = data.classes.find((c) => c.id === exam.classId)!;
-      expect(/الثالث/.test(cls.name)).toBe(false);
-    }
-    expect(exams).toHaveLength(250);
+    expect(exams.some((e) => /بدني/.test(nameOf(e.subjectId)))).toBe(false);
+    expect(exams).toHaveLength(233);
   });
 
   it('كل اختبار فترة في نفس موعد حصة المادة الأسبوعية', () => {
@@ -97,7 +91,7 @@ describe('جدول الاختبارات', () => {
       heavyPerDay.set(key, (heavyPerDay.get(key) ?? 0) + 1);
     }
     expect([...heavyPerDay.values()].every((count) => count <= 1)).toBe(true);
-    expect(exams).toHaveLength(250);
+    expect(exams).toHaveLength(233);
   });
 
   it('الرسمية للمواد الأساسية فقط', () => {
@@ -109,4 +103,6 @@ describe('جدول الاختبارات', () => {
     expect(names.every((n) => /لغتي|رياضيات|علوم|إنجليزي|إسلام|اجتماع/.test(n))).toBe(true);
   });
 });
+
+
 
