@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { SchoolData } from '../types';
 import { DAY_NAMES } from '../lib/model';
 import { examDates, generateExams } from '../lib/exams';
@@ -45,7 +45,28 @@ export function ExamLookup({ data, payload, code }: { data: SchoolData; payload:
       }))
       .filter((cls) => cls.exams.length);
 
-  const [className, setClassName] = useState(classes[0]?.name ?? '');
+  const initialClass = (() => {
+    const query = window.location.hash.split('?')[1] ?? '';
+    return new URLSearchParams(query).get('c');
+  })();
+  const [className, setClassName] = useState(
+    initialClass && classes.some((cls) => cls.name === initialClass) ? initialClass : (classes[0]?.name ?? ''),
+  );
+  const tableRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (className && classes.some((cls) => cls.name === className)) return;
+    setClassName(classes[0]?.name ?? '');
+  }, [classes, className]);
+  const chooseClass = (name: string) => {
+    setClassName(name);
+    const url = new URL(window.location.href);
+    const [path, query = ''] = url.hash.split('?');
+    const params = new URLSearchParams(query);
+    params.set('c', name);
+    url.hash = `${path}?${params.toString()}`;
+    window.history.replaceState(null, '', url);
+    window.requestAnimationFrame(() => tableRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
   const active = classes.find((cls) => cls.name === className) ?? classes[0];
   const dates = effective?.dates?.length ? effective.dates : examDates(isDate ? code : data.exams.startDate, data.days);
   const byDay = new Map<number, [number, number][]>();
@@ -60,7 +81,12 @@ export function ExamLookup({ data, payload, code }: { data: SchoolData; payload:
     <div className="grid gap-3">
       <div className="card p-4">
         <label className="label">اختر فصل الطالب</label>
-        <select className="select max-w-sm" value={active?.name ?? ''} onChange={(e) => setClassName(e.target.value)}>
+        <select
+          className="select max-w-sm"
+          value={active?.name ?? ''}
+          onChange={(e) => chooseClass(e.target.value)}
+          onInput={(e) => chooseClass((e.target as HTMLSelectElement).value)}
+        >
           {classes.map((cls) => (
             <option key={cls.name} value={cls.name}>
               {cls.name}
@@ -74,7 +100,7 @@ export function ExamLookup({ data, payload, code }: { data: SchoolData; payload:
           <p className="m-0 text-[13px] text-[var(--muted)]">لم يُنشأ جدول اختبارات فترية بعد.</p>
         </div>
       ) : (
-        <div className="card overflow-hidden">
+        <div className="card overflow-hidden" ref={tableRef}>
           <div className="flex items-center justify-between border-b border-[var(--line)] px-3 py-2">
             <p className="m-0 text-[14px] font-extrabold">اختبارات {active.name}</p>
             <button className="btn btn-sm no-print" onClick={() => window.print()}>
