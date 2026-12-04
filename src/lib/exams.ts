@@ -69,44 +69,65 @@ function generatePeriodic(data: SchoolData): ExamSlot[] {
         a.slots.length - b.slots.length ||
         (subjectOf(a.subjectId)?.name ?? '').localeCompare(subjectOf(b.subjectId)?.name ?? '', 'ar'),
     );
-    const assigned = new Map<ID, { day: number; period: number }>();
-    const used = new Set<string>();
-    const dayCount = new Map<number, number>();
-    const dayHeavy = new Map<number, number>();
-    const mathDays = new Set<number>();
-    const perDay = ordered.length > 9 ? 3 : 2;
+    const perDay = 2;
 
-    const dfs = (index: number): boolean => {
-      if (index === ordered.length) return true;
-      const item = ordered[index];
-      const options = item.slots
-        .filter(
-          (slot) =>
-            !used.has(`${slot.day}:${slot.period}`) &&
-            (item.pinDay === undefined || slot.day === item.pinDay) &&
-            !mathDays.has(slot.day) &&
-            (item.math
-              ? (dayCount.get(slot.day) ?? 0) === 0
-              : (dayCount.get(slot.day) ?? 0) < perDay) &&
-            (!item.heavy || (dayHeavy.get(slot.day) ?? 0) === 0),
-        )
-        .sort((a, b) => (dayCount.get(a.day) ?? 0) - (dayCount.get(b.day) ?? 0) || a.day - b.day || a.period - b.period);
-      for (const slot of options) {
-        used.add(`${slot.day}:${slot.period}`);
-        dayCount.set(slot.day, (dayCount.get(slot.day) ?? 0) + 1);
-        if (item.heavy) dayHeavy.set(slot.day, (dayHeavy.get(slot.day) ?? 0) + 1);
-        if (item.math) mathDays.add(slot.day);
-        assigned.set(item.subjectId, slot);
-        if (dfs(index + 1)) return true;
-        assigned.delete(item.subjectId);
-        used.delete(`${slot.day}:${slot.period}`);
-        dayCount.set(slot.day, (dayCount.get(slot.day) ?? 0) - 1);
-        if (item.heavy) dayHeavy.set(slot.day, (dayHeavy.get(slot.day) ?? 0) - 1);
-        if (item.math) mathDays.delete(slot.day);
-      }
-      return false;
+    interface Solution {
+      assigned: Map<ID, { day: number; period: number }>;
+      used: Set<string>;
+      dayCount: Map<number, number>;
+      dayHeavy: Map<number, number>;
+      mathDays: Set<number>;
+      reserved: boolean;
+    }
+
+    const solve = (reserved: boolean): Solution | null => {
+      const assigned = new Map<ID, { day: number; period: number }>();
+      const used = new Set<string>();
+      const dayCount = new Map<number, number>();
+      const dayHeavy = new Map<number, number>();
+      const mathDays = new Set<number>();
+
+      const dfs = (index: number): boolean => {
+        if (index === ordered.length) return true;
+        const item = ordered[index];
+        const options = item.slots
+          .filter((slot) => {
+            if (used.has(`${slot.day}:${slot.period}`)) return false;
+            if (item.pinDay !== undefined && slot.day !== item.pinDay) return false;
+            if (reserved && mathDays.has(slot.day)) return false;
+            if (reserved && item.math && (dayCount.get(slot.day) ?? 0) !== 0) return false;
+            if ((dayCount.get(slot.day) ?? 0) >= perDay) return false;
+            if (item.heavy && (dayHeavy.get(slot.day) ?? 0) > 0) return false;
+            return true;
+          })
+          .sort((a, b) => (dayCount.get(a.day) ?? 0) - (dayCount.get(b.day) ?? 0) || a.day - b.day || a.period - b.period);
+        for (const slot of options) {
+          used.add(`${slot.day}:${slot.period}`);
+          dayCount.set(slot.day, (dayCount.get(slot.day) ?? 0) + 1);
+          if (item.heavy) dayHeavy.set(slot.day, (dayHeavy.get(slot.day) ?? 0) + 1);
+          if (reserved && item.math) mathDays.add(slot.day);
+          assigned.set(item.subjectId, slot);
+          if (dfs(index + 1)) return true;
+          assigned.delete(item.subjectId);
+          used.delete(`${slot.day}:${slot.period}`);
+          dayCount.set(slot.day, (dayCount.get(slot.day) ?? 0) - 1);
+          if (item.heavy) dayHeavy.set(slot.day, (dayHeavy.get(slot.day) ?? 0) - 1);
+          if (reserved && item.math) mathDays.delete(slot.day);
+        }
+        return false;
+      };
+
+      return dfs(0) ? { assigned, used, dayCount, dayHeavy, mathDays, reserved } : null;
     };
-    dfs(0);
+
+    // تُفضَّل الرياضيات في يوم مستقل، وإن تعذّر ذلك (فصل بمواد أكثر من سعة الأيام) يبقى حد مادتين.
+    const solution = solve(true) ?? solve(false);
+    const assigned = solution?.assigned ?? new Map<ID, { day: number; period: number }>();
+    const used = solution?.used ?? new Set<string>();
+    const dayCount = solution?.dayCount ?? new Map<number, number>();
+    const dayHeavy = solution?.dayHeavy ?? new Map<number, number>();
+    const mathDays = solution?.mathDays ?? new Set<number>();
+    const reserved = solution?.reserved ?? false;
 
     for (const item of ordered) {
       let picked = assigned.get(item.subjectId) ?? null;
@@ -115,9 +136,10 @@ function generatePeriodic(data: SchoolData): ExamSlot[] {
         for (let day = 0; day < data.days && !picked; day++) {
           for (let period = 0; period < data.periods && !picked; period++) {
             if (
-              !mathDays.has(day) &&
-              (item.math ? (dayCount.get(day) ?? 0) === 0 : (dayCount.get(day) ?? 0) < perDay) &&
+              (dayCount.get(day) ?? 0) < perDay &&
               !used.has(`${day}:${period}`) &&
+              (!reserved || !mathDays.has(day)) &&
+              (!reserved || !item.math || (dayCount.get(day) ?? 0) === 0) &&
               (!item.heavy || (dayHeavy.get(day) ?? 0) === 0) &&
               !teacherBusy.has(`${item.teacherId}:${day}:${period}`)
             ) {
@@ -131,7 +153,7 @@ function generatePeriodic(data: SchoolData): ExamSlot[] {
         used.add(`${picked.day}:${picked.period}`);
         dayCount.set(picked.day, (dayCount.get(picked.day) ?? 0) + 1);
         if (item.heavy) dayHeavy.set(picked.day, (dayHeavy.get(picked.day) ?? 0) + 1);
-        if (item.math) mathDays.add(picked.day);
+        if (reserved && item.math) mathDays.add(picked.day);
       }
       out.push({ classId: cls.id, subjectId: item.subjectId, day: picked.day, period: picked.period });
       teacherBusy.add(`${item.teacherId}:${picked.day}:${picked.period}`);
@@ -229,10 +251,11 @@ export function validateExams(data: SchoolData, exams: ExamSlot[]): string[] {
     const dk = `${exam.classId}:${exam.day}`;
     const n = (classDay.get(dk) ?? 0) + 1;
     classDay.set(dk, n);
-    if (n > 3) errors.push(`أكثر من ثلاثة اختبارات في يوم واحد للفصل ${exam.classId}`);
+    if (n > 2) errors.push(`أكثر من اختبارين في يوم واحد للفصل ${exam.classId}`);
   }
   return [...new Set(errors)];
 }
+
 
 
 

@@ -68,7 +68,7 @@ describe('جدول الاختبارات', () => {
     expect(exams).toHaveLength(233);
   });
 
-  it('الإنجليزية للأول متوسط 8 يوم الاثنين والرياضيات في يوم آخر مستقل', () => {
+  it('الإنجليزية للأول متوسط 8 يوم الاثنين والرياضيات في يوم آخر', () => {
     const exams = generateExams(data, 'periodic');
     const english = data.subjects.find((subject) => /إنجليز/.test(subject.name))!;
     const math = data.subjects.find((subject) => /رياضيات/.test(subject.name))!;
@@ -76,10 +76,9 @@ describe('جدول الاختبارات', () => {
     const mathExam = exams.find((exam) => exam.classId === 'c1-8' && exam.subjectId === math.id);
     expect(englishExam?.day).toBe(1);
     expect(mathExam?.day).not.toBe(1);
-    expect(exams.filter((exam) => exam.classId === 'c1-8' && exam.day === mathExam!.day)).toHaveLength(1);
   });
 
-  it('الرياضيات في يوم مستقل بلا أي اختبار آخر', () => {
+  it('لا يزيد اليوم عن مادتين، والرياضيات منفردة حيث تتسع الأيام', () => {
     const exams = generateExams(data, 'periodic');
     const math = data.subjects.find((subject) => /رياضيات/.test(subject.name))!;
     const perClassDay = new Map<string, number>();
@@ -87,10 +86,20 @@ describe('جدول الاختبارات', () => {
       const key = `${exam.classId}:${exam.day}`;
       perClassDay.set(key, (perClassDay.get(key) ?? 0) + 1);
     }
+    expect([...perClassDay.values()].every((count) => count <= 2)).toBe(true);
+
+    const subjectCount = new Map<string, Set<string>>();
+    for (const exam of exams) {
+      const set = subjectCount.get(exam.classId) ?? new Set<string>();
+      set.add(exam.subjectId);
+      subjectCount.set(exam.classId, set);
+    }
     const mathExams = exams.filter((exam) => exam.subjectId === math.id);
     expect(mathExams.length).toBeGreaterThan(0);
     for (const exam of mathExams) {
-      expect(perClassDay.get(`${exam.classId}:${exam.day}`)).toBe(1);
+      if ((subjectCount.get(exam.classId)?.size ?? 0) <= 9) {
+        expect(perClassDay.get(`${exam.classId}:${exam.day}`)).toBe(1);
+      }
     }
   });
 

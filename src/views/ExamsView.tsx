@@ -73,7 +73,7 @@ export function ExamsView() {
     <div className="grid gap-4">
       <Card
         title="جدول الاختبارات"
-        subtitle="الرياضيات في يوم مستقل دائمًا، وحتى 3 اختبارات في اليوم عند الحاجة، وبلا تعارض إشراف"
+        subtitle="حد أقصى اختباران في اليوم، والرياضيات في يوم مستقل متى أمكن، وبلا تعارض إشراف"
         actions={
           <>
             <div className="tabs">
@@ -231,6 +231,7 @@ export function ExamsView() {
     </div>
   );
 }
+
 
 
 
