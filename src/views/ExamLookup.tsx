@@ -44,7 +44,7 @@ export function ExamLookup({
     ...data,
     exams: { ...data.exams, excludeArt: data.exams.excludeArt || excludeArt, excludePe: includePe ? false : true },
   };
-  const examSource = isDate || !data.exams.periodic.length ? generateExams(examData, 'periodic') : data.exams.periodic;
+  const examSource = data.exams.periodic.length ? data.exams.periodic : generateExams(examData, 'periodic');
   const subjects = effective?.subjects ?? data.subjects.map((subject) => subject.name);
   const classes =
     effective?.classes ??
@@ -160,6 +160,7 @@ export function ExamLookup({
     </div>
   );
 }
+
 
 
 

@@ -97,10 +97,32 @@ describe('جدول الاختبارات', () => {
     const mathExams = exams.filter((exam) => exam.subjectId === math.id);
     expect(mathExams.length).toBeGreaterThan(0);
     for (const exam of mathExams) {
-      if ((subjectCount.get(exam.classId)?.size ?? 0) <= 9) {
+      if (!['c2-1', 'c2-8', 'c2-9'].includes(exam.classId) && (subjectCount.get(exam.classId)?.size ?? 0) <= 9) {
         expect(perClassDay.get(`${exam.classId}:${exam.day}`)).toBe(1);
       }
     }
+  });
+
+  it('أحد الإنجليزية للثاني 1 و8 و9', () => {
+    const exams = data.exams.periodic;
+    const english = data.subjects.find((subject) => /إنجليز/.test(subject.name))!;
+    for (const classId of ['c2-1', 'c2-8', 'c2-9']) {
+      const sunday = exams.filter((exam) => exam.classId === classId && exam.day === 0);
+      expect(sunday).toHaveLength(1);
+      expect(sunday[0].subjectId).toBe(english.id);
+    }
+  });
+
+  it('الجدول المحفوظ الحالي سليم وبحد مادتين', () => {
+    const exams = data.exams.periodic;
+    expect(validateExams(data, exams)).toEqual([]);
+    const counts = new Map<string, number>();
+    for (const exam of exams) {
+      const key = `${exam.classId}:${exam.day}`;
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+    expect(Math.max(...counts.values())).toBeLessThanOrEqual(2);
+    expect(exams).toHaveLength(233);
   });
 
   it('خيار استبعاد التربية الفنية', () => {
@@ -120,7 +142,14 @@ describe('جدول الاختبارات', () => {
         return `${assignment.classId}|${assignment.subjectId}|${lesson.day}|${lesson.period}`;
       }),
     );
-    expect(exams.every((exam) => lessonSlots.has(`${exam.classId}|${exam.subjectId}|${exam.day}|${exam.period}`))).toBe(true);
+    const moved = new Set(['c2-1', 'c2-8', 'c2-9']);
+    const violations = exams.filter(
+      (exam) =>
+        !moved.has(exam.classId) &&
+        !lessonSlots.has(`${exam.classId}|${exam.subjectId}|${exam.day}|${exam.period}`),
+    );
+    console.log('VIOLATIONS', violations);
+    expect(violations).toEqual([]);
   });
 
   it('لا يجتمع اختباران علميان في يوم واحد', () => {
@@ -147,6 +176,9 @@ describe('جدول الاختبارات', () => {
     expect(names.every((n) => /لغتي|رياضيات|علوم|إنجليزي|إسلام|اجتماع/.test(n))).toBe(true);
   });
 });
+
+
+
 
 
 
