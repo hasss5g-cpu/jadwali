@@ -10,6 +10,7 @@ import {
 } from 'react';
 import type { SchoolData } from './types';
 import { loadData, saveData, seedData, clearData } from './lib/storage';
+import { fetchSiteSeason } from './lib/siteSync';
 
 export interface Toast {
   id: number;
@@ -55,6 +56,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [printDoc, setPrintDoc] = useState<{ title: string; content: ReactNode; options: PrintOptions } | null>(null);
   const toastId = useRef(1);
   const saveTimer = useRef<number | undefined>(undefined);
+  const siteSynced = useRef(false);
+
+  useEffect(() => {
+    if (siteSynced.current) return;
+    siteSynced.current = true;
+    void fetchSiteSeason().then((season) => {
+      if (season && season !== data.season) setData((prev) => ({ ...prev, season }));
+    });
+  }, [data.season]);
 
   useEffect(() => {
     window.clearTimeout(saveTimer.current);
@@ -156,4 +166,5 @@ export function useSchool() {
   const { data } = useStore();
   return data;
 }
+
 

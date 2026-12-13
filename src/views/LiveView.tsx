@@ -16,6 +16,8 @@ export interface LiveClass {
   time?: string;
   subject?: string;
   teacher?: string;
+  /** جوال المعلم للاتصال المباشر. */
+  teacherPhone?: string;
   /** المعلم غائب اليوم. */
   absent?: boolean;
   /** اسم البديل إن وُجد انتظار مسجّل لهذه الحصة. */
@@ -92,6 +94,7 @@ export function liveSnapshot(data: SchoolData, when: Date = new Date()): LiveSna
           time: times[index],
           subject: assignment ? subjectName(data, assignment.subjectId) : '—',
           teacher: lesson ? teacherName(data, lessonTeacher) : '—',
+          teacherPhone: lesson ? data.teachers.find((t) => t.id === lessonTeacher)?.phone : undefined,
           absent: isAbsent,
           substitute: isAbsent ? (substituteId ? personName(data, substituteId) : null) : undefined,
           startRel: from,
@@ -174,9 +177,19 @@ function LiveRow({ item, code }: { item: LiveClass; code: string }) {
       {item.state === 'lesson' ? (
         <>
           <span className="min-w-0 flex-1 truncate">
-            <span className={`font-bold ${item.absent ? 'text-[var(--danger)]' : 'text-[var(--brand)]'}`}>
-              {item.teacher}
-            </span>
+            {item.teacherPhone ? (
+              <a
+                href={`tel:${item.teacherPhone.replace(/[^0-9+]/g, '')}`}
+                className={`font-bold underline decoration-dotted underline-offset-2 ${item.absent ? 'text-[var(--danger)]' : 'text-[var(--brand)]'}`}
+                title={`اتصال ${item.teacherPhone}`}
+              >
+                {item.teacher}
+              </a>
+            ) : (
+              <span className={`font-bold ${item.absent ? 'text-[var(--danger)]' : 'text-[var(--brand)]'}`}>
+                {item.teacher}
+              </span>
+            )}
             {item.absent && (
               <span className="mx-1 rounded bg-red-50 px-1 py-0.5 text-[9.5px] font-bold text-[var(--danger)]">غائب</span>
             )}
@@ -329,6 +342,7 @@ export function LiveView() {
   const { data } = useStore();
   return <LiveBoard data={data} />;
 }
+
 
 
 

@@ -19,6 +19,8 @@ export interface Teacher {
   codeHash?: string;
   /** معفى من حصص الانتظار: لا يظهر كبديل في التوزيع. */
   exemptCoverage?: boolean;
+  /** رقم جوال المعلم للاتصال المباشر من الجدول لايف. */
+  phone?: string;
 }
 
 export interface SchoolClass {
@@ -224,6 +226,7 @@ export interface Violation {
   kind: 'teacher-clash' | 'class-clash' | 'room-clash' | 'pe-cap' | 'pe-last' | 'off-day' | 'out-of-range';
   message: string;
 }
+
 
 
 

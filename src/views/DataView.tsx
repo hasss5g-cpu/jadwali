@@ -4,6 +4,7 @@ import type { SchoolData, Season } from '../types';
 import { DAY_SHORT, DEFAULT_BREAKS, DEFAULT_GRADE_BREAK, gradeOf, seasonStart } from '../lib/model';
 import { download, numberAr, sha256, uid } from '../lib/utils';
 import { Card, Field } from '../components/ui';
+import { publishSeason } from '../lib/siteSync';
 import { Icon } from '../components/Icon';
 import { normalizeData } from '../lib/model';
 import { AssignmentsView } from './AssignmentsView';
@@ -14,6 +15,20 @@ type Tab = SettingsTab;
 export function DataView({ initialTab }: { initialTab?: SettingsTab }) {
   const { data, update, replace, reset, toast } = useStore();
   const [tab, setTab] = useState<Tab>(initialTab ?? 'general');
+  const [token, setToken] = useState(() => localStorage.getItem('jadwali:github-token') ?? '');
+  const [publishing, setPublishing] = useState(false);
+
+  const publishCurrentSeason = async () => {
+    setPublishing(true);
+    try {
+      await publishSeason(data.season ?? 'summer', token);
+      toast('تم حفظ الموسم في ملف الموقع — سيُحدَّث الموقع تلقائيًا خلال دقيقة.', 'ok');
+    } catch (error) {
+      toast(error instanceof Error ? error.message : 'تعذّر النشر.', 'error');
+    } finally {
+      setPublishing(false);
+    }
+  };
 
   useEffect(() => {
     if (initialTab) setTab(initialTab);
@@ -141,6 +156,26 @@ export function DataView({ initialTab }: { initialTab?: SettingsTab }) {
                 <option value="winter">شتوي — يبدأ ٧:٣٠</option>
               </select>
             </Field>
+            <Field label="حفظ الموسم في الموقع (رمز GitHub)">
+              <div className="flex flex-wrap gap-2">
+                <input
+                  className="input flex-1"
+                  type="password"
+                  placeholder="github_pat_..."
+                  value={token}
+                  onChange={(e) => {
+                    setToken(e.target.value);
+                    localStorage.setItem('jadwali:github-token', e.target.value);
+                  }}
+                />
+                <button className="btn btn-sm" disabled={!token || publishing} onClick={() => void publishCurrentSeason()}>
+                  {publishing ? 'جارٍ النشر…' : 'حفظ في الموقع'}
+                </button>
+              </div>
+              <p className="m-0 mt-1 text-[10.5px] text-[var(--muted)]">
+                رمز GitHub بصلاحية Contents (Write) على المستودع؛ يُحفظ في متصفحك فقط ويُنشر الموسم في ملف الموقع لجميع الزوار.
+              </p>
+            </Field>
             <Field label="مدة الحصة (دقيقة)">
               <input
                 className="input"
@@ -238,6 +273,7 @@ export function DataView({ initialTab }: { initialTab?: SettingsTab }) {
                     <th>الاسم</th>
                     <th>المادة</th>
                     <th>النصاب</th>
+                    <th>الجوال</th>
                     <th>أيام الراحة</th>
                     <th>الانتظار</th>
                     <th>رمز الاستعلام</th>
@@ -286,6 +322,20 @@ export function DataView({ initialTab }: { initialTab?: SettingsTab }) {
                             update((prev) => ({
                               ...prev,
                               teachers: prev.teachers.map((t, i) => (i === index ? { ...t, max: Number(e.target.value) || 0 } : t)),
+                            }))
+                          }
+                        />
+                      </td>
+                      <td>
+                        <input
+                          className="input w-28 py-1 text-center text-[12px]"
+                          inputMode="tel"
+                          placeholder="05xxxxxxxx"
+                          value={teacher.phone ?? ''}
+                          onChange={(e) =>
+                            update((prev) => ({
+                              ...prev,
+                              teachers: prev.teachers.map((t, i) => (i === index ? { ...t, phone: e.target.value } : t)),
                             }))
                           }
                         />
@@ -575,6 +625,7 @@ export function DataView({ initialTab }: { initialTab?: SettingsTab }) {
     </div>
   );
 }
+
 
 
 
