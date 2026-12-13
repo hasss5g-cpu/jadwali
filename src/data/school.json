@@ -2,7 +2,7 @@
   "school": "مدرسة محمد الراشد المتوسطة",
   "term": "الفصل الدراسي الأول · ١٤٤٨ هـ",
   "periods": 7,
-  "start": "07:00",
+  "start": "07:30",
   "duration": 45,
   "subjects": [
     {
@@ -8588,5 +8588,6 @@
     ],
     "startDate": "2026-12-07",
     "startDay": 1
-  }
+  },
+  "season": "winter"
 }

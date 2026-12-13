@@ -53,8 +53,8 @@ describe('الفسح والدوام', () => {
   it('الافتراضي: الأول والثاني بعد الثالثة، والثالث بعد الثانية', () => {
     expect(real.breaks).toEqual({ first: 25, second: 25 });
     expect(real.gradeBreak).toEqual({ 1: 3, 2: 3, 3: 2 });
-    expect(real.season).toBe('summer');
-    expect(real.start).toBe('07:00');
+    expect(real.season).toBe('winter');
+    expect(real.start).toBe('07:30');
   });
 
   it('الدوام الشتوي يبدأ 7:30 والصيفي 7:00', () => {
@@ -100,4 +100,5 @@ describe('الفسح والدوام', () => {
     expect(violations.find((violation) => violation.kind === 'teacher-clash')?.message).toContain('متداخلتان');
   });
 });
+
 
