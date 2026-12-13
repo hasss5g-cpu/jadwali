@@ -4,7 +4,6 @@ const REPO = 'hasss5g-cpu/jadwali';
 const FILE = 'src/data/school.json';
 const BRANCH = 'main';
 const API = `https://api.github.com/repos/${REPO}/contents/${FILE}`;
-const RAW = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${FILE}`;
 
 function base64ToText(base64: string): string {
   const binary = atob(base64.replace(/\n/g, ''));
@@ -22,9 +21,14 @@ function textToBase64(text: string): string {
 /** يجلب الموسم المحفوظ في ملف الموقع (وليس المتصفح). */
 export async function fetchSiteSeason(): Promise<Season | null> {
   try {
-    const response = await fetch(`${RAW}?t=${Date.now()}`, { cache: 'no-store' });
+    const response = await fetch(API, {
+      headers: { Accept: 'application/vnd.github+json' },
+      cache: 'no-store',
+    });
     if (!response.ok) return null;
-    const data = (await response.json()) as { season?: string };
+    const payload = (await response.json()) as { content?: string };
+    if (!payload.content) return null;
+    const data = JSON.parse(base64ToText(payload.content)) as { season?: string };
     return data.season === 'winter' || data.season === 'summer' ? data.season : null;
   } catch {
     return null;
@@ -58,3 +62,4 @@ export async function publishSeason(season: Season, token: string): Promise<void
     throw new Error(detail?.message ?? `تعذّر النشر (${response.status}).`);
   }
 }
+
