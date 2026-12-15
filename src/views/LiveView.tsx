@@ -348,6 +348,28 @@ function compactCode(name: string): string {
   return grade !== null && number ? `${grade}/${number}` : name;
 }
 
+/** ألوان المراحل الثلاث في العرض المختصر. */
+const STAGE_STYLE = {
+  1: {
+    card: 'border-emerald-200 bg-emerald-50/60',
+    head: 'bg-emerald-100 text-emerald-900',
+    cell: 'border-emerald-200',
+    name: 'text-emerald-800',
+  },
+  2: {
+    card: 'border-sky-200 bg-sky-50/60',
+    head: 'bg-sky-100 text-sky-900',
+    cell: 'border-sky-200',
+    name: 'text-sky-800',
+  },
+  3: {
+    card: 'border-violet-200 bg-violet-50/60',
+    head: 'bg-violet-100 text-violet-900',
+    cell: 'border-violet-200',
+    name: 'text-violet-800',
+  },
+} as const;
+
 /** عرض مختصر: الفصول والمعلمون فقط في خلايا متجاورة. */
 export function LiveCompactBoard({ data }: { data: SchoolData }) {
   const [now, setNow] = useState(() => new Date());
@@ -388,37 +410,53 @@ export function LiveCompactBoard({ data }: { data: SchoolData }) {
         </a>
       </div>
 
-      {snapshot.lessons.length === 0 ? (
-        <div className="card p-4 text-center text-[13px] text-[var(--muted)]">لا توجد حصص جارية الآن.</div>
-      ) : (
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-          {lessons.map((item) => (
-            <div
-              key={item.cls.id}
-              className={`flex min-w-0 items-center justify-between gap-2 rounded-lg border px-2.5 py-2 ${
-                item.absent ? 'border-red-200 bg-red-50' : 'border-[var(--line)] bg-white'
-              }`}
-            >
-              <span className="shrink-0 text-[13px] font-extrabold">{compactCode(item.cls.name)}</span>
-              {item.teacherPhone ? (
-                <a
-                  href={`tel:${item.teacherPhone.replace(/[^0-9+]/g, '')}`}
-                  className={`truncate text-[12.5px] font-bold underline decoration-dotted underline-offset-2 ${
-                    item.absent ? 'text-[var(--danger)]' : 'text-[var(--brand)]'
-                  }`}
-                  title={`اتصال ${item.teacherPhone}`}
-                >
-                  {item.teacher}
-                </a>
+      <div className="grid gap-3">
+        {[1, 2, 3].map((grade) => {
+          const groupLessons = lessons.filter((item) => (gradeOf(item.cls.name) ?? 0) === grade);
+          const stage = STAGE_STYLE[grade as 1 | 2 | 3];
+          return (
+            <section key={grade} className={`overflow-hidden rounded-xl border ${stage.card}`}>
+              <div className={`flex items-center justify-between px-3 py-1.5 ${stage.head}`}>
+                <h2 className="m-0 text-[13px] font-extrabold">الصف {GRADE_LABELS[grade - 1]} متوسط</h2>
+                <span className="text-[11px] font-bold opacity-80">{groupLessons.length} فصول</span>
+              </div>
+              {groupLessons.length === 0 ? (
+                <p className="m-0 p-3 text-center text-[12px] text-[var(--muted)]">لا حصص جارية لهذه المرحلة.</p>
               ) : (
-                <span className={`truncate text-[12.5px] font-bold ${item.absent ? 'text-[var(--danger)]' : 'text-[var(--ink)]'}`}>
-                  {item.teacher}
-                </span>
+                <div className="grid grid-cols-2 gap-2 p-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                  {groupLessons.map((item) => (
+                    <div
+                      key={item.cls.id}
+                      className={`flex min-w-0 items-center justify-between gap-2 rounded-lg border bg-white px-2.5 py-2 ${
+                        item.absent ? 'border-red-200 bg-red-50' : stage.cell
+                      }`}
+                    >
+                      <span className={`shrink-0 text-[13px] font-extrabold ${item.absent ? 'text-[var(--danger)]' : stage.name}`}>
+                        {compactCode(item.cls.name)}
+                      </span>
+                      {item.teacherPhone ? (
+                        <a
+                          href={`tel:${item.teacherPhone.replace(/[^0-9+]/g, '')}`}
+                          className={`truncate text-[12.5px] font-bold underline decoration-dotted underline-offset-2 ${
+                            item.absent ? 'text-[var(--danger)]' : 'text-[var(--brand)]'
+                          }`}
+                          title={`اتصال ${item.teacherPhone}`}
+                        >
+                          {item.teacher}
+                        </a>
+                      ) : (
+                        <span className={`truncate text-[12.5px] font-bold ${item.absent ? 'text-[var(--danger)]' : 'text-[var(--ink)]'}`}>
+                          {item.teacher}
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
               )}
-            </div>
-          ))}
-        </div>
-      )}
+            </section>
+          );
+        })}
+      </div>
     </div>
   );
 }
