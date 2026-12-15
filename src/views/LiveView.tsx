@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { SchoolClass, SchoolData } from '../types';
 import { DAY_NAMES, classPeriodTimes, gradeOf, lessonTeacherId, periodStartMinutes, personName, subjectName, teacherName } from '../lib/model';
 import { formatTime12 } from '../lib/time';
-import { hijri, numberAr } from '../lib/utils';
+import { hijri, numberAr, whatsappUrl } from '../lib/utils';
 import { Card } from '../components/ui';
 import { shortClassName } from '../components/MasterTable';
 import { useStore } from '../store';
@@ -166,7 +166,28 @@ function periodLabel(periods: number[]): string {
 
 const GRADE_LABELS = ['الأول', 'الثاني', 'الثالث'];
 
-function LiveRow({ item, code }: { item: LiveClass; code: string }) {
+function absenceMessage(item: LiveClass): string {
+  return `المعلم ${item.teacher ?? ''} لم يحضر للفصل ${item.cls.name} حتى الآن، نأمل عمل الإجراء النظامي.`;
+}
+
+function AbsenceButton({ item, supervisorPhone, compact = false }: { item: LiveClass; supervisorPhone?: string; compact?: boolean }) {
+  if (!item.teacher) return null;
+  return (
+    <a
+      href={whatsappUrl(supervisorPhone ?? '0555557308', absenceMessage(item))}
+      target="_blank"
+      rel="noreferrer"
+      className={`shrink-0 rounded border border-red-200 bg-red-50 font-bold text-red-700 hover:bg-red-100 ${
+        compact ? 'px-1.5 py-0.5 text-[10px]' : 'mx-1 px-1.5 py-0.5 text-[9.5px]'
+      }`}
+      title="إرسال رسالة لوكيل الشؤون التعليمية: المعلم لم يحضر"
+    >
+      لم يحضر
+    </a>
+  );
+}
+
+function LiveRow({ item, code, supervisorPhone }: { item: LiveClass; code: string; supervisorPhone?: string }) {
   const tone =
     item.state === 'lesson'
       ? 'bg-emerald-50/60'
@@ -192,6 +213,7 @@ function LiveRow({ item, code }: { item: LiveClass; code: string }) {
                 {item.teacher}
               </span>
             )}
+            <AbsenceButton item={item} supervisorPhone={supervisorPhone} />
             {item.absent && (
               <span className="mx-1 rounded bg-red-50 px-1 py-0.5 text-[9.5px] font-bold text-[var(--danger)]">غائب</span>
             )}
@@ -322,7 +344,7 @@ export function LiveBoard({ data }: { data: SchoolData }) {
                 <p className="m-0 p-2 text-[12px] text-[var(--muted)]">لا فصول لهذه المرحلة.</p>
               ) : (
                 group.classes.map((item) => (
-                  <LiveRow key={item.cls.id} item={item} code={shortClassName(item.cls.name)} />
+                  <LiveRow key={item.cls.id} item={item} code={shortClassName(item.cls.name)} supervisorPhone={data.supervisorWhatsapp} />
                 ))
               )}
             </div>
@@ -334,7 +356,7 @@ export function LiveBoard({ data }: { data: SchoolData }) {
         <Card title="فصول أخرى" subtitle={`${others.length} فصلًا`} padded={false}>
           <div className="p-2">
             {others.map((item) => (
-              <LiveRow key={item.cls.id} item={item} code={shortClassName(item.cls.name)} />
+              <LiveRow key={item.cls.id} item={item} code={shortClassName(item.cls.name)} supervisorPhone={data.supervisorWhatsapp} />
             ))}
           </div>
         </Card>
@@ -454,7 +476,7 @@ export function LiveCompactBoard({ data }: { data: SchoolData }) {
                 {groupLessons.map((item) => (
                   <div
                     key={item.cls.id}
-                    className={`flex min-w-0 items-center justify-between gap-2 rounded-lg border bg-white px-2.5 py-2 ${
+                    className={`flex min-w-0 flex-wrap items-center justify-between gap-1.5 rounded-lg border bg-white px-2.5 py-2 ${
                       item.absent ? 'border-red-200 bg-red-50' : stage.cell
                     }`}
                   >
@@ -476,6 +498,7 @@ export function LiveCompactBoard({ data }: { data: SchoolData }) {
                         {item.teacher}
                       </span>
                     )}
+                    <AbsenceButton item={item} supervisorPhone={data.supervisorWhatsapp} compact />
                   </div>
                 ))}
               </div>
@@ -491,6 +514,8 @@ export function LiveView() {
   const { data } = useStore();
   return <LiveBoard data={data} />;
 }
+
+
 
 
 

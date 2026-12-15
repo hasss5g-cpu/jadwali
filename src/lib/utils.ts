@@ -48,6 +48,13 @@ export function hijriSlash(date: Date | string): string {
   return `${num('year')}/${num('month')}/${num('day')}`;
 }
 
+/** رابط واتساب مع تحويل الرقم المحلي إلى صيغة دولية. */
+export function whatsappUrl(phone: string, text: string): string {
+  const digits = phone.replace(/\D/g, '');
+  const intl = digits.startsWith('966') ? digits : digits.startsWith('0') ? `966${digits.slice(1)}` : `966${digits}`;
+  return `https://wa.me/${intl}?text=${encodeURIComponent(text)}`;
+}
+
 /** إضافة أيام إلى تاريخ ISO (YYYY-MM-DD). */
 export function addDays(date: string, days: number): string {
   const d = new Date(`${date}T12:00:00`);
@@ -105,5 +112,6 @@ export async function copyText(text: string): Promise<boolean> {
 export function numberAr(n: number): string {
   return n.toLocaleString('ar-EG');
 }
+
 
 
