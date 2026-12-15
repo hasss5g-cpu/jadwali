@@ -272,6 +272,9 @@ export function LiveBoard({ data }: { data: SchoolData }) {
         <span className="text-[11.5px] text-[var(--muted)]">معلمون مشغولون</span>
         <b>{snapshot.busyTeachers}</b>
         <span className="ms-auto text-[11px] text-[var(--muted)]">تحديث مباشر كل ثانية</span>
+        <a className="btn btn-sm" href="#/live-compact">
+          عرض مختصر
+        </a>
       </div>
 
       {snapshot.lessons.length > 0 && snapshot.elapsedMinutes !== null && snapshot.remainingMinutes !== null && (
@@ -333,6 +336,88 @@ export function LiveBoard({ data }: { data: SchoolData }) {
             ))}
           </div>
         </Card>
+      )}
+    </div>
+  );
+}
+
+/** رمز مختصر للفصل بصيغة الصف/الشعبة: الأول/1 ← 1/1. */
+function compactCode(name: string): string {
+  const grade = gradeOf(name);
+  const number = name.match(/(\d+)\s*$/)?.[1];
+  return grade !== null && number ? `${grade}/${number}` : name;
+}
+
+/** عرض مختصر: الفصول والمعلمون فقط في خلايا متجاورة. */
+export function LiveCompactBoard({ data }: { data: SchoolData }) {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  const snapshot = useMemo(() => liveSnapshot(data, now), [data, now]);
+  const lessons = [...snapshot.lessons].sort((a, b) => {
+    const ga = gradeOf(a.cls.name) ?? 99;
+    const gb = gradeOf(b.cls.name) ?? 99;
+    const na = Number(a.cls.name.match(/(\d+)\s*$/)?.[1] ?? 0);
+    const nb = Number(b.cls.name.match(/(\d+)\s*$/)?.[1] ?? 0);
+    return ga - gb || na - nb;
+  });
+  const status = snapshot.weekend
+    ? 'لا دراسة اليوم'
+    : snapshot.beforeSchool
+      ? 'لم يبدأ الدوام'
+      : snapshot.afterSchool
+        ? 'انتهى الدوام'
+        : snapshot.lessons.length
+          ? periodLabel(snapshot.periods)
+          : 'فسحة';
+
+  return (
+    <div className="grid gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white px-3 py-2 text-[12px] shadow-sm">
+        <div className="flex flex-wrap items-center gap-x-3">
+          <b className="text-[var(--brand)]">{snapshot.nowLabel}</b>
+          <span className="text-[var(--muted)]">
+            {snapshot.weekend ? snapshot.weekday ?? 'نهاية الأسبوع' : `${snapshot.weekday ?? ''} · ${hijri(now)}`}
+          </span>
+          <span className="text-[var(--muted)]">{status}</span>
+        </div>
+        <a className="btn btn-sm" href="#/live">
+          العرض الكامل
+        </a>
+      </div>
+
+      {snapshot.lessons.length === 0 ? (
+        <div className="card p-4 text-center text-[13px] text-[var(--muted)]">لا توجد حصص جارية الآن.</div>
+      ) : (
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          {lessons.map((item) => (
+            <div
+              key={item.cls.id}
+              className={`flex min-w-0 items-center justify-between gap-2 rounded-lg border px-2.5 py-2 ${
+                item.absent ? 'border-red-200 bg-red-50' : 'border-[var(--line)] bg-white'
+              }`}
+            >
+              <span className="shrink-0 text-[13px] font-extrabold">{compactCode(item.cls.name)}</span>
+              {item.teacherPhone ? (
+                <a
+                  href={`tel:${item.teacherPhone.replace(/[^0-9+]/g, '')}`}
+                  className={`truncate text-[12.5px] font-bold underline decoration-dotted underline-offset-2 ${
+                    item.absent ? 'text-[var(--danger)]' : 'text-[var(--brand)]'
+                  }`}
+                  title={`اتصال ${item.teacherPhone}`}
+                >
+                  {item.teacher}
+                </a>
+              ) : (
+                <span className={`truncate text-[12.5px] font-bold ${item.absent ? 'text-[var(--danger)]' : 'text-[var(--ink)]'}`}>
+                  {item.teacher}
+                </span>
+              )}
+            </div>
+          ))}
+        </div>
       )}
     </div>
   );

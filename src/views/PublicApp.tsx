@@ -4,7 +4,7 @@ import { loadData } from '../lib/storage';
 import { DAY_NAMES, classPeriodTimes, lessonTeacherId, subjectName, teacherName } from '../lib/model';
 import { periodTimes, sha256 } from '../lib/utils';
 import { Icon } from '../components/Icon';
-import { LiveBoard } from './LiveView';
+import { LiveBoard, LiveCompactBoard } from './LiveView';
 import { ExamLookup } from './ExamLookup';
 import { decodeExamPayload } from '../lib/examLink';
 
@@ -44,6 +44,9 @@ function Shell({
         <div className="flex items-center gap-2">
           <a className="btn btn-sm no-print" href="#/live">
             الجدول لايف
+          </a>
+          <a className="btn btn-sm no-print" href="#/live-compact">
+            مختصر
           </a>
           <a className="btn btn-sm no-print" href="#/classes">
             كل الفصول
@@ -129,6 +132,14 @@ export function PublicApp() {
     return (
       <Shell data={data} title="الجدول لايف" subtitle="الحصة الجارية الآن — يُحدَّث تلقائيًا" wide>
         <LiveBoard data={data} />
+      </Shell>
+    );
+  }
+
+  if (route === 'live-compact') {
+    return (
+      <Shell data={data} title="الجدول لايف — مختصر" subtitle="الفصول والمعلمون فقط — يُحدَّث تلقائيًا" wide>
+        <LiveCompactBoard data={data} />
       </Shell>
     );
   }
