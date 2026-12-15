@@ -395,13 +395,6 @@ export function LiveBoard({ data }: { data: SchoolData }) {
   );
 }
 
-/** رمز مختصر للفصل بصيغة الصف/الشعبة: الأول/1 ← 1/1. */
-function compactCode(name: string): string {
-  const grade = gradeOf(name);
-  const number = name.match(/(\d+)\s*$/)?.[1];
-  return grade !== null && number ? `${grade}/${number}` : name;
-}
-
 /** ألوان المراحل الثلاث في العرض المختصر. */
 const STAGE_STYLE = {
   1: {
@@ -511,7 +504,7 @@ export function LiveCompactBoard({ data }: { data: SchoolData }) {
                     }`}
                   >
                     <span className={`shrink-0 text-[18px] leading-none font-extrabold ${item.absent ? 'text-[var(--danger)]' : stage.name}`}>
-                      {compactCode(item.cls.name)}
+                      {shortClassName(item.cls.name)}
                     </span>
                     {item.teacherPhone ? (
                       <a
@@ -544,6 +537,7 @@ export function LiveView() {
   const { data } = useStore();
   return <LiveBoard data={data} />;
 }
+
 
 
 
