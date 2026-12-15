@@ -166,15 +166,34 @@ function periodLabel(periods: number[]): string {
 
 const GRADE_LABELS = ['الأول', 'الثاني', 'الثالث'];
 
-function absenceMessage(item: LiveClass): string {
-  return `المعلم ${item.teacher ?? ''} لم يحضر للفصل ${item.cls.name} حتى الآن، نأمل عمل الإجراء النظامي.`;
+function minutesLabel(minutes: number): string {
+  if (minutes === 1) return 'دقيقة';
+  if (minutes === 2) return 'دقيقتين';
+  if (minutes >= 3 && minutes <= 10) return 'دقائق';
+  return 'دقيقة';
 }
 
-function AbsenceButton({ item, supervisorPhone, compact = false }: { item: LiveClass; supervisorPhone?: string; compact?: boolean }) {
+function absenceMessage(item: LiveClass, elapsedMinutes?: number): string {
+  const elapsed =
+    elapsedMinutes === undefined ? '' : `\nمضى على الحصة ${Math.max(0, elapsedMinutes)} ${minutesLabel(Math.max(0, elapsedMinutes))}`;
+  return `المعلم/ ${item.teacher ?? ''}\nلم يحضر للفصل ${item.cls.name} حتى الآن،${elapsed}\nنأمل عمل الإجراء النظامي ، وشكرا`;
+}
+
+function AbsenceButton({
+  item,
+  supervisorPhone,
+  compact = false,
+  elapsedMinutes,
+}: {
+  item: LiveClass;
+  supervisorPhone?: string;
+  compact?: boolean;
+  elapsedMinutes?: number;
+}) {
   if (!item.teacher) return null;
   return (
     <a
-      href={whatsappUrl(supervisorPhone ?? '0555557308', absenceMessage(item))}
+      href={whatsappUrl(supervisorPhone ?? '0555557308', absenceMessage(item, elapsedMinutes))}
       target="_blank"
       rel="noreferrer"
       className={`shrink-0 rounded border border-red-200 bg-red-50 font-bold text-red-700 hover:bg-red-100 ${
@@ -187,7 +206,17 @@ function AbsenceButton({ item, supervisorPhone, compact = false }: { item: LiveC
   );
 }
 
-function LiveRow({ item, code, supervisorPhone }: { item: LiveClass; code: string; supervisorPhone?: string }) {
+function LiveRow({
+  item,
+  code,
+  supervisorPhone,
+  elapsedMinutes,
+}: {
+  item: LiveClass;
+  code: string;
+  supervisorPhone?: string;
+  elapsedMinutes?: number;
+}) {
   const tone =
     item.state === 'lesson'
       ? 'bg-emerald-50/60'
@@ -213,7 +242,7 @@ function LiveRow({ item, code, supervisorPhone }: { item: LiveClass; code: strin
                 {item.teacher}
               </span>
             )}
-            <AbsenceButton item={item} supervisorPhone={supervisorPhone} />
+            <AbsenceButton item={item} supervisorPhone={supervisorPhone} elapsedMinutes={elapsedMinutes} />
             {item.absent && (
               <span className="mx-1 rounded bg-red-50 px-1 py-0.5 text-[9.5px] font-bold text-[var(--danger)]">غائب</span>
             )}
@@ -247,6 +276,8 @@ export function LiveBoard({ data }: { data: SchoolData }) {
   }, []);
 
   const snapshot = useMemo(() => liveSnapshot(data, now), [data, now]);
+  const nowRelSeconds =
+    (now.getHours() * 60 + now.getMinutes()) * 60 + now.getSeconds() - startMinutes(data.start) * 60;
 
   if (!data.lessons.length) {
     return (
@@ -344,7 +375,7 @@ export function LiveBoard({ data }: { data: SchoolData }) {
                 <p className="m-0 p-2 text-[12px] text-[var(--muted)]">لا فصول لهذه المرحلة.</p>
               ) : (
                 group.classes.map((item) => (
-                  <LiveRow key={item.cls.id} item={item} code={shortClassName(item.cls.name)} supervisorPhone={data.supervisorWhatsapp} />
+                  <LiveRow key={item.cls.id} item={item} code={shortClassName(item.cls.name)} supervisorPhone={data.supervisorWhatsapp} elapsedMinutes={item.startRel === undefined ? undefined : Math.max(0, Math.floor(nowRelSeconds / 60 - item.startRel))} />
                 ))
               )}
             </div>
@@ -356,7 +387,7 @@ export function LiveBoard({ data }: { data: SchoolData }) {
         <Card title="فصول أخرى" subtitle={`${others.length} فصلًا`} padded={false}>
           <div className="p-2">
             {others.map((item) => (
-              <LiveRow key={item.cls.id} item={item} code={shortClassName(item.cls.name)} supervisorPhone={data.supervisorWhatsapp} />
+              <LiveRow key={item.cls.id} item={item} code={shortClassName(item.cls.name)} supervisorPhone={data.supervisorWhatsapp} elapsedMinutes={item.startRel === undefined ? undefined : Math.max(0, Math.floor(nowRelSeconds / 60 - item.startRel))} />
             ))}
           </div>
         </Card>
@@ -498,7 +529,7 @@ export function LiveCompactBoard({ data }: { data: SchoolData }) {
                         {item.teacher}
                       </span>
                     )}
-                    <AbsenceButton item={item} supervisorPhone={data.supervisorWhatsapp} compact />
+                    <AbsenceButton item={item} supervisorPhone={data.supervisorWhatsapp} compact elapsedMinutes={item.startRel === undefined ? undefined : Math.max(0, Math.floor(nowRelSeconds / 60 - item.startRel))} />
                   </div>
                 ))}
               </div>
@@ -514,6 +545,7 @@ export function LiveView() {
   const { data } = useStore();
   return <LiveBoard data={data} />;
 }
+
 
 
 
