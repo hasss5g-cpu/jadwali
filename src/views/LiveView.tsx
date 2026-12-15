@@ -196,7 +196,7 @@ function LiveRow({ item, code, supervisorPhone }: { item: LiveClass; code: strin
         : 'bg-transparent';
   return (
     <div className={`flex items-center gap-2 border-b border-[var(--line)] px-1.5 py-1 text-[12px] last:border-0 ${tone}`}>
-      <span className="w-11 shrink-0 font-extrabold text-[var(--ink)]">{code}</span>
+      <span className="w-12 shrink-0 text-[14px] font-extrabold text-[var(--ink)]">{code}</span>
       {item.state === 'lesson' ? (
         <>
           <span className="min-w-0 flex-1 truncate">
@@ -480,7 +480,7 @@ export function LiveCompactBoard({ data }: { data: SchoolData }) {
                       item.absent ? 'border-red-200 bg-red-50' : stage.cell
                     }`}
                   >
-                    <span className={`shrink-0 text-[13px] font-extrabold ${item.absent ? 'text-[var(--danger)]' : stage.name}`}>
+                    <span className={`shrink-0 text-[18px] leading-none font-extrabold ${item.absent ? 'text-[var(--danger)]' : stage.name}`}>
                       {compactCode(item.cls.name)}
                     </span>
                     {item.teacherPhone ? (
