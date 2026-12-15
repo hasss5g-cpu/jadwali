@@ -138,9 +138,9 @@ export function PublicApp() {
 
   if (route === 'live-compact') {
     return (
-      <Shell data={data} title="الجدول لايف — مختصر" subtitle="الفصول والمعلمون فقط — يُحدَّث تلقائيًا" wide>
+      <main className="mx-auto max-w-[1500px] p-2">
         <LiveCompactBoard data={data} />
-      </Shell>
+      </main>
     );
   }
 

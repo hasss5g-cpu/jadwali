@@ -108,6 +108,8 @@ export function liveSnapshot(data: SchoolData, when: Date = new Date()): LiveSna
           state: 'break',
           period: index + 1,
           time: `${formatTime12(base + to)}–${formatTime12(base + nextStart)}`,
+          startRel: to,
+          endRel: nextStart,
         };
       }
     }
@@ -387,99 +389,100 @@ export function LiveCompactBoard({ data }: { data: SchoolData }) {
   });
   const nowRelSeconds =
     (now.getHours() * 60 + now.getMinutes()) * 60 + now.getSeconds() - startMinutes(data.start) * 60;
-  const status = snapshot.weekend
-    ? 'لا دراسة اليوم'
-    : snapshot.beforeSchool
-      ? 'لم يبدأ الدوام'
-      : snapshot.afterSchool
-        ? 'انتهى الدوام'
-        : snapshot.lessons.length
-          ? periodLabel(snapshot.periods)
-          : 'فسحة';
-
   return (
     <div className="grid gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white px-3 py-2 text-[12px] shadow-sm">
-        <div className="flex flex-wrap items-center gap-x-3">
-          <b className="text-[var(--brand)]">{snapshot.nowLabel}</b>
-          <span className="text-[var(--muted)]">
-            {snapshot.weekend ? snapshot.weekday ?? 'نهاية الأسبوع' : `${snapshot.weekday ?? ''} · ${hijri(now)}`}
-          </span>
-          <span className="text-[var(--muted)]">{status}</span>
-        </div>
-        <a className="btn btn-sm" href="#/live">
-          العرض الكامل
-        </a>
-      </div>
-
-      <div className="grid gap-3">
-        {[1, 2, 3].map((grade) => {
-          const groupLessons = lessons.filter((item) => (gradeOf(item.cls.name) ?? 0) === grade);
-          const stage = STAGE_STYLE[grade as 1 | 2 | 3];
-          const periodCounts = new Map<number, number>();
-          for (const item of groupLessons) periodCounts.set(item.period!, (periodCounts.get(item.period!) ?? 0) + 1);
-          const groupPeriod = [...periodCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
-          const representative = groupLessons.find((item) => item.period === groupPeriod);
-          const remainingSeconds = representative ? Math.max(0, (representative.endRel ?? 0) * 60 - nowRelSeconds) : 0;
-          const countdown = `${Math.floor(remainingSeconds / 60)}:${String(remainingSeconds % 60).padStart(2, '0')}`;
-          return (
-            <section key={grade} className={`overflow-hidden rounded-xl border ${stage.card}`}>
-              <div className={`flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 ${stage.head}`}>
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="m-0 text-[13px] font-extrabold">الصف {GRADE_LABELS[grade - 1]} متوسط</h2>
-                  {representative && (
-                    <>
-                      <span className="rounded-full bg-white/75 px-2 py-0.5 text-[11px] font-bold">
-                        الحصة {groupPeriod}
-                      </span>
-                      <span
-                        className="rounded-full bg-white/75 px-2 py-0.5 text-[11px] font-extrabold tabular-nums"
-                        title="الوقت المتبقي للحصة"
-                      >
-                        متبقي {countdown}
-                      </span>
-                    </>
-                  )}
-                </div>
-                <span className="text-[11px] font-bold opacity-80">{groupLessons.length} فصول</span>
-              </div>
-              {groupLessons.length === 0 ? (
-                <p className="m-0 p-3 text-center text-[12px] text-[var(--muted)]">لا حصص جارية لهذه المرحلة.</p>
-              ) : (
-                <div className="grid grid-cols-2 gap-2 p-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-                  {groupLessons.map((item) => (
-                    <div
-                      key={item.cls.id}
-                      className={`flex min-w-0 items-center justify-between gap-2 rounded-lg border bg-white px-2.5 py-2 ${
-                        item.absent ? 'border-red-200 bg-red-50' : stage.cell
-                      }`}
+      {[1, 2, 3].map((grade) => {
+        const stage = STAGE_STYLE[grade as 1 | 2 | 3];
+        const groupLessons = lessons.filter((item) => (gradeOf(item.cls.name) ?? 0) === grade);
+        const groupClasses = snapshot.classes.filter((item) => (gradeOf(item.cls.name) ?? 0) === grade);
+        const groupBreaks = groupClasses.filter((item) => item.state === 'break');
+        const periodCounts = new Map<number, number>();
+        for (const item of groupLessons) periodCounts.set(item.period!, (periodCounts.get(item.period!) ?? 0) + 1);
+        const groupPeriod = [...periodCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+        const representative = groupLessons.find((item) => item.period === groupPeriod);
+        const remainingSeconds = representative ? Math.max(0, (representative.endRel ?? 0) * 60 - nowRelSeconds) : 0;
+        const countdown = `${Math.floor(remainingSeconds / 60)}:${String(remainingSeconds % 60).padStart(2, '0')}`;
+        const onBreak = groupLessons.length === 0 && groupBreaks.length > 0;
+        const breakRepresentative = groupBreaks[0];
+        const breakRemaining = breakRepresentative
+          ? Math.max(0, (breakRepresentative.endRel ?? 0) * 60 - nowRelSeconds)
+          : 0;
+        const breakCountdown = `${Math.floor(breakRemaining / 60)}:${String(breakRemaining % 60).padStart(2, '0')}`;
+        return (
+          <section key={grade} className={`overflow-hidden rounded-xl border ${stage.card}`}>
+            <div className={`flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 ${stage.head}`}>
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="m-0 text-[13px] font-extrabold">الصف {GRADE_LABELS[grade - 1]} متوسط</h2>
+                {representative && (
+                  <>
+                    <span className="rounded-full bg-white/75 px-2 py-0.5 text-[11px] font-bold">
+                      الحصة {groupPeriod}
+                    </span>
+                    <span
+                      className="rounded-full bg-white/75 px-2 py-0.5 text-[11px] font-extrabold tabular-nums"
+                      title="الوقت المتبقي للحصة"
                     >
-                      <span className={`shrink-0 text-[13px] font-extrabold ${item.absent ? 'text-[var(--danger)]' : stage.name}`}>
-                        {compactCode(item.cls.name)}
+                      متبقي {countdown}
+                    </span>
+                  </>
+                )}
+                {onBreak && (
+                  <>
+                    <span className="rounded-full bg-white/75 px-2 py-0.5 text-[11px] font-bold">فسحة الآن</span>
+                    <span
+                      className="rounded-full bg-white/75 px-2 py-0.5 text-[11px] font-extrabold tabular-nums"
+                      title="الوقت المتبقي للفسحة"
+                    >
+                      متبقي {breakCountdown}
+                    </span>
+                  </>
+                )}
+              </div>
+              <span className="text-[11px] font-bold opacity-80">{groupClasses.length} فصول</span>
+            </div>
+            {onBreak ? (
+              <div className="flex flex-col items-center justify-center gap-1 py-7">
+                <p className="m-0 text-[17px] font-extrabold">فسحة الآن</p>
+                <p className="m-0 text-[12px] text-[var(--muted)]">
+                  العد التنازلي لانتهاء الفسحة: <b className="tabular-nums">{breakCountdown}</b>
+                </p>
+              </div>
+            ) : groupLessons.length === 0 ? (
+              <p className="m-0 p-3 text-center text-[12px] text-[var(--muted)]">لا حصص جارية لهذه المرحلة.</p>
+            ) : (
+              <div className="grid grid-cols-2 gap-2 p-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                {groupLessons.map((item) => (
+                  <div
+                    key={item.cls.id}
+                    className={`flex min-w-0 items-center justify-between gap-2 rounded-lg border bg-white px-2.5 py-2 ${
+                      item.absent ? 'border-red-200 bg-red-50' : stage.cell
+                    }`}
+                  >
+                    <span className={`shrink-0 text-[13px] font-extrabold ${item.absent ? 'text-[var(--danger)]' : stage.name}`}>
+                      {compactCode(item.cls.name)}
+                    </span>
+                    {item.teacherPhone ? (
+                      <a
+                        href={`tel:${item.teacherPhone.replace(/[^0-9+]/g, '')}`}
+                        className={`truncate text-[12.5px] font-bold underline decoration-dotted underline-offset-2 ${
+                          item.absent ? 'text-[var(--danger)]' : 'text-[var(--brand)]'
+                        }`}
+                        title={`اتصال ${item.teacherPhone}`}
+                      >
+                        {item.teacher}
+                      </a>
+                    ) : (
+                      <span className={`truncate text-[12.5px] font-bold ${item.absent ? 'text-[var(--danger)]' : 'text-[var(--ink)]'}`}>
+                        {item.teacher}
                       </span>
-                      {item.teacherPhone ? (
-                        <a
-                          href={`tel:${item.teacherPhone.replace(/[^0-9+]/g, '')}`}
-                          className={`truncate text-[12.5px] font-bold underline decoration-dotted underline-offset-2 ${
-                            item.absent ? 'text-[var(--danger)]' : 'text-[var(--brand)]'
-                          }`}
-                          title={`اتصال ${item.teacherPhone}`}
-                        >
-                          {item.teacher}
-                        </a>
-                      ) : (
-                        <span className={`truncate text-[12.5px] font-bold ${item.absent ? 'text-[var(--danger)]' : 'text-[var(--ink)]'}`}>
-                          {item.teacher}
-                        </span>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </section>
-          );
-        })}
-      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        );
+      })}
     </div>
   );
 }
