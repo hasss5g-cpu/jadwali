@@ -385,6 +385,8 @@ export function LiveCompactBoard({ data }: { data: SchoolData }) {
     const nb = Number(b.cls.name.match(/(\d+)\s*$/)?.[1] ?? 0);
     return ga - gb || na - nb;
   });
+  const nowRelSeconds =
+    (now.getHours() * 60 + now.getMinutes()) * 60 + now.getSeconds() - startMinutes(data.start) * 60;
   const status = snapshot.weekend
     ? 'لا دراسة اليوم'
     : snapshot.beforeSchool
@@ -414,10 +416,31 @@ export function LiveCompactBoard({ data }: { data: SchoolData }) {
         {[1, 2, 3].map((grade) => {
           const groupLessons = lessons.filter((item) => (gradeOf(item.cls.name) ?? 0) === grade);
           const stage = STAGE_STYLE[grade as 1 | 2 | 3];
+          const periodCounts = new Map<number, number>();
+          for (const item of groupLessons) periodCounts.set(item.period!, (periodCounts.get(item.period!) ?? 0) + 1);
+          const groupPeriod = [...periodCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+          const representative = groupLessons.find((item) => item.period === groupPeriod);
+          const remainingSeconds = representative ? Math.max(0, (representative.endRel ?? 0) * 60 - nowRelSeconds) : 0;
+          const countdown = `${Math.floor(remainingSeconds / 60)}:${String(remainingSeconds % 60).padStart(2, '0')}`;
           return (
             <section key={grade} className={`overflow-hidden rounded-xl border ${stage.card}`}>
-              <div className={`flex items-center justify-between px-3 py-1.5 ${stage.head}`}>
-                <h2 className="m-0 text-[13px] font-extrabold">الصف {GRADE_LABELS[grade - 1]} متوسط</h2>
+              <div className={`flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 ${stage.head}`}>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="m-0 text-[13px] font-extrabold">الصف {GRADE_LABELS[grade - 1]} متوسط</h2>
+                  {representative && (
+                    <>
+                      <span className="rounded-full bg-white/75 px-2 py-0.5 text-[11px] font-bold">
+                        الحصة {groupPeriod}
+                      </span>
+                      <span
+                        className="rounded-full bg-white/75 px-2 py-0.5 text-[11px] font-extrabold tabular-nums"
+                        title="الوقت المتبقي للحصة"
+                      >
+                        متبقي {countdown}
+                      </span>
+                    </>
+                  )}
+                </div>
                 <span className="text-[11px] font-bold opacity-80">{groupLessons.length} فصول</span>
               </div>
               {groupLessons.length === 0 ? (
