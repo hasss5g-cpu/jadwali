@@ -196,13 +196,12 @@ function AbsenceButton({
       href={whatsappUrl(supervisorPhone ?? '0555557308', absenceMessage(item, elapsedMinutes))}
       target="_blank"
       rel="noreferrer"
-      className={`shrink-0 rounded border border-red-200 bg-red-50 font-bold text-red-700 hover:bg-red-100 ${
-        compact ? 'px-1.5 py-0.5 text-[10px]' : 'mx-1 px-1.5 py-0.5 text-[9.5px]'
+      aria-label="لم يحضر"
+      className={`inline-block shrink-0 rounded-full border border-white bg-red-600 shadow-sm ring-1 ring-red-300 transition hover:bg-red-700 ${
+        compact ? 'mx-0.5 size-3.5' : 'mx-1 size-3'
       }`}
-      title="إرسال رسالة لوكيل الشؤون التعليمية: المعلم لم يحضر"
-    >
-      لم يحضر
-    </a>
+      title="لم يحضر — إرسال رسالة لوكيل الشؤون التعليمية"
+    />
   );
 }
 
