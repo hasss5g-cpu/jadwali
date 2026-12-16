@@ -198,7 +198,7 @@ function AbsenceButton({
       rel="noreferrer"
       aria-label="لم يحضر"
       className={`inline-block shrink-0 rounded-full border border-white bg-red-600 shadow-sm ring-1 ring-red-300 transition hover:bg-red-700 ${
-        compact ? 'mx-0.5 size-3.5' : 'mx-1 size-3'
+        compact ? 'mx-0.5 size-5' : 'mx-1 size-4'
       }`}
       title="لم يحضر — إرسال رسالة لوكيل الشؤون التعليمية"
     />
