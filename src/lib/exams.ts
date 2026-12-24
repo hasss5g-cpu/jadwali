@@ -233,8 +233,8 @@ export function generateExceptionalExams(data: SchoolData, subjectIds: ID[], day
         })
         .sort(
           (a, b) =>
-            (a.actual ? 0 : 1) - (b.actual ? 0 : 1) ||
             (dayCount.get(a.day) ?? 0) - (dayCount.get(b.day) ?? 0) ||
+            (a.actual ? 0 : 1) - (b.actual ? 0 : 1) ||
             a.day - b.day ||
             a.period - b.period,
         );
@@ -247,8 +247,11 @@ export function generateExceptionalExams(data: SchoolData, subjectIds: ID[], day
       assigned.set(item.subjectId, { day: slot.day, period: slot.period });
     };
 
+    const coverageRequired = items.length >= allowedDays.length;
     const dfs = (index: number): boolean => {
-      if (index === items.length) return true;
+      if (index === items.length) {
+        return !coverageRequired || allowedDays.every((day) => (dayCount.get(day) ?? 0) >= 1);
+      }
       const item = items[index];
       for (const slot of options(item)) {
         place(item, slot);
@@ -271,11 +274,37 @@ export function generateExceptionalExams(data: SchoolData, subjectIds: ID[], day
       }
     }
 
+    // لا يُترك أي يوم مختار بلا اختبار: إن بقي يوم فارغ نضع فيه مادة مختارة
+    // ولو لم تكن ضمن الحصص الأسبوعية للطالب.
+    const extras: { subjectId: ID; teacherId: string; day: number; period: number }[] = [];
+    for (const day of allowedDays) {
+      if ((dayCount.get(day) ?? 0) > 0) continue;
+      let added = false;
+      for (const item of items) {
+        for (let period = 0; period < data.periods && !added; period++) {
+          const key = `${day}:${period}`;
+          if (used.has(key)) continue;
+          if (localTeachers.has(`${item.teacherId}:${key}`)) continue;
+          if (teacherBusy.has(`${item.teacherId}:${key}`)) continue;
+          used.add(key);
+          dayCount.set(day, (dayCount.get(day) ?? 0) + 1);
+          localTeachers.add(`${item.teacherId}:${key}`);
+          extras.push({ subjectId: item.subjectId, teacherId: item.teacherId, day, period });
+          added = true;
+        }
+        if (added) break;
+      }
+    }
+
     for (const item of items) {
       const slot = assigned.get(item.subjectId);
       if (!slot) continue;
       out.push({ classId: cls.id, subjectId: item.subjectId, day: slot.day, period: slot.period });
       teacherBusy.add(`${item.teacherId}:${slot.day}:${slot.period}`);
+    }
+    for (const extra of extras) {
+      out.push({ classId: cls.id, subjectId: extra.subjectId, day: extra.day, period: extra.period });
+      teacherBusy.add(`${extra.teacherId}:${extra.day}:${extra.period}`);
     }
   }
 

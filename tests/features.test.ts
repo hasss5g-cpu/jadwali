@@ -75,6 +75,26 @@ describe('جدول الاختبارات', () => {
     expect(Math.max(...counts.values())).toBeLessThanOrEqual(2);
   });
 
+  it('الجدول الاستثنائي يملأ كل يوم مختار لكل فصل', () => {
+    const days = [1, 2, 3, 4];
+    const exams = generateExceptionalExams(data, ['s0', 's7', 's9', 's2'], days);
+    for (const cls of data.classes) {
+      for (const day of days) {
+        expect(exams.some((exam) => exam.classId === cls.id && exam.day === day)).toBe(true);
+      }
+    }
+    expect(validateExams(data, exams)).toEqual([]);
+  });
+
+  it('الجدول الاستثنائي يكرر مادة مختارة لملء يوم فارغ عند الحاجة', () => {
+    const exams = generateExceptionalExams(data, ['s0'], [1, 2]);
+    for (const cls of data.classes) {
+      expect(exams.some((exam) => exam.classId === cls.id && exam.day === 1)).toBe(true);
+      expect(exams.some((exam) => exam.classId === cls.id && exam.day === 2)).toBe(true);
+    }
+    expect(validateExams(data, exams)).toEqual([]);
+  });
+
   it('الجدول الاستثنائي يقبل يوم الأحد', () => {
     const exams = generateExceptionalExams(data, ['s0', 's7'], [0, 1]);
     expect(exams.some((exam) => exam.day === 0)).toBe(true);
