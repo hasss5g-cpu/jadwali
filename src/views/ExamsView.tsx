@@ -62,7 +62,7 @@ export function ExamsView() {
     }
     update((prev) => ({
       ...prev,
-      exams: { ...prev.exams, periodic: next, startDate: nextStartDate, startDay: nextStartDay },
+      exams: { ...prev.exams, periodic: next, startDate: nextStartDate, startDay: nextStartDay, exceptionalMode: true },
     }));
     setExceptionalOpen(false);
     const problems = validateExams(data, next);
@@ -137,7 +137,7 @@ export function ExamsView() {
       exams: {
         ...prev.exams,
         [kind]: next,
-        ...(kind === 'periodic' ? { startDate: nextStartDate, startDay: nextStartDay } : {}),
+        ...(kind === 'periodic' ? { startDate: nextStartDate, startDay: nextStartDay, exceptionalMode: false } : {}),
       },
     }));
     const problems = validateExams(data, next);
@@ -247,7 +247,7 @@ export function ExamsView() {
               className="btn btn-sm"
               disabled={!exams.length}
               onClick={() =>
-                print(kind === 'periodic' ? 'جدول الاختبارات للفترة الثانية' : 'جدول الاختبارات الرسمية', <ExamsSheet data={data} kind={kind} />, {
+                print(kind === 'periodic' ? (data.exams.exceptionalMode ? 'جدول اختبار مواد التقويم التكويني' : 'جدول الاختبارات للفترة الثانية') : 'جدول الاختبارات الرسمية', <ExamsSheet data={data} kind={kind} />, {
                   orientation: 'portrait',
                   size: 'A4',
                   compact: true,
@@ -387,6 +387,7 @@ export function ExamsView() {
     </div>
   );
 }
+
 
 
 

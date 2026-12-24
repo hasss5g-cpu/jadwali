@@ -112,6 +112,8 @@ export interface ExamPlan {
   pins?: ExamPin[];
   /** أول يوم اختبار (0=الأحد ... 4=الخميس). */
   startDay?: number;
+  /** هل الجدول الفتري الحالي جدول استثنائي؟ */
+  exceptionalMode?: boolean;
 }
 
 export interface GenerationOptions {

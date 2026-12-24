@@ -200,7 +200,9 @@ export function ExamsSheet({ data, kind }: { data: SchoolData; kind: 'periodic' 
     <div>
       {kind === 'periodic' ? (
         <header style={{ textAlign: 'center', marginBottom: 10 }}>
-          <h1 style={{ margin: 0, fontSize: 18 }}>جدول الاختبارات للفترة الثانية</h1>
+          <h1 style={{ margin: 0, fontSize: 18 }}>
+            {data.exams.exceptionalMode ? 'جدول اختبار مواد التقويم التكويني' : 'جدول الاختبارات للفترة الثانية'}
+          </h1>
           <p style={{ margin: '2px 0 0', fontSize: 11, color: '#475569' }}>{data.school} · {data.term}</p>
           {firstDate && (
             <p style={{ margin: '2px 0 0', fontSize: 10, color: '#64748b' }}>
