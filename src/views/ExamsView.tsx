@@ -90,16 +90,17 @@ export function ExamsView() {
       toast('ولّد جدول الاختبارات الفترية أولًا.', 'warn');
       return;
     }
-    const ok = await copyText(examLookupUrl(data));
+    const ok = await copyText(await examLookupUrl(data));
     toast(ok ? 'نُسخ رابط الاستعلام القصير — شاركه مع الطلاب.' : 'تعذّر النسخ — حدّد الرابط يدويًا.', ok ? 'ok' : 'warn');
   };
 
-  const sendGuardians = () => {
+  const sendGuardians = async () => {
     if (!data.exams.periodic.length) {
       toast('ولّد جدول الاختبارات الفترية أولًا.', 'warn');
       return;
     }
-    const url = examLookupUrl(data);
+    const win = window.open('', '_blank');
+    const url = await examLookupUrl(data);
     const phone = data.supervisorWhatsapp ?? '0555557308';
     const message = [
       'السلام عليكم ورحمة الله وبركاته',
@@ -112,7 +113,8 @@ export function ExamsView() {
       `وكيل الشؤون التعليمية — ${phone}`,
     ].join('\n');
     const link = `https://wa.me/?text=${encodeURIComponent(message)}`;
-    window.open(link, '_blank', 'noopener');
+    if (win) win.location.href = link;
+    else window.open(link, '_blank', 'noopener');
   };
 
   const generate = () => {
@@ -387,6 +389,7 @@ export function ExamsView() {
     </div>
   );
 }
+
 
 
 

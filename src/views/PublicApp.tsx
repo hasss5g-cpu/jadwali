@@ -148,8 +148,13 @@ export function PublicApp() {
     const search = new URLSearchParams(route.split('?')[1] ?? '');
     const code = search.get('d') ?? '';
     const payload = code ? decodeExamPayload(code) : null;
+    const exceptional = search.get('x') === '1';
     return (
-      <Shell data={data} title="استعلام جدول الاختبارات" subtitle="اختر فصل الطالب لعرض جدول اختباراته الفترية">
+      <Shell
+        data={data}
+        title={exceptional ? 'استعلام جدول اختبار مواد التقويم التكويني' : 'استعلام جدول الاختبارات'}
+        subtitle={exceptional ? 'اختر فصل الطالب لعرض جدول اختبارات التقويم التكويني' : 'اختر فصل الطالب لعرض جدول اختباراته الفترية'}
+      >
         <ExamLookup
           data={data}
           payload={payload}

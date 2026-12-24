@@ -205,8 +205,14 @@ export function examLookupPath(data: SchoolData): string {
   return `#/exams${query ? `?${query}` : ''}`;
 }
 
-export function examLookupUrl(data: SchoolData): string {
-  return `${window.location.origin}${window.location.pathname}${examLookupPath(data)}`;
+export async function examLookupUrl(data: SchoolData): Promise<string> {
+  const base = `${window.location.origin}${window.location.pathname}`;
+  if (data.exams.exceptionalMode && data.exams.periodic.length) {
+    const payload = buildExamPayload(data, data.exams.periodic);
+    const code = await encodeExamPayloadShort(payload, data);
+    return `${base}#/exams?d=${code}&x=1`;
+  }
+  return `${base}${examLookupPath(data)}`;
 }
 
 

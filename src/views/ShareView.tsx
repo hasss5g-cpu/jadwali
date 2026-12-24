@@ -3,14 +3,19 @@ import { useStore } from '../store';
 import { copyText, download, numberAr, sha256 } from '../lib/utils';
 import { Card } from '../components/ui';
 import { Icon } from '../components/Icon';
+import { buildExamPayload, encodeExamPayload } from '../lib/examLink';
 
 export function ShareView() {
   const { data, update, toast, print } = useStore();
   const [codes, setCodes] = useState<{ name: string; code: string }[]>([]);
 
   const base = `${window.location.origin}${window.location.pathname}`;
-  const links = useMemo(
-    () => [
+  const links = useMemo(() => {
+    const exceptional = data.exams.exceptionalMode && data.exams.periodic.length;
+    const examUrl = exceptional
+      ? `${base}#/exams?d=${encodeExamPayload(buildExamPayload(data, data.exams.periodic))}&x=1`
+      : `${base}#/exams${data.exams.startDate ? `?d=${data.exams.startDate}` : ''}`;
+    return [
       {
         title: 'رابط الجدول لايف',
         url: `${base}#/live`,
@@ -23,17 +28,18 @@ export function ShareView() {
       },
       {
         title: 'رابط استعلام الاختبارات',
-        url: `${base}#/exams${data.exams.startDate ? `?d=${data.exams.startDate}` : ''}`,
-        hint: 'يختار الطالب فصله فيرى جدول اختباراته الفترية فقط.',
+        url: examUrl,
+        hint: exceptional
+          ? 'يختار الطالب فصله فيرى جدول اختبارات مواد التقويم التكويني.'
+          : 'يختار الطالب فصله فيرى جدول اختباراته الفترية فقط.',
       },
       {
         title: 'رابط استعلام المعلم',
         url: `${base}#/lookup`,
         hint: 'يدخل المعلم سجله المدني فيرى جدوله فقط. يُحفظ السجل كبصمة SHA-256 لا كنص صريح.',
       },
-    ],
-    [base, data],
-  );
+    ];
+  }, [base, data]);
 
   const activeCodes = data.teachers.filter((t) => t.codeHash).length;
 
