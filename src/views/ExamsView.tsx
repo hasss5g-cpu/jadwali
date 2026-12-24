@@ -17,8 +17,7 @@ export function ExamsView() {
   const exams = kind === 'periodic' ? data.exams.periodic : data.exams.official;
   const dates = examDates(data.exams.startDate, data.days, data.exams.startDay ?? 0);
   const errors = useMemo(() => validateExams(data, exams), [data, exams]);
-  const startDay = data.exams.startDay ?? 0;
-  const availableDays = Array.from({ length: Math.max(0, data.days - startDay) }, (_, index) => index + startDay);
+  const availableDays = Array.from({ length: data.days }, (_, index) => index);
   const availableSubjects = data.subjects.filter((subject) => data.assignments.some((a) => a.subjectId === subject.id));
 
   const openExceptional = () => {
@@ -29,7 +28,11 @@ export function ExamsView() {
     const currentDays = [...new Set(data.exams.periodic.map((exam) => exam.day))].filter((day) => availableDays.includes(day));
     setExDays(currentDays.length ? currentDays : availableDays);
     setExceptionalOpen(true);
+    window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
   };
+
+  const localIso = (date: Date) =>
+    new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
   const generateExceptional = () => {
     if (!exSubjectIds.length || !exDays.length) {
@@ -47,7 +50,20 @@ export function ExamsView() {
       );
       return total + ids.size;
     }, 0);
-    update((prev) => ({ ...prev, exams: { ...prev.exams, periodic: next } }));
+    let nextStartDate = data.exams.startDate;
+    let nextStartDay = data.exams.startDay ?? 0;
+    if (exDays.includes(0)) {
+      nextStartDay = 0;
+      if (nextStartDate) {
+        const date = new Date(`${nextStartDate}T12:00:00`);
+        date.setDate(date.getDate() - date.getDay());
+        nextStartDate = localIso(date);
+      }
+    }
+    update((prev) => ({
+      ...prev,
+      exams: { ...prev.exams, periodic: next, startDate: nextStartDate, startDay: nextStartDay },
+    }));
     setExceptionalOpen(false);
     const problems = validateExams(data, next);
     if (problems.length) toast(`وُلد الجدول الاستثنائي مع ${problems.length} ملاحظة.`, 'warn');
@@ -100,10 +116,29 @@ export function ExamsView() {
   };
 
   const generate = () => {
-    const next = generateExams(data, kind);
+    let source = data;
+    let nextStartDate = data.exams.startDate;
+    let nextStartDay = data.exams.startDay ?? 0;
+    if (kind === 'periodic' && nextStartDay === 0) {
+      nextStartDay = 1;
+      if (nextStartDate) {
+        const date = new Date(`${nextStartDate}T12:00:00`);
+        date.setDate(date.getDate() + 1);
+        nextStartDate = localIso(date);
+      }
+      source = {
+        ...data,
+        exams: { ...data.exams, startDate: nextStartDate, startDay: nextStartDay },
+      };
+    }
+    const next = generateExams(source, kind);
     update((prev) => ({
       ...prev,
-      exams: { ...prev.exams, [kind]: next },
+      exams: {
+        ...prev.exams,
+        [kind]: next,
+        ...(kind === 'periodic' ? { startDate: nextStartDate, startDay: nextStartDay } : {}),
+      },
     }));
     const problems = validateExams(data, next);
     if (problems.length) toast(`وُلد الجدول مع ${problems.length} ملاحظة — راجع التنبيهات.`, 'warn');
@@ -112,6 +147,81 @@ export function ExamsView() {
 
   return (
     <div className="grid gap-4">
+      {exceptionalOpen && (
+        <Card
+          title="تصميم جدول اختبارات استثنائي"
+          subtitle="اختر المواد المراد اختبارها وأيام الاختبار، ثم ولّد الجدول — سيحل محل جدول الاختبارات الفترية الحالي"
+        >
+          <div className="grid gap-3">
+            <div>
+              <p className="label">المواد المراد اختبارها</p>
+              <div className="flex flex-wrap gap-2">
+                {availableSubjects.map((subject) => {
+                  const checked = exSubjectIds.includes(subject.id);
+                  return (
+                    <label
+                      key={subject.id}
+                      className={`flex cursor-pointer items-center gap-1.5 rounded-lg border px-2 py-1 text-[12px] font-semibold ${
+                        checked ? 'border-[var(--brand)] bg-[var(--brand-soft)]' : 'border-[var(--line)] bg-white'
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        className="size-3.5 accent-[var(--brand)]"
+                        checked={checked}
+                        onChange={(e) =>
+                          setExSubjectIds((prev) =>
+                            e.target.checked ? [...prev, subject.id] : prev.filter((id) => id !== subject.id),
+                          )
+                        }
+                      />
+                      {subject.name}
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+            <div>
+              <p className="label">أيام الاختبار</p>
+              <div className="flex flex-wrap gap-2">
+                {availableDays.map((day) => {
+                  const checked = exDays.includes(day);
+                  return (
+                    <label
+                      key={day}
+                      className={`flex cursor-pointer items-center gap-1.5 rounded-lg border px-2 py-1 text-[12px] font-semibold ${
+                        checked ? 'border-[var(--brand)] bg-[var(--brand-soft)]' : 'border-[var(--line)] bg-white'
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        className="size-3.5 accent-[var(--brand)]"
+                        checked={checked}
+                        onChange={(e) =>
+                          setExDays((prev) => (e.target.checked ? [...prev, day] : prev.filter((d) => d !== day)))
+                        }
+                      />
+                      {DAY_NAMES[day]}
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button className="btn btn-primary" onClick={generateExceptional}>
+                <Icon name="sparkles" size={15} /> توليد الجدول الاستثنائي
+              </button>
+              <button className="btn" onClick={() => setExceptionalOpen(false)}>
+                إلغاء
+              </button>
+              <p className="m-0 text-[11.5px] text-[var(--muted)]">
+                الحد الأقصى اختباران في اليوم، وبلا تعارض في إشراف المعلمين. إن لم تتسع الأيام لجميع المواد سيُنشأ ما يمكن جدولته فقط.
+              </p>
+            </div>
+          </div>
+        </Card>
+      )}
+
       <Card
         title="جدول الاختبارات"
         subtitle="حد أقصى اختباران في اليوم، والرياضيات في يوم مستقل متى أمكن، وبلا تعارض إشراف"
@@ -243,81 +353,6 @@ export function ExamsView() {
           </div>
         )}
       </Card>
-
-      {exceptionalOpen && (
-        <Card
-          title="تصميم جدول اختبارات استثنائي"
-          subtitle="اختر المواد المراد اختبارها وأيام الاختبار، ثم ولّد الجدول — سيحل محل جدول الاختبارات الفترية الحالي"
-        >
-          <div className="grid gap-3">
-            <div>
-              <p className="label">المواد المراد اختبارها</p>
-              <div className="flex flex-wrap gap-2">
-                {availableSubjects.map((subject) => {
-                  const checked = exSubjectIds.includes(subject.id);
-                  return (
-                    <label
-                      key={subject.id}
-                      className={`flex cursor-pointer items-center gap-1.5 rounded-lg border px-2 py-1 text-[12px] font-semibold ${
-                        checked ? 'border-[var(--brand)] bg-[var(--brand-soft)]' : 'border-[var(--line)] bg-white'
-                      }`}
-                    >
-                      <input
-                        type="checkbox"
-                        className="size-3.5 accent-[var(--brand)]"
-                        checked={checked}
-                        onChange={(e) =>
-                          setExSubjectIds((prev) =>
-                            e.target.checked ? [...prev, subject.id] : prev.filter((id) => id !== subject.id),
-                          )
-                        }
-                      />
-                      {subject.name}
-                    </label>
-                  );
-                })}
-              </div>
-            </div>
-            <div>
-              <p className="label">أيام الاختبار</p>
-              <div className="flex flex-wrap gap-2">
-                {availableDays.map((day) => {
-                  const checked = exDays.includes(day);
-                  return (
-                    <label
-                      key={day}
-                      className={`flex cursor-pointer items-center gap-1.5 rounded-lg border px-2 py-1 text-[12px] font-semibold ${
-                        checked ? 'border-[var(--brand)] bg-[var(--brand-soft)]' : 'border-[var(--line)] bg-white'
-                      }`}
-                    >
-                      <input
-                        type="checkbox"
-                        className="size-3.5 accent-[var(--brand)]"
-                        checked={checked}
-                        onChange={(e) =>
-                          setExDays((prev) => (e.target.checked ? [...prev, day] : prev.filter((d) => d !== day)))
-                        }
-                      />
-                      {DAY_NAMES[day]}
-                    </label>
-                  );
-                })}
-              </div>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <button className="btn btn-primary" onClick={generateExceptional}>
-                <Icon name="sparkles" size={15} /> توليد الجدول الاستثنائي
-              </button>
-              <button className="btn" onClick={() => setExceptionalOpen(false)}>
-                إلغاء
-              </button>
-              <p className="m-0 text-[11.5px] text-[var(--muted)]">
-                الحد الأقصى اختباران في اليوم، وبلا تعارض في إشراف المعلمين. إن لم تتسع الأيام لجميع المواد سيُنشأ ما يمكن جدولته فقط.
-              </p>
-            </div>
-          </div>
-        </Card>
-      )}
 
       {errors.length > 0 && (
         <Card title="ملاحظات على الجدول" subtitle={`${numberAr(errors.length)} ملاحظة`}>
