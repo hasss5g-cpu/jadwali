@@ -169,6 +169,120 @@ function generatePeriodic(data: SchoolData): ExamSlot[] {
 }
 
 /**
+ * جدول اختبارات استثنائي: مواد مختارة وأيام مختارة فقط، بحد أقصى اختبارين في اليوم
+ * وبلا تعارض في إشراف المعلمين. يُفضَّل موعد الحصة الأسبوعية ثم أي حصة متاحة.
+ */
+export function generateExceptionalExams(data: SchoolData, subjectIds: ID[], days: number[]): ExamSlot[] {
+  const allowedDays = [...new Set(days)].filter((day) => day >= 0 && day < data.days).sort((a, b) => a - b);
+  const selected = [...new Set(subjectIds)];
+  if (!allowedDays.length || !selected.length) return [];
+  const allowedSet = new Set(allowedDays);
+  const teacherBusy = new Set<string>();
+  const out: ExamSlot[] = [];
+  const classes = [...data.classes].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+
+  for (const cls of classes) {
+    const clsAssignments = data.assignments.filter((a) => a.classId === cls.id);
+    const assignmentBySubject = new Map(clsAssignments.map((a) => [a.subjectId, a]));
+    const items = selected
+      .filter((id) => assignmentBySubject.has(id))
+      .map((id) => {
+        const assignment = assignmentBySubject.get(id)!;
+        const actual: { day: number; period: number; actual: boolean }[] = [];
+        const seen = new Set<string>();
+        for (const lesson of data.lessons) {
+          if (lesson.assignmentId !== assignment.id || !allowedSet.has(lesson.day)) continue;
+          const key = `${lesson.day}:${lesson.period}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          actual.push({ day: lesson.day, period: lesson.period, actual: true });
+        }
+        const all = [...actual];
+        for (const day of allowedDays) {
+          for (let period = 0; period < data.periods; period++) {
+            const key = `${day}:${period}`;
+            if (!seen.has(key)) {
+              seen.add(key);
+              all.push({ day, period, actual: false });
+            }
+          }
+        }
+        return { subjectId: id, teacherId: assignment.teacherId, slots: all };
+      })
+      .sort(
+        (a, b) =>
+          a.slots.filter((s) => s.actual).length - b.slots.filter((s) => s.actual).length ||
+          a.slots.length - b.slots.length,
+      );
+    if (!items.length) continue;
+
+    const assigned = new Map<ID, { day: number; period: number }>();
+    const used = new Set<string>();
+    const dayCount = new Map<number, number>();
+    const localTeachers = new Set<string>();
+
+    const options = (item: (typeof items)[number]) =>
+      item.slots
+        .filter((slot) => {
+          const key = `${slot.day}:${slot.period}`;
+          if (used.has(key)) return false;
+          if ((dayCount.get(slot.day) ?? 0) >= 2) return false;
+          if (teacherBusy.has(`${item.teacherId}:${key}`)) return false;
+          if (localTeachers.has(`${item.teacherId}:${key}`)) return false;
+          return true;
+        })
+        .sort(
+          (a, b) =>
+            (a.actual ? 0 : 1) - (b.actual ? 0 : 1) ||
+            (dayCount.get(a.day) ?? 0) - (dayCount.get(b.day) ?? 0) ||
+            a.day - b.day ||
+            a.period - b.period,
+        );
+
+    const place = (item: (typeof items)[number], slot: { day: number; period: number }) => {
+      const key = `${slot.day}:${slot.period}`;
+      used.add(key);
+      dayCount.set(slot.day, (dayCount.get(slot.day) ?? 0) + 1);
+      localTeachers.add(`${item.teacherId}:${key}`);
+      assigned.set(item.subjectId, { day: slot.day, period: slot.period });
+    };
+
+    const dfs = (index: number): boolean => {
+      if (index === items.length) return true;
+      const item = items[index];
+      for (const slot of options(item)) {
+        place(item, slot);
+        if (dfs(index + 1)) return true;
+        const key = `${slot.day}:${slot.period}`;
+        assigned.delete(item.subjectId);
+        used.delete(key);
+        dayCount.set(slot.day, (dayCount.get(slot.day) ?? 0) - 1);
+        localTeachers.delete(`${item.teacherId}:${key}`);
+      }
+      return false;
+    };
+
+    if (!dfs(0)) {
+      // تعذّر استيعاب كل المواد (السعة أو تعارض الإشراف): نُثبّت ما يمكن تثبيته.
+      for (const item of items) {
+        if (assigned.has(item.subjectId)) continue;
+        const slot = options(item)[0];
+        if (slot) place(item, slot);
+      }
+    }
+
+    for (const item of items) {
+      const slot = assigned.get(item.subjectId);
+      if (!slot) continue;
+      out.push({ classId: cls.id, subjectId: item.subjectId, day: slot.day, period: slot.period });
+      teacherBusy.add(`${item.teacherId}:${slot.day}:${slot.period}`);
+    }
+  }
+
+  return out.sort((a, b) => a.day - b.day || a.period - b.period || a.classId.localeCompare(b.classId));
+}
+
+/**
  * يولّد جدول اختبارات: لكل فصل مادة واحدة لكل اختبار، بحد أقصى اختبارين في اليوم،
  * وبلا تعارض للمعلم (لا يشرف على اختبارين في الموعد نفسه).
  */

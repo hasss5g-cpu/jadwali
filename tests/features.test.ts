@@ -3,7 +3,7 @@ import raw from '../src/data/school.json';
 import type { SchoolData } from '../src/types';
 import { normalizeData } from '../src/lib/model';
 import { absentLessons, autoCover, candidatesFor, coverageMessage } from '../src/lib/coverage';
-import { generateExams, validateExams } from '../src/lib/exams';
+import { generateExceptionalExams, generateExams, validateExams } from '../src/lib/exams';
 
 const data = normalizeData(raw as unknown as SchoolData);
 const date = '2026-09-27'; // الأحد
@@ -59,6 +59,28 @@ describe('الانتظار والغطاء', () => {
 });
 
 describe('جدول الاختبارات', () => {
+  it('الجدول الاستثنائي يلتزم بالمواد والأيام المختارة', () => {
+    const days = [1, 3];
+    const subjectIds = ['s0', 's7', 's9'];
+    const exams = generateExceptionalExams(data, subjectIds, days);
+    expect(exams.length).toBeGreaterThan(0);
+    expect(exams.every((exam) => subjectIds.includes(exam.subjectId))).toBe(true);
+    expect(exams.every((exam) => days.includes(exam.day))).toBe(true);
+    expect(validateExams(data, exams)).toEqual([]);
+    const counts = new Map<string, number>();
+    for (const exam of exams) {
+      const key = `${exam.classId}:${exam.day}`;
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+    expect(Math.max(...counts.values())).toBeLessThanOrEqual(2);
+  });
+
+  it('الجدول الاستثنائي لا يتجاوز سعة الأيام المختارة', () => {
+    const exams = generateExceptionalExams(data, ['s0', 's2', 's7', 's9', 's4'], [2]);
+    expect(exams.every((exam) => exam.day === 2)).toBe(true);
+    expect(validateExams(data, exams)).toEqual([]);
+  });
+
   it('يولّد فترية بالمواد الأربع فقط بدءًا من الاثنين', () => {
     const exams = generateExams(data, 'periodic');
     expect(validateExams(data, exams)).toEqual([]);
